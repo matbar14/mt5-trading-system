@@ -1,0 +1,10 @@
+{
+  "name": "v02_m5_conf_ext_lock",
+  "params": {
+    "InpPreset": "1",
+    "InpFvgMode": "2",
+    "InpKnifeMode": "1",
+    "InpUseExternalFiles": "true",
+    "InpShowPanel": "false"
+  }
+}

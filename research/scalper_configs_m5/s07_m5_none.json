@@ -1,0 +1,9 @@
+{
+  "name": "s07_m5_none",
+  "params": {
+    "InpPreset": "1",
+    "InpFvgMode": "0",
+    "InpKnifeMode": "1",
+    "InpShowPanel": "false"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "s06_m1_mag_offset",
+  "params": {
+    "InpPreset": "0",
+    "InpFvgMode": "1",
+    "InpKnifeMode": "2",
+    "InpShowPanel": "false"
+  }
+}

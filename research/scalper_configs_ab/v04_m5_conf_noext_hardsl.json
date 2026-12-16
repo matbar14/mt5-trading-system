@@ -1,0 +1,10 @@
+{
+  "name": "v04_m5_conf_noext_hardsl",
+  "params": {
+    "InpPreset": "1",
+    "InpFvgMode": "2",
+    "InpKnifeMode": "0",
+    "InpUseExternalFiles": "false",
+    "InpShowPanel": "false"
+  }
+}

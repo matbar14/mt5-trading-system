@@ -1,0 +1,9 @@
+{
+  "name": "s10_m5_confirm",
+  "params": {
+    "InpPreset": "1",
+    "InpFvgMode": "3",
+    "InpKnifeMode": "1",
+    "InpShowPanel": "false"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "v03_m5_conf_ext_hardsl",
+  "params": {
+    "InpPreset": "1",
+    "InpFvgMode": "2",
+    "InpKnifeMode": "0",
+    "InpUseExternalFiles": "true",
+    "InpShowPanel": "false"
+  }
+}

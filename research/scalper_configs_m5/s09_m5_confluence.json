@@ -1,0 +1,9 @@
+{
+  "name": "s09_m5_confluence",
+  "params": {
+    "InpPreset": "1",
+    "InpFvgMode": "2",
+    "InpKnifeMode": "1",
+    "InpShowPanel": "false"
+  }
+}

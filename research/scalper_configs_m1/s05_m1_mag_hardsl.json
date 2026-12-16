@@ -1,0 +1,9 @@
+{
+  "name": "s05_m1_mag_hardsl",
+  "params": {
+    "InpPreset": "0",
+    "InpFvgMode": "1",
+    "InpKnifeMode": "0",
+    "InpShowPanel": "false"
+  }
+}

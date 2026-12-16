@@ -1,0 +1,8 @@
+{
+  "name": "07_donch40",
+  "params": {
+    "InpBreakEvenATR": "99",
+    "InpTrailStartATR": "99",
+    "InpBreakoutBars": "40"
+  }
+}

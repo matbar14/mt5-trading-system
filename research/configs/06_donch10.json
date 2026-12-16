@@ -1,0 +1,8 @@
+{
+  "name": "06_donch10",
+  "params": {
+    "InpBreakEvenATR": "99",
+    "InpTrailStartATR": "99",
+    "InpBreakoutBars": "10"
+  }
+}

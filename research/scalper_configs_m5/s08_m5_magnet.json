@@ -1,0 +1,9 @@
+{
+  "name": "s08_m5_magnet",
+  "params": {
+    "InpPreset": "1",
+    "InpFvgMode": "1",
+    "InpKnifeMode": "1",
+    "InpShowPanel": "false"
+  }
+}

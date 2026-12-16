@@ -1,0 +1,9 @@
+{
+  "name": "05_sl2atr",
+  "params": {
+    "InpBreakEvenATR": "99",
+    "InpTrailStartATR": "99",
+    "InpStopATR": "2.0",
+    "InpTakeATR": "4.0"
+  }
+}

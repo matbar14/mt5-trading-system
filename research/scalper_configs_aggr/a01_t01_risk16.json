@@ -1,0 +1,17 @@
+{
+  "name": "a01_t01_risk16",
+  "params": {
+    "InpPreset": "1",
+    "InpFvgMode": "2",
+    "InpKnifeMode": "0",
+    "InpUseExternalFiles": "true",
+    "InpShowPanel": "false",
+    "InpMinGridStepATR": "0.45",
+    "InpStopBeyondZoneATR": "1.1",
+    "InpMinTP_ATR": "0.7",
+    "InpCommissionPerLot": "6.0",
+    "InpMinH1ER": "0.25",
+    "InpRiskPercent": "1.6",
+    "InpMaxGridLegs": "3"
+  }
+}

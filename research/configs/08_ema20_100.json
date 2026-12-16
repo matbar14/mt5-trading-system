@@ -1,0 +1,9 @@
+{
+  "name": "08_ema20_100",
+  "params": {
+    "InpBreakEvenATR": "99",
+    "InpTrailStartATR": "99",
+    "InpFastEMA": "20",
+    "InpSlowEMA": "100"
+  }
+}

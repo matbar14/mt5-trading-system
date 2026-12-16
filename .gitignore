@@ -1,0 +1,15 @@
+# Python environment & cache
+.venv/
+__pycache__/
+*.py[cod]
+
+# Telegram secrets & live runtime state
+.tg.env
+*.session*
+research/.tg_state.json
+
+# MT5 compiled binaries & large tester reports
+*.ex5
+*.log
+backtest/results/*
+!backtest/results/.gitkeep

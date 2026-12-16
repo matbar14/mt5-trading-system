@@ -1,0 +1,9 @@
+{
+  "name": "s03_m1_confluence",
+  "params": {
+    "InpPreset": "0",
+    "InpFvgMode": "2",
+    "InpKnifeMode": "1",
+    "InpShowPanel": "false"
+  }
+}

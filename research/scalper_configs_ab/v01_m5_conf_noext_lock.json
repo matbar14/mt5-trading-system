@@ -1,0 +1,10 @@
+{
+  "name": "v01_m5_conf_noext_lock",
+  "params": {
+    "InpPreset": "1",
+    "InpFvgMode": "2",
+    "InpKnifeMode": "1",
+    "InpUseExternalFiles": "false",
+    "InpShowPanel": "false"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "03_tp4",
+  "params": {
+    "InpBreakEvenATR": "99",
+    "InpTrailStartATR": "99",
+    "InpTakeATR": "4.0"
+  }
+}
