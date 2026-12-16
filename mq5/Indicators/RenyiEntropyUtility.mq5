@@ -29,18 +29,18 @@
 #property indicator_minimum 0.50
 #property indicator_maximum 1.03
 
-input group "=== Generalized Renyi & Shannon Entropy ==="
+// --- Generalized Renyi & Shannon Entropy ---
 input int    InpWindow        = 25;    // Window length (bars, >= 6)
 input double InpAlpha         = 0.50;  // Renyi order alpha (0.50 tail-noise sensitive, 1.0=Shannon)
 input int    InpATRPeriod     = 14;    // ATR period for return variance normalization
 
-input group "=== Risk-Shape & Expected Utility Thresholds ==="
+// --- Risk-Shape & Expected Utility Thresholds ---
 input double InpHighUtilRenyi = 0.92;  // Tier 2 (High Utility): max H_alpha (e.g. 0.92)
 input double InpBaseShannon   = 0.92;  // Tier 1 (Base Structure): max H_1 Shannon (e.g. 0.92)
 input double InpMinNormVar    = 0.47;  // Min normalized return variance Var(r/ATR)
 input double InpHighTierMult  = 1.75;  // Suggested Kelly/risk multiplier label in Tier 2
 
-input group "=== Display & Alerts ==="
+// --- Display & Alerts ---
 input bool   InpShowStatus    = true;  // Show live metrics & Utility Tier label
 input bool   InpAlertTier2    = false; // Alert on entering Tier 2 (High Utility)
 
