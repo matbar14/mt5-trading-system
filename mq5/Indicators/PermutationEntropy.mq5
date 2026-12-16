@@ -242,6 +242,7 @@ void DrawStatusLabel(double closedPE, double livePE)
      {
       ObjectCreate(0, gObjName, OBJ_LABEL, subwin, 0, 0);
       ObjectSetInteger(0, gObjName, OBJPROP_CORNER, CORNER_RIGHT_UPPER);
+      ObjectSetInteger(0, gObjName, OBJPROP_ANCHOR, ANCHOR_RIGHT_UPPER);
       ObjectSetInteger(0, gObjName, OBJPROP_XDISTANCE, 12);
       ObjectSetInteger(0, gObjName, OBJPROP_YDISTANCE, 8);
       ObjectSetInteger(0, gObjName, OBJPROP_FONTSIZE, 9);
