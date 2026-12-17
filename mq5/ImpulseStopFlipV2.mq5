@@ -54,6 +54,9 @@ input double          InpMinStopPrice       = 0.0;    // Minimum initial stop fl
 input double          InpMaxEntryATR        = 0.0;    // >0 skips entries when ATR exceeds this price level
 input double          InpEntryImpulseMin    = 0.0;    // >0 requires last closed bar range / ATR >= value
 input double          InpEntryImpulseMax    = 0.0;    // >0 skips entries when bar range / ATR exceeds value
+input bool            InpPullbackEntry      = false;  // B: impulse entries via retrace limit order instead of market
+input double          InpPullbackPct        = 40.0;   // % retrace of the impulse bar to place the limit at
+input int             InpPullbackBars       = 3;      // cancel unfilled pullback order after N bars
 input double          InpMinTrailSpreadMult = 2.50;   // Min trail >= spread * mult
 input double          InpTrailStepATR       = 0.15;   // Min price advance to modify stop order
 input int             InpMaxFlipsInBurst    = 1;      // Smart mode: max flips per burst
@@ -149,6 +152,7 @@ double   pRatio[MAXPOS], pATRlot[MAXPOS];
 int      pHour[MAXPOS], pDow[MAXPOS];
 string   pComment[MAXPOS];
 datetime pATRBarTime = 0;   // LTF ATR cache: recompute once per closed bar (audit 6.1)
+datetime gPbPlaceBar = 0;   // bar time when the pullback limit was placed (B)
 
 //+------------------------------------------------------------------+
 //| Time helpers: MSK clock with US-DST-aware server offset          |
@@ -543,6 +547,10 @@ void OnTick()
      }
 
    int sig = DetectImpulseSignal();
+   // B: manage the unfilled pullback limit (timeout / superseded by opposite signal)
+   if(InpPullbackEntry)
+      ManagePullbackOrder(sig);
+
    if(sig != 0)
      {
       if(!TrendOK(sig))
@@ -551,10 +559,25 @@ void OnTick()
          if(showPanel) UpdatePanel();
          return;
         }
-      CancelMyPendingOrders();
-      flipsInBurst = 0;
-      gStatusReason = (sig > 0) ? "SIGNAL_BUY" : "SIGNAL_SELL";
-      OpenInitial(sig);
+      if(InpPullbackEntry)
+        {
+         // B: park a limit order into the retrace instead of chasing the close.
+         ulong ptk = 0; int pdir = 0; double ppx = 0.0;
+         FindMyPendingOrder(ptk, pdir, ppx);
+         if(ptk == 0)
+           {
+            flipsInBurst = 0;
+            gStatusReason = (sig > 0) ? "SIGNAL_BUY_PB" : "SIGNAL_SELL_PB";
+            PlacePullbackOrder(sig);
+           }
+        }
+      else
+        {
+         CancelMyPendingOrders();
+         flipsInBurst = 0;
+         gStatusReason = (sig > 0) ? "SIGNAL_BUY" : "SIGNAL_SELL";
+         OpenInitial(sig);
+        }
      }
    if(showPanel) UpdatePanel();
   }
@@ -825,6 +848,74 @@ double ComputeSwingStop(int dir, double entry)
    for(int i = 1; i < cnt; i++) if(r[i].high > hi) hi = r[i].high;
    double s = NormalizeDouble(hi + pad, _Digits);
    return((s > entry) ? s : 0.0);
+  }
+
+//+------------------------------------------------------------------+
+//| B: pullback entry — limit order into a retrace of the impulse    |
+//| bar instead of a market chase. Protective SL beyond the impulse  |
+//| extreme; unfilled orders expire after InpPullbackBars bars.      |
+//+------------------------------------------------------------------+
+void PlacePullbackOrder(const int sig)
+  {
+   MqlRates r[];
+   ArraySetAsSeries(r, true);
+   if(CopyRates(_Symbol, InpTimeframe, 1, 1, r) < 1)
+      return;
+   double barRange = r[0].high - r[0].low;
+   if(barRange <= 0.0) return;
+
+   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double spread = ask - bid;
+   double minStops = MathMax((double)SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL),
+                             (double)SymbolInfoInteger(_Symbol, SYMBOL_TRADE_FREEZE_LEVEL)) * _Point;
+
+   // Limit level: InpPullbackPct retrace of the impulse bar, measured from
+   // its extreme back towards its origin.
+   double level = (sig > 0) ? r[0].high - barRange * (InpPullbackPct / 100.0)
+                            : r[0].low + barRange * (InpPullbackPct / 100.0);
+   level = NormalizeDouble(level, _Digits);
+
+   // Protective SL beyond the impulse extreme (structure invalidation).
+   double slPx = (sig > 0) ? NormalizeDouble(r[0].low - 0.3 * gATReff, _Digits)
+                           : NormalizeDouble(r[0].high + 0.3 * gATReff, _Digits);
+
+   if(sig > 0 && (level >= bid - minStops || slPx >= level))
+     { gStatusReason = "PB_LEVEL_INVALID"; return; }
+   if(sig < 0 && (level <= ask + minStops || slPx <= level))
+     { gStatusReason = "PB_LEVEL_INVALID"; return; }
+
+   double stopDist = MathMax(MathAbs(level - slPx), spread * InpMinTrailSpreadMult);
+   double lot = ComputeLot(stopDist);
+   if(lot <= 0.0) return;
+
+   bool ok = (sig > 0)
+             ? trade.BuyLimit(lot, level, _Symbol, slPx, 0.0, ORDER_TIME_GTC, 0, "ISF2_PB")
+             : trade.SellLimit(lot, level, _Symbol, slPx, 0.0, ORDER_TIME_GTC, 0, "ISF2_PB");
+   if(ExecOK(ok, "PB_LIMIT_PLACE"))
+      gPbPlaceBar = iTime(_Symbol, InpTimeframe, 0);
+  }
+
+//+------------------------------------------------------------------+
+//| B: timeout / supersede management for the pullback limit.        |
+//+------------------------------------------------------------------+
+void ManagePullbackOrder(const int newSig)
+  {
+   ulong ptk = 0; int pdir = 0; double ppx = 0.0;
+   FindMyPendingOrder(ptk, pdir, ppx);
+   if(ptk == 0) { gPbPlaceBar = 0; return; }
+
+   bool expired = false;
+   if(gPbPlaceBar > 0)
+     {
+      int alive = (int)((iTime(_Symbol, InpTimeframe, 0) - gPbPlaceBar) / PeriodSeconds(InpTimeframe));
+      expired = (alive >= InpPullbackBars);
+     }
+   if(expired || (newSig != 0 && newSig != pdir))
+     {
+      if(ExecOK(trade.OrderDelete(ptk), "PB_ORDER_EXPIRE"))
+         gPbPlaceBar = 0;
+     }
   }
 
 //+------------------------------------------------------------------+

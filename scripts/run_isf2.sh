@@ -24,6 +24,7 @@ declare -A P=(
   [InpSuperTightATR]=0.4 [InpBigProfitATR]=2.6 [InpPartialTP_ATR]=1.8 [InpPartialPct]=50.0
   [InpUseSwingStop]=false [InpSwingBars]=3 [InpFixedTrailPrice]=0.0 [InpFixedTightPrice]=0.0
   [InpMinStopPrice]=0.0 [InpMaxEntryATR]=9.0 [InpEntryImpulseMin]=0.0 [InpEntryImpulseMax]=0.0
+  [InpPullbackEntry]=false [InpPullbackPct]=40.0 [InpPullbackBars]=3
   [InpMinTrailSpreadMult]=2.5 [InpTrailStepATR]=0.15 [InpMaxFlipsInBurst]=1 [InpMaxWhipsawLosses]=2
   [InpCooldownMinutes]=10
   [InpUseSession]=true [InpSessionStart]=12 [InpSessionEnd]=20
