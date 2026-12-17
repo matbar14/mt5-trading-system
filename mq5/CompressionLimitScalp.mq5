@@ -56,7 +56,15 @@ input double          InpRiskPct        = 0.50;
 input bool            InpUseSession     = false;
 input int             InpSessionStart   = 7;
 input int             InpSessionEnd     = 21;
+input bool            InpSessionMsk     = false; // session hours are MSK, server offset auto
+input int             InpServerGmtWinter= 2;     // server GMT offset outside US DST
+input int             InpServerGmtSummer= 3;     // server GMT offset during US DST
 input double          InpMaxDailyLossPct= 3.0;
+
+input group           "=== Regime (setup audit) ==="
+input bool            InpD1TrendFilter  = false; // trade only with EMA20(D1) trend side
+input bool            InpBlockMonday    = false; // no entries on Monday
+input string          InpBlockHours     = "";    // MSK hours blocked for entries, e.g. "13"
 
 input bool            InpDebug          = false;
 input long            InpMagic          = 20261223;
@@ -64,6 +72,8 @@ input int             InpSlippage       = 30;
 
 CTrade   trade;
 int      hATR = INVALID_HANDLE;
+int      hD1EMA = INVALID_HANDLE;
+int      gBlockHours[];
 
 double   gHi = 0.0, gLo = 0.0;
 ulong    gPending = 0;
@@ -110,12 +120,61 @@ double RenyiSeries(const double &c[], int i)
   }
 
 //+------------------------------------------------------------------+
+//+------------------------------------------------------------------+
+//| Nth Sunday of a month at 00:00 server time (n=1..5)              |
+//+------------------------------------------------------------------+
+datetime NthSunday(const int year, const int month, const int n)
+  {
+   MqlDateTime t;
+   t.year = year; t.mon = month; t.day = 1;
+   t.hour = 0; t.min = 0; t.sec = 0;
+   datetime first = StructToTime(t);
+   TimeToStruct(first, t);
+   int firstDow = t.day_of_week;          // 0 = Sunday
+   int day = 1 + ((7 - firstDow) % 7) + 7 * (n - 1);
+   t.day = day;
+   return(StructToTime(t));
+  }
+
+//+------------------------------------------------------------------+
+//| US DST flag from the server date. The Exness server clock follows
+//| US DST (verified from Sunday-open shifts), so the second-Sunday- |
+//| of-March / first-Sunday-of-November rules applied to the server  |
+//| date give the current server GMT offset.                         |
+//+------------------------------------------------------------------+
+bool ServerUsDst(const datetime srv)
+  {
+   MqlDateTime t;
+   TimeToStruct(srv, t);
+   datetime dstStart = NthSunday(t.year, 3, 2);
+   datetime dstEnd   = NthSunday(t.year, 11, 1);
+   return(srv >= dstStart && srv < dstEnd);
+  }
+
+//+------------------------------------------------------------------+
+//| Local (MSK) time of day for session checks                       |
+//+------------------------------------------------------------------+
+void SessionClock(MqlDateTime &t)
+  {
+   datetime now = TimeCurrent();
+   TimeToStruct(now, t);
+   if(!InpSessionMsk) return;
+   int mskGmt = 3;                          // MSK has no DST
+   int srvGmt = ServerUsDst(now) ? InpServerGmtSummer : InpServerGmtWinter;
+   int hour = t.hour + (mskGmt - srvGmt);   // shift into MSK
+   t.hour = ((hour % 24) + 24) % 24;
+  }
+
+//+------------------------------------------------------------------+
 bool InSession()
   {
    if(!InpUseSession) return(true);
    MqlDateTime t;
-   TimeToStruct(TimeCurrent(), t);
+   SessionClock(t);
    if(t.day_of_week == SATURDAY || t.day_of_week == SUNDAY) return(false);
+   if(InpBlockMonday && t.day_of_week == MONDAY) return(false);
+   for(int i = 0; i < ArraySize(gBlockHours); i++)
+      if(t.hour == gBlockHours[i]) return(false);
    if(InpSessionStart <= InpSessionEnd)
       return(t.hour >= InpSessionStart && t.hour < InpSessionEnd);
    return(t.hour >= InpSessionStart || t.hour < InpSessionEnd);
@@ -193,13 +252,29 @@ int OnInit()
    trade.SetDeviationInPoints(InpSlippage);
    trade.SetTypeFillingBySymbol(_Symbol);
    hATR = iATR(_Symbol, InpTF, InpAtrPeriod);
-   return(hATR == INVALID_HANDLE ? INIT_FAILED : INIT_SUCCEEDED);
+   hD1EMA = iMA(_Symbol, PERIOD_D1, 20, 0, MODE_EMA, PRICE_CLOSE);
+   // parse "13,14" into gBlockHours
+   string parts[];
+   int n = StringSplit(InpBlockHours, ',', parts);
+   ArrayResize(gBlockHours, 0);
+   for(int i = 0; i < n; i++)
+     {
+      string s = parts[i];
+      StringTrimLeft(s); StringTrimRight(s);
+      if(StringLen(s) == 0) continue;
+      int h = (int)StringToInteger(s);
+      int sz = ArraySize(gBlockHours);
+      ArrayResize(gBlockHours, sz + 1);
+      gBlockHours[sz] = h;
+     }
+   return((hATR == INVALID_HANDLE || hD1EMA == INVALID_HANDLE) ? INIT_FAILED : INIT_SUCCEEDED);
   }
 
 //+------------------------------------------------------------------+
 void OnDeinit(const int reason)
   {
    if(hATR != INVALID_HANDLE) IndicatorRelease(hATR);
+   if(hD1EMA != INVALID_HANDLE) IndicatorRelease(hD1EMA);
   }
 
 //+------------------------------------------------------------------+
@@ -371,6 +446,15 @@ void OnTick()
    if((ask - bid) / _Point > InpMaxSpreadPts) return;
    double costAtr = (ask - bid) / MathMax(atrNow, 1e-9);
    if(InpMaxCostAtr > 0.0 && costAtr > InpMaxCostAtr) return;
+   if(InpD1TrendFilter)
+     {
+      // closed daily bar only: yesterday's close vs yesterday's EMA20 — no intraday whipsaw
+      double emaD1[1];
+      if(CopyBuffer(hD1EMA, 0, 1, 1, emaD1) < 1) return;
+      double prevClose = iClose(_Symbol, PERIOD_D1, 1);
+      if(side > 0 && prevClose <= emaD1[0]) return;    // longs only above D1 EMA20
+      if(side < 0 && prevClose >= emaD1[0]) return;    // shorts only below D1 EMA20
+     }
 
    double slDist = InpSL_ATR * atrNow;
    double tpDist = InpTP_ATR * atrNow;

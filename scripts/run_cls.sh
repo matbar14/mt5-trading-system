@@ -12,7 +12,9 @@ declare -A P=(
   [InpWindow]=25 [InpAlpha]=0.5 [InpTercileMode]=1
   [InpEntryMode]=0 [InpLimitOffset]=0.10 [InpLimitBars]=3 [InpMaxSpreadPts]=400 [InpMaxCostAtr]=0.0
   [InpTP_ATR]=2.50 [InpSL_ATR]=0.80 [InpMaxBars]=72 [InpTriggerMode]=0 [InpFalseBars]=6 [InpFadeBreakout]=false [InpRegimeFilter]=false [InpRegimeBars]=96 [InpRegimeCut]=0.30
-  [InpRiskPct]=0.50 [InpUseSession]=false [InpSessionStart]=7 [InpSessionEnd]=21
+  [InpRiskPct]=0.50 [InpUseSession]=true [InpSessionStart]=12 [InpSessionEnd]=20
+  [InpSessionMsk]=true [InpServerGmtWinter]=2 [InpServerGmtSummer]=3
+  [InpD1TrendFilter]=true [InpBlockMonday]=true [InpBlockHours]=13
   [InpMaxDailyLossPct]=3.0 [InpDebug]=false [InpMagic]=20261223 [InpSlippage]=30
 )
 for kv in "$@"; do key="${kv%%=*}"; P[$key]="${kv#*=}"; done
