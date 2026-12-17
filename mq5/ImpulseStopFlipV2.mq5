@@ -61,8 +61,9 @@ input int             InpPullbackBars       = 3;      // cancel unfilled pullbac
 input group           "=== Tick trigger (TickSniper-style) ==="
 input bool            InpTickTrigger        = false;  // Enter on a tick burst through the breakout level
 input int             InpTickWindowMs       = 3000;   // Tick burst window, ms
-input double          InpTickMoveATR        = 0.15;   // Min directional move within window, ATR
-input int             InpTickMinTicks       = 6;      // Min ticks in the window
+input double          InpTickMoveATR        = 0.15;   // Mode 0: min directional move within window, ATR
+input int             InpTickMinTicks       = 6;      // Mode 0: min ticks in window / Mode 1: same-direction streak
+input int             InpTickMode           = 0;      // Burst yardstick: 0 = ATR move, 1 = tick streak (scale-free)
 input double          InpMinTrailSpreadMult = 2.50;   // Min trail >= spread * mult
 input double          InpTrailStepATR       = 0.15;   // Min price advance to modify stop order
 input int             InpMaxFlipsInBurst    = 1;      // Smart mode: max flips per burst
@@ -418,6 +419,27 @@ int TickBurstDir()
    while(first > 0 && now - tkM[first-1] <= win)
       first--;
    if(tkN - first < InpTickMinTicks) return(0);
+
+   // Mode 1 (scale-free, TickSniper original): the newest tick must sit in a
+   // run of consecutive same-direction bids inside the window — a COUNT,
+   // no volatility yardstick.
+   if(InpTickMode == 1)
+     {
+      int up = 1, dn = 1;
+      for(int i = tkN - 1; i > first; i--)
+        {
+         if(tkB[i] > tkB[i-1]) up++; else break;
+        }
+      for(int i = tkN - 1; i > first; i--)
+        {
+         if(tkB[i] < tkB[i-1]) dn++; else break;
+        }
+      if(up >= InpTickMinTicks)  return(1);
+      if(dn >= InpTickMinTicks)  return(-1);
+      return(0);
+     }
+
+   // Mode 0 (ATR-scaled move)
    double move = tkB[tkN-1] - tkB[first];
    double thr  = gLastATR * InpTickMoveATR;
    if(move >=  thr) return(1);

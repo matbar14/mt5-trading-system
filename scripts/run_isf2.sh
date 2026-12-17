@@ -19,13 +19,13 @@ DEPOSIT="$1"; shift
 
 declare -A P=(
   [InpMode]=1 [InpTimeframe]=5 [InpATRPeriod]=14 [InpBreakoutBars]=10 [InpVolLookback]=40
-  [InpMinImpulseATR]=1.3 [InpMinImpulseVolZ]=0.8 [InpMaxSqueezeRatio]=0.0
+  [InpMinImpulseATR]=0.0 [InpMinImpulseVolZ]=1.5 [InpMaxSqueezeRatio]=0.0
   [InpTrailATR]=1.6 [InpBreakEvenATR]=0.0 [InpTightTrailATR]=0.65 [InpAccelProfitATR]=1.5
   [InpSuperTightATR]=0.4 [InpBigProfitATR]=2.6 [InpPartialTP_ATR]=1.8 [InpPartialPct]=50.0
   [InpUseSwingStop]=false [InpSwingBars]=3 [InpFixedTrailPrice]=0.0 [InpFixedTightPrice]=0.0
   [InpMinStopPrice]=0.0 [InpMaxEntryATR]=9.0 [InpEntryImpulseMin]=0.0 [InpEntryImpulseMax]=0.0
   [InpPullbackEntry]=false [InpPullbackPct]=40.0 [InpPullbackBars]=3
-  [InpTickTrigger]=true [InpTickWindowMs]=1000 [InpTickMoveATR]=0.9 [InpTickMinTicks]=3
+  [InpTickTrigger]=true [InpTickWindowMs]=1000 [InpTickMoveATR]=0.9 [InpTickMinTicks]=3 [InpTickMode]=0
   [InpMinTrailSpreadMult]=2.5 [InpTrailStepATR]=0.15 [InpMaxFlipsInBurst]=1 [InpMaxWhipsawLosses]=2
   [InpCooldownMinutes]=10
   [InpUseSession]=true [InpSessionStart]=12 [InpSessionEnd]=20
