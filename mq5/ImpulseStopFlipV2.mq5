@@ -57,6 +57,12 @@ input double          InpEntryImpulseMax    = 0.0;    // >0 skips entries when b
 input bool            InpPullbackEntry      = false;  // B: impulse entries via retrace limit order instead of market
 input double          InpPullbackPct        = 40.0;   // % retrace of the impulse bar to place the limit at
 input int             InpPullbackBars       = 3;      // cancel unfilled pullback order after N bars
+
+input group           "=== Tick trigger (TickSniper-style) ==="
+input bool            InpTickTrigger        = false;  // Enter on a tick burst through the breakout level
+input int             InpTickWindowMs       = 3000;   // Tick burst window, ms
+input double          InpTickMoveATR        = 0.15;   // Min directional move within window, ATR
+input int             InpTickMinTicks       = 6;      // Min ticks in the window
 input double          InpMinTrailSpreadMult = 2.50;   // Min trail >= spread * mult
 input double          InpTrailStepATR       = 0.15;   // Min price advance to modify stop order
 input int             InpMaxFlipsInBurst    = 1;      // Smart mode: max flips per burst
@@ -153,6 +159,17 @@ int      pHour[MAXPOS], pDow[MAXPOS];
 string   pComment[MAXPOS];
 datetime pATRBarTime = 0;   // LTF ATR cache: recompute once per closed bar (audit 6.1)
 datetime gPbPlaceBar = 0;   // bar time when the pullback limit was placed (B)
+
+
+//--- Tick-burst ring buffer (SYMBOL_TIME_MSC based, tester-safe)
+#define TICKBUF 512
+long     tkM[TICKBUF];
+double   tkB[TICKBUF];
+int      tkN = 0;
+double   gTickHighLvl = 0.0, gTickLowLvl = 0.0;
+datetime gTickLvlBar  = 0;
+bool     gTickArmUp   = false;   // re-armed after retreat back inside the range
+bool     gTickArmDn   = false;
 
 //+------------------------------------------------------------------+
 //| Time helpers: MSK clock with US-DST-aware server offset          |
@@ -357,6 +374,58 @@ bool CanEnter()
   }
 
 //+------------------------------------------------------------------+
+//| Tick trigger helpers                                             |
+//+------------------------------------------------------------------+
+void UpdateTickLevels()
+  {
+   datetime bt = iTime(_Symbol, InpTimeframe, 0);
+   if(bt == gTickLvlBar) return;
+   // breakout levels = extremes of the last InpBreakoutBars CLOSED bars
+   double hi = iHigh(_Symbol, InpTimeframe, 1);
+   double lo = iLow(_Symbol, InpTimeframe, 1);
+   for(int i = 2; i <= InpBreakoutBars; i++)
+     {
+      hi = MathMax(hi, iHigh(_Symbol, InpTimeframe, i));
+      lo = MathMin(lo, iLow(_Symbol, InpTimeframe, i));
+     }
+   gTickHighLvl = hi;
+   gTickLowLvl  = lo;
+   gTickLvlBar  = bt;
+  }
+
+void PushTick()
+  {
+   long   msc = SymbolInfoInteger(_Symbol, SYMBOL_TIME_MSC);
+   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   if(tkN < TICKBUF)
+     {
+      tkM[tkN] = msc; tkB[tkN] = bid; tkN++;
+     }
+   else
+     {
+      for(int i = 1; i < TICKBUF; i++) { tkM[i-1] = tkM[i]; tkB[i-1] = tkB[i]; }
+      tkM[TICKBUF-1] = msc; tkB[TICKBUF-1] = bid;
+     }
+  }
+
+// directional move over the burst window: 1 = up burst, -1 = down, 0 = none
+int TickBurstDir()
+  {
+   if(tkN < 2 || gLastATR <= 0.0) return(0);
+   long now = tkM[tkN-1];
+   long win = (long)InpTickWindowMs;
+   int  first = tkN - 1;
+   while(first > 0 && now - tkM[first-1] <= win)
+      first--;
+   if(tkN - first < InpTickMinTicks) return(0);
+   double move = tkB[tkN-1] - tkB[first];
+   double thr  = gLastATR * InpTickMoveATR;
+   if(move >=  thr) return(1);
+   if(move <= -thr) return(-1);
+   return(0);
+  }
+
+//+------------------------------------------------------------------+
 //| Daily trend gate: yesterday's close vs yesterday's EMA(D1).      |
 //| Uses only closed daily bars - deterministic, no intraday noise.  |
 //+------------------------------------------------------------------+
@@ -409,6 +478,7 @@ double SelfATR(ENUM_TIMEFRAMES tf, int period, int shift)
 //|   3 = both. 0/off = pure LTF ATR everywhere.                      |
 //+------------------------------------------------------------------+
 
+//+------------------------------------------------------------------+
 //+------------------------------------------------------------------+
 void OnTick()
   {
@@ -475,6 +545,35 @@ void OnTick()
 
    // Ensure at most 1 active position (if reverse stop filled in hedging, close older leg!)
    ReconcilePositionsAndManageTrail();
+
+   // Tick trigger (TickSniper-style): a directional tick burst crossing the
+   // breakout level enters IMMEDIATELY instead of waiting for the bar close —
+   // catches the impulse mid-move with a closer stop (bars path still works
+   // as fallback). Same guards as the bar path: session (already returned if
+   // out), hours, day stop, cooldown, spread, ATR ceiling, trend.
+   if(InpTickTrigger && CountMyPositions() == 0 && EntriesAllowedNow() && SpreadOK()
+      && (InpMaxEntryATR <= 0.0 || gLastATR <= InpMaxEntryATR))
+     {
+      UpdateTickLevels();
+      PushTick();
+      double askT = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+      double bidT = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+      // re-arm only after the price RETREATS back inside the range — otherwise
+      // the crossed level re-triggers every tick after each SL exit
+      double armBuf = gLastATR * 0.10;
+      if(bidT < gTickHighLvl - armBuf) gTickArmUp = true;
+      if(bidT > gTickLowLvl  + armBuf) gTickArmDn = true;
+      int tdir = TickBurstDir();
+      int dir = 0;
+      if(tdir > 0 && gTickArmUp && askT > gTickHighLvl) { dir = 1;  gTickArmUp = false; }
+      if(tdir < 0 && gTickArmDn && bidT < gTickLowLvl)  { dir = -1; gTickArmDn = false; }
+      if(dir != 0 && TrendOK(dir))
+        {
+         CancelMyPendingOrders();
+         flipsInBurst = 0;
+         OpenInitial(dir, "ISF2_TICK");
+        }
+     }
 
    datetime barTime = iTime(_Symbol, InpTimeframe, 0);
    if(barTime == lastBarTime)
@@ -919,7 +1018,7 @@ void ManagePullbackOrder(const int newSig)
   }
 
 //+------------------------------------------------------------------+
-void OpenInitial(int dir)
+void OpenInitial(int dir, string why = "ISF2_INIT")
   {
    if(!TrendOK(dir))
      {
@@ -965,8 +1064,8 @@ void OpenInitial(int dir)
                            : NormalizeDouble(px + trailDist, _Digits);
 
    bool ok = (dir > 0)
-             ? trade.Buy(lot, _Symbol, px, slPx, 0.0, "ISF2_INIT")
-             : trade.Sell(lot, _Symbol, px, slPx, 0.0, "ISF2_INIT");
+             ? trade.Buy(lot, _Symbol, px, slPx, 0.0, why)
+             : trade.Sell(lot, _Symbol, px, slPx, 0.0, why);
    // Audit 3.2: a true return from CTrade still needs a retcode check.
    uint rc = trade.ResultRetcode();
    if(ok && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_DONE_PARTIAL))
