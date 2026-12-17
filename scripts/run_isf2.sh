@@ -25,7 +25,7 @@ declare -A P=(
   [InpUseSwingStop]=false [InpSwingBars]=3 [InpFixedTrailPrice]=0.0 [InpFixedTightPrice]=0.0
   [InpMinStopPrice]=0.0 [InpMaxEntryATR]=9.0 [InpEntryImpulseMin]=0.0 [InpEntryImpulseMax]=0.0
   [InpPullbackEntry]=false [InpPullbackPct]=40.0 [InpPullbackBars]=3
-  [InpTickTrigger]=true [InpTickWindowMs]=1000 [InpTickMoveATR]=0.9 [InpTickMinTicks]=3 [InpTickMode]=0
+  [InpTickTrigger]=true [InpTickWindowMs]=1000 [InpTickMoveATR]=0.9 [InpTickMinTicks]=3 [InpTickMode]=0 [InpTrailPPM]=0 [InpTrailPPMMode]=0
   [InpMinTrailSpreadMult]=2.5 [InpTrailStepATR]=0.15 [InpMaxFlipsInBurst]=1 [InpMaxWhipsawLosses]=2
   [InpCooldownMinutes]=10
   [InpUseSession]=true [InpSessionStart]=12 [InpSessionEnd]=20

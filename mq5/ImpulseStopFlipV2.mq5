@@ -45,6 +45,8 @@ input double          InpAccelProfitATR     = 1.50;   // Profit in ATR to tighte
 input double          InpSuperTightATR      = 0.40;   // >0 Stage-3 trail after +BigProfitATR
 input double          InpBigProfitATR       = 2.60;   // Profit in ATR to enter Stage-3 super-tight trail
 input double          InpPartialTP_ATR      = 1.80;   // >0 closes PartialPct at +N*ATR once per position
+input int             InpTrailPPM           = 0;      // >0: trail unit = price*value/10000 (scale-free, replaces ATR)
+input int             InpTrailPPMMode       = 0;      // 0 = replace ATR, 1 = min(ATR, price%)
 input double          InpPartialPct         = 50.0;   // % of volume to close on PartialTP
 input bool            InpUseSwingStop       = false;  // Anchor initial stop at N-bar swing low/high + 0.25*ATR
 input int             InpSwingBars          = 3;      // Bars for structural swing stop
@@ -807,11 +809,17 @@ void ReconcilePositionsAndManageTrail()
    double openMove = (dir > 0) ? (gBestTrailAnchor - entry) : (entry - gBestTrailAnchor);
    double curMove  = (dir > 0) ? (bid - entry) : (entry - ask);
 
+   // Trail yardstick: gATReff (canon) or percent-of-price of the best anchor
+   // when InpTrailPPM > 0 — the same stage multipliers, scale-free unit.
+   // Mode 1 takes the TIGHTER of the two — the trail tightens on vol spikes.
+   double ppmUnit = (gBestTrailAnchor * InpTrailPPM / 10000.0);
+   double unit = (InpTrailPPM > 0) ? ((InpTrailPPMMode == 1) ? MathMin(gATReff, ppmUnit) : ppmUnit) : gATReff;
+
    // Partial Take Profit once when trade reaches +InpPartialTP_ATR
    // Partial TP uses the same effective ATR as the trail machinery so that
    // the partial and the accel trail stay consistently ordered (no partial
    // firing before the trail accel window on floored days).
-   if(InpPartialTP_ATR > 0.0 && !gPartialTaken && curMove >= gATReff * InpPartialTP_ATR)
+   if(InpPartialTP_ATR > 0.0 && !gPartialTaken && curMove >= unit * InpPartialTP_ATR)
      {
       double minLot  = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
       double stepLot = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP);
@@ -832,14 +840,17 @@ void ReconcilePositionsAndManageTrail()
          gPartialTaken = true;   // remainder too small to split — partial degenerates
      }
 
-   bool accelerated = (openMove >= gATReff * InpAccelProfitATR);
-   bool superTight  = (InpSuperTightATR > 0.0 && openMove >= gATReff * InpBigProfitATR);
+   bool accelerated = (openMove >= unit * InpAccelProfitATR);
+   bool superTight  = (InpSuperTightATR > 0.0 && openMove >= unit * InpBigProfitATR);
 
-   double baseTrail = (InpFixedTrailPrice > 0.0) ? InpFixedTrailPrice : (gATReff * InpTrailATR);
+   // Trail unit: ATR (canon) or percent-of-price (scale-free, InpTrailPPM).
+   // Stage multipliers (InpTrailATR/TightTrailATR/...) keep their meaning in
+   // either unit — geometry shape is unchanged, only the yardstick changes.
+   double baseTrail = (InpFixedTrailPrice > 0.0) ? InpFixedTrailPrice : (unit * InpTrailATR);
    if(InpMinStopPrice > 0.0) baseTrail = MathMax(baseTrail, InpMinStopPrice);
-   double tightTrail = (InpFixedTightPrice > 0.0) ? InpFixedTightPrice : (gATReff * InpTightTrailATR);
+   double tightTrail = (InpFixedTightPrice > 0.0) ? InpFixedTightPrice : (unit * InpTightTrailATR);
 
-   double rawTrail = superTight ? (gATReff * InpSuperTightATR) : (accelerated ? tightTrail : baseTrail);
+   double rawTrail = superTight ? (unit * InpSuperTightATR) : (accelerated ? tightTrail : baseTrail);
    double spreadFloor = spread * (superTight ? 1.5 : (accelerated ? MathMax(1.8, InpMinTrailSpreadMult * 0.7) : InpMinTrailSpreadMult));
    double trailDist = MathMax(rawTrail, MathMax(spreadFloor, minStops + spread + 5.0 * _Point));
 
@@ -1067,10 +1078,11 @@ void OpenInitial(int dir, string why = "ISF2_INIT")
    double spread = ask - bid;
    double minStops = MathMax((double)SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL),
                              (double)SymbolInfoInteger(_Symbol, SYMBOL_TRADE_FREEZE_LEVEL)) * _Point;
-   double baseTrail = (InpFixedTrailPrice > 0.0) ? InpFixedTrailPrice : (gATReff * InpTrailATR);
+   double px = (dir > 0) ? ask : bid;
+   double unitInit = (InpTrailPPM > 0) ? (px * InpTrailPPM / 10000.0) : gATReff;
+   double baseTrail = (InpFixedTrailPrice > 0.0) ? InpFixedTrailPrice : (unitInit * InpTrailATR);
    if(InpMinStopPrice > 0.0) baseTrail = MathMax(baseTrail, InpMinStopPrice);
    double trailDist = MathMax(baseTrail, MathMax(spread * InpMinTrailSpreadMult, minStops + spread + 5.0 * _Point));
-   double px = (dir > 0) ? ask : bid;
    if(InpUseSwingStop)
      {
       double sw = ComputeSwingStop(dir, px);
