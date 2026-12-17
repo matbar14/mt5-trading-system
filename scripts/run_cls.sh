@@ -10,8 +10,8 @@ DEPOSIT="$1"; shift
 declare -A P=(
   [InpTF]=5 [InpAtrPeriod]=14 [InpRangeBars]=24 [InpExpRatioMin]=1.00
   [InpWindow]=25 [InpAlpha]=0.5 [InpTercileMode]=1
-  [InpEntryMode]=1 [InpLimitOffset]=0.10 [InpLimitBars]=3 [InpMaxSpreadPts]=400
-  [InpTP_ATR]=1.50 [InpSL_ATR]=0.80 [InpMaxBars]=24 [InpTriggerMode]=0 [InpFalseBars]=6 [InpFadeBreakout]=false [InpRegimeFilter]=false [InpRegimeBars]=96 [InpRegimeCut]=0.30
+  [InpEntryMode]=0 [InpLimitOffset]=0.10 [InpLimitBars]=3 [InpMaxSpreadPts]=400
+  [InpTP_ATR]=2.50 [InpSL_ATR]=0.80 [InpMaxBars]=72 [InpTriggerMode]=0 [InpFalseBars]=6 [InpFadeBreakout]=false [InpRegimeFilter]=false [InpRegimeBars]=96 [InpRegimeCut]=0.30
   [InpRiskPct]=0.50 [InpUseSession]=false [InpSessionStart]=7 [InpSessionEnd]=21
   [InpMaxDailyLossPct]=3.0 [InpDebug]=false [InpMagic]=20261223 [InpSlippage]=30
 )
