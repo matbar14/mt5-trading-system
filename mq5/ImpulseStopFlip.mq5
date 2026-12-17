@@ -41,6 +41,8 @@ input double          InpFixedTrailPrice    = 0.0;    // >0 overrides ATR initia
 input double          InpFixedTightPrice    = 0.0;    // >0 overrides ATR tight trail with fixed price dist
 input double          InpMinStopPrice       = 0.0;    // Minimum initial stop floor in price units
 input double          InpMaxEntryATR        = 0.0;    // >0 skips entries when ATR exceeds this price level
+input double          InpEntryImpulseMin    = 0.0;    // >0 requires last closed bar range / ATR >= value
+input double          InpEntryImpulseMax    = 0.0;    // >0 skips entries when bar range / ATR exceeds value
 input double          InpMinTrailSpreadMult = 2.50;   // Min trail >= spread * mult
 input double          InpTrailStepATR       = 0.15;   // Min price advance to modify stop order
 input int             InpMaxFlipsInBurst    = 2;      // Smart mode: max flips per burst
@@ -55,7 +57,11 @@ input int             InpSessionStartHour   = 15;     // Server hour start (NY /
 input int             InpSessionEndHour     = 19;     // Server hour end
 input bool            InpCloseOutOfSession  = true;   // Flatten positions outside session
 input double          InpMaxSpreadATR       = 0.30;   // Max spread / M1 ATR
-input double          InpMaxDailyLossPct    = 3.0;    // Daily equity stop (%)
+input double          InpMaxDailyLossPct    = 3.0;    // Daily equity stop (%) - hard, 0 disables
+input int             InpMaxConsecLossDay   = 1;      // Stop new entries after N losing trades in a day (0 disables)
+input int             InpMaxTradesDay       = 0;      // Max entries per day (0 disables)
+input double          InpDDCutStartPct      = 0.0;    // >0: cut risk while equity is this far below peak (%)
+input double          InpDDCutFactor        = 0.5;    // risk multiplier while in that drawdown
 
 input group           "=== Execution ==="
 input long            InpMagic              = 20261217;
@@ -71,11 +77,14 @@ int      journal     = INVALID_HANDLE;
 datetime lastBarTime      = 0;
 datetime dayStamp         = 0;
 double   dayStartEquity   = 0.0;
+double   gPeakEquity      = 0.0;
 bool     dayBlocked       = false;
 datetime cooldownUntil    = 0;
 
 int      flipsInBurst     = 0;
 int      consecLosses     = 0;
+int      dayLossStreak    = 0;
+int      dayEntries       = 0;
 double   gLastATR         = 0.0;
 double   gBestTrailAnchor = 0.0; // Highest bid for Buy, lowest ask for Sell
 double   gStructStopPrice = 0.0; // Initial structural swing stop (when InpUseSwingStop)
@@ -86,6 +95,10 @@ bool     gPartialTaken    = false;
 string   gStatusReason    = "INIT";
 double   gLastBarRange    = 0.0;
 double   gLastZVol        = 0.0;
+double   fATR = 0.0, fZVol = 0.0, fSpread = 0.0, fSpreadATR = 0.0;
+double   fImpRange = 0.0, fDayRangeATR = 0.0, fDayEff = 0.0;
+int      fHour = 0, fDow = 0;
+double   fVol = 0.0;
 
 //+------------------------------------------------------------------+
 int OnInit()
@@ -105,7 +118,8 @@ int OnInit()
       journal = FileOpen(fn, FILE_WRITE | FILE_CSV | FILE_ANSI | FILE_COMMON, ';');
       if(journal != INVALID_HANDLE)
         {
-         FileWrite(journal, "time", "pos_id", "entry", "type", "vol", "price", "profit", "comm", "comment");
+         FileWrite(journal, "time", "pos_id", "entry", "type", "vol", "price", "profit", "comm", "comment",
+                   "atr", "zvol", "spread", "spread_atr", "imp_range", "day_range_atr", "day_eff", "hour", "dow");
          FileFlush(journal);
         }
      }
@@ -201,7 +215,7 @@ void OnTick()
      }
 
    // Daily stop or end-of-session flatten
-   if(dayBlocked || (InpCloseOutOfSession && !InSession()))
+   if((dayBlocked && CountMyPositions() > 0) || (InpCloseOutOfSession && !InSession()))
      {
       gStatusReason = dayBlocked ? "DAY_LOSS_STOP" : "OUT_OF_SESSION";
       FlattenAll();
@@ -223,7 +237,12 @@ void OnTick()
    lastBarTime = barTime;
 
    if(!InSession()) { gStatusReason = "OUT_OF_SESSION"; if(showPanel) UpdatePanel(); return; }
-   if(dayBlocked) { gStatusReason = "DAY_LOSS_STOP"; if(showPanel) UpdatePanel(); return; }
+   if(DayEntriesBlocked())
+     {
+      gStatusReason = dayBlocked ? "DAY_LOSS_STOP" : "AFTER_LOSS_STOP";
+      if(showPanel) UpdatePanel();
+      return;
+     }
    if(TimeCurrent() < cooldownUntil) { gStatusReason = "COOLDOWN"; if(showPanel) UpdatePanel(); return; }
 
    // If already holding a position or pending straddle, nothing new to start on bar
@@ -499,6 +518,21 @@ double ComputeSwingStop(int dir, double entry)
 //+------------------------------------------------------------------+
 void OpenInitial(int dir)
   {
+   if(InpEntryImpulseMin > 0.0 || InpEntryImpulseMax > 0.0)
+     {
+      double impulse = CurrentImpulseRatio();
+      if(InpEntryImpulseMin > 0.0 && impulse < InpEntryImpulseMin)
+        {
+         gStatusReason = "IMPULSE_TOO_SMALL";
+         return;
+        }
+      if(InpEntryImpulseMax > 0.0 && impulse > InpEntryImpulseMax)
+        {
+         gStatusReason = "IMPULSE_TOO_BIG";
+         return;
+        }
+     }
+
    double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
    double spread = ask - bid;
@@ -524,6 +558,7 @@ void OpenInitial(int dir)
      {
       gLastPosTicket   = 0; // picked up on next check
       gBestTrailAnchor = px;
+      dayEntries++;
      }
   }
 
@@ -586,6 +621,18 @@ int DetectImpulseSignal()
   }
 
 //+------------------------------------------------------------------+
+double RiskMultiplier()
+  {
+   double equity = AccountInfoDouble(ACCOUNT_EQUITY);
+   if(equity > gPeakEquity || gPeakEquity <= 0.0)
+      gPeakEquity = equity;
+   if(InpDDCutStartPct <= 0.0 || gPeakEquity <= 0.0)
+      return(1.0);
+   double dd = (gPeakEquity - equity) / gPeakEquity * 100.0;
+   return(dd >= InpDDCutStartPct ? MathMax(0.05, InpDDCutFactor) : 1.0);
+  }
+
+//+------------------------------------------------------------------+
 double ComputeLot(double stopDistPrice)
   {
    double minLot  = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
@@ -604,7 +651,7 @@ double ComputeLot(double stopDistPrice)
    if(tickSize <= 0.0 || tickVal <= 0.0 || stopDistPrice <= 0.0)
       return(minLot);
 
-   double riskMoney = AccountInfoDouble(ACCOUNT_BALANCE) * (InpRiskPercent / 100.0);
+   double riskMoney = AccountInfoDouble(ACCOUNT_BALANCE) * (InpRiskPercent / 100.0) * RiskMultiplier();
    double moneyPerLot = (stopDistPrice / tickSize) * tickVal;
    if(moneyPerLot <= 0.0) return(minLot);
 
@@ -694,6 +741,18 @@ bool InSession()
   }
 
 //+------------------------------------------------------------------+
+bool DayEntriesBlocked()
+  {
+   if(dayBlocked)
+      return(true);
+   if(InpMaxConsecLossDay > 0 && dayLossStreak >= InpMaxConsecLossDay)
+      return(true);
+   if(InpMaxTradesDay > 0 && dayEntries >= InpMaxTradesDay)
+      return(true);
+   return(false);
+  }
+
+//+------------------------------------------------------------------+
 void RebuildDayState()
   {
    MqlDateTime t;
@@ -706,12 +765,65 @@ void RebuildDayState()
       dayStartEquity = AccountInfoDouble(ACCOUNT_EQUITY);
       dayBlocked = false;
       consecLosses = 0;
+      dayLossStreak = 0;
+      dayEntries = 0;
      }
    if(dayStartEquity > 0.0)
      {
       double dd = (dayStartEquity - AccountInfoDouble(ACCOUNT_EQUITY)) / dayStartEquity * 100.0;
       if(dd >= InpMaxDailyLossPct) dayBlocked = true;
      }
+  }
+
+//+------------------------------------------------------------------+
+double CurrentImpulseRatio()
+  {
+   if(gLastATR <= 0.0)
+      return(0.0);
+   MqlRates r[];
+   ArraySetAsSeries(r, true);
+   if(CopyRates(_Symbol, InpTimeframe, 1, 2, r) < 2)
+      return(0.0);
+   return((r[0].high - r[0].low) / gLastATR);
+  }
+
+//+------------------------------------------------------------------+
+void CaptureEntryFeatures()
+  {
+   MqlDateTime t;
+   TimeToStruct(TimeCurrent(), t);
+   fHour = t.hour;
+   fDow  = t.day_of_week;
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   fSpread = (ask - bid) / _Point;
+   fATR    = gLastATR;
+   fZVol   = gLastZVol;
+   fSpreadATR = (fATR > 0.0) ? (ask - bid) / fATR : 0.0;
+
+   MqlRates r[];
+   ArraySetAsSeries(r, true);
+   if(CopyRates(_Symbol, InpTimeframe, 1, 5, r) >= 2 && fATR > 0.0)
+      fImpRange = (r[0].high - r[0].low) / fATR;
+   else
+      fImpRange = 0.0;
+
+   datetime dayStart = TimeCurrent() - (t.hour * 3600 + t.min * 60 + t.sec);
+   double hi = iHigh(_Symbol, InpTimeframe, iBarShift(_Symbol, InpTimeframe, dayStart, false));
+   double lo = iLow(_Symbol, InpTimeframe, iBarShift(_Symbol, InpTimeframe, dayStart, false));
+   int first = iBarShift(_Symbol, InpTimeframe, dayStart, false);
+   double dayHigh = 0.0, dayLow = 0.0;
+   for(int i = 0; i <= first; i++)
+     {
+      double h = iHigh(_Symbol, InpTimeframe, i);
+      double l = iLow(_Symbol, InpTimeframe, i);
+      if(h > dayHigh) dayHigh = h;
+      if(dayLow == 0.0 || l < dayLow) dayLow = l;
+     }
+   double dayRange = dayHigh - dayLow;
+   fDayRangeATR = (fATR > 0.0) ? dayRange / fATR : 0.0;
+   double dayOpen = iOpen(_Symbol, InpTimeframe, first);
+   fDayEff = (dayRange > 0.0) ? MathAbs(ask - dayOpen) / dayRange : 0.0;
   }
 
 //+------------------------------------------------------------------+
@@ -725,6 +837,11 @@ void OnTradeTransaction(const MqlTradeTransaction &trans,
    if(HistoryDealGetInteger(trans.deal, DEAL_MAGIC) != InpMagic) return;
 
    int entry = (int)HistoryDealGetInteger(trans.deal, DEAL_ENTRY);
+   if(entry == DEAL_ENTRY_IN)
+     {
+      fVol = HistoryDealGetDouble(trans.deal, DEAL_VOLUME);
+      CaptureEntryFeatures();
+     }
    if(entry == DEAL_ENTRY_OUT || entry == DEAL_ENTRY_INOUT)
      {
       double net = HistoryDealGetDouble(trans.deal, DEAL_PROFIT) +
@@ -733,12 +850,14 @@ void OnTradeTransaction(const MqlTradeTransaction &trans,
       if(net < 0.0)
         {
          consecLosses++;
+         dayLossStreak++;
          if(consecLosses >= InpMaxWhipsawLosses && InpMode != FLIP_ALWAYS)
             cooldownUntil = TimeCurrent() + InpCooldownMinutes * 60;
         }
-      else
+      else if(net > 0.0)
         {
          consecLosses = 0;
+         dayLossStreak = 0;
         }
      }
 
@@ -754,7 +873,16 @@ void OnTradeTransaction(const MqlTradeTransaction &trans,
                 DoubleToString(HistoryDealGetDouble(trans.deal, DEAL_PRICE), _Digits),
                 DoubleToString(HistoryDealGetDouble(trans.deal, DEAL_PROFIT), 2),
                 DoubleToString(HistoryDealGetDouble(trans.deal, DEAL_COMMISSION), 2),
-                HistoryDealGetString(trans.deal, DEAL_COMMENT));
+                HistoryDealGetString(trans.deal, DEAL_COMMENT),
+                DoubleToString(fATR, _Digits),
+                DoubleToString(fZVol, 2),
+                DoubleToString(fSpread, 0),
+                DoubleToString(fSpreadATR, 4),
+                DoubleToString(fImpRange, 2),
+                DoubleToString(fDayRangeATR, 2),
+                DoubleToString(fDayEff, 3),
+                (string)fHour,
+                (string)fDow);
       FileFlush(journal);
      }
   }

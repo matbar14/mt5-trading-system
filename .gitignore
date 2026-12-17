@@ -13,3 +13,6 @@ research/.tg_state.json
 *.log
 backtest/results/*
 !backtest/results/.gitkeep
+
+# Exported bar dumps (hundreds of MB, reproducible with ExportBars)
+backtest/data/
