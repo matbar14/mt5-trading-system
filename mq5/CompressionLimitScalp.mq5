@@ -37,7 +37,8 @@ input group           "=== Entry ==="
 input int             InpEntryMode      = 1;     // 0 market, 1 limit pullback
 input double          InpLimitOffset    = 0.10;  // limit offset inside the break, ATR
 input int             InpLimitBars      = 3;     // cancel the limit after N bars
-input int             InpMaxSpreadPts   = 60;
+input int             InpMaxSpreadPts   = 400;
+input double          InpMaxCostAtr      = 0.0;  // max spread/ATR allowed (0 = off)
 
 input group           "=== Exits ==="
 input double          InpTP_ATR         = 1.50;
@@ -368,6 +369,8 @@ void OnTick()
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
    double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
    if((ask - bid) / _Point > InpMaxSpreadPts) return;
+   double costAtr = (ask - bid) / MathMax(atrNow, 1e-9);
+   if(InpMaxCostAtr > 0.0 && costAtr > InpMaxCostAtr) return;
 
    double slDist = InpSL_ATR * atrNow;
    double tpDist = InpTP_ATR * atrNow;
