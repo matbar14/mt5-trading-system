@@ -66,6 +66,10 @@ input int             InpTickWindowMs       = 3000;   // Tick burst window, ms
 input double          InpTickMoveATR        = 0.15;   // Mode 0: min directional move within window, ATR
 input int             InpTickMinTicks       = 6;      // Mode 0: min ticks in window / Mode 1: same-direction streak
 input int             InpTickMode           = 0;      // Burst yardstick: 0 = ATR move, 1 = tick streak (scale-free)
+input group           "=== Hawkes inefficiency regime ==="
+input int             InpMaxHawkesI         = 0;      // >0 skips entries when intensity >= this (0 = off)
+input int             InpHawkesWindow       = 48;     // Intensity window, M5 bars (48 = 4h)
+input double          InpHawkesSig          = 2.0;    // "Big" return threshold (seasonal sigmas)
 input double          InpMinTrailSpreadMult = 2.50;   // Min trail >= spread * mult
 input double          InpTrailStepATR       = 0.15;   // Min price advance to modify stop order
 input int             InpMaxFlipsInBurst    = 1;      // Smart mode: max flips per burst
@@ -373,7 +377,46 @@ bool CanEnter()
    if(InpBlockMonday && t.day_of_week == MONDAY) return(false);
    for(int i = 0; i < ArraySize(gBlockHours); i++)
       if(t.hour == gBlockHours[i]) return(false);
+   if(InpMaxHawkesI > 0 && gHawkesI >= InpMaxHawkesI) return(false);
    return(true);
+  }
+
+//+------------------------------------------------------------------+
+//| Hawkes inefficiency regime (density of >Sig seasonal-sigma M5    |
+//| returns in the last InpHawkesWindow bars)                        |
+//+------------------------------------------------------------------+
+double   gTodMed[24];
+datetime gTodBar = 0;
+double   gPrevClose5 = 0.0;
+double   gHawkesI = 0.0;
+
+void UpdateHawkes()
+  {
+   datetime b5 = iTime(_Symbol, PERIOD_M5, 1);
+   if(b5 == 0 || b5 == gTodBar) return;
+   gTodBar = b5;
+   double c5 = iClose(_Symbol, PERIOD_M5, 1);
+   if(gPrevClose5 > 0.0)
+     {
+      double r = MathAbs(c5 - gPrevClose5);
+      MqlDateTime t5;
+      TimeToStruct(b5, t5);
+      int h = t5.hour;
+      if(gTodMed[h] <= 0.0) gTodMed[h] = r;
+      else                  gTodMed[h] = gTodMed[h] * 0.99 + r * 0.01;
+      gHawkesI = 0.0;
+      for(int k = 1; k <= InpHawkesWindow; k++)
+        {
+         double ck = iClose(_Symbol, PERIOD_M5, k + 1);
+         double pk = iClose(_Symbol, PERIOD_M5, k + 2);
+         double rk = MathAbs(ck - pk);
+         MqlDateTime tk;
+         TimeToStruct(iTime(_Symbol, PERIOD_M5, k + 1), tk);
+         double sk = gTodMed[tk.hour];
+         if(sk > 0.0 && rk / sk >= InpHawkesSig) gHawkesI += 1.0;
+        }
+     }
+   gPrevClose5 = c5;
   }
 
 //+------------------------------------------------------------------+
@@ -511,6 +554,7 @@ void OnTick()
    if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) && !MQLInfoInteger(MQL_TESTER)) { gStatusReason = "TERM_ALGO_OFF"; if(showPanel) UpdatePanel(); return; }
 
    RebuildDayState();
+   UpdateHawkes();
 
    // Audit 6.2: retry the HTF warm-up check as history arrives.
    if(!gHTFOk && Bars(_Symbol, InpHTF) >= InpATRPeriod * 20 + 2)

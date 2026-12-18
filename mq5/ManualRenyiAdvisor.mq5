@@ -38,10 +38,19 @@ input int    InpHistoryBars      = 140;    // Bars of SuperTrend shelves & arrow
 input bool   InpDrawChartOverlay = true;   // Draw SuperTrend shelves, arrows & SL line
 input bool   InpAlertSignals     = true;   // Popup alert on Tier 1/2 entry or EXIT warning
 input bool   InpSoundAlert       = true;   // Play sound on alert
+input int    InpHawkesWindow     = 48;     // Hawkes intensity window, M5 bars (48 = 4h)
+input double InpHawkesSig        = 2.0;    // "Big" return threshold (seasonal sigmas)
+input double InpHawkesStorm      = 12.0;   // Intensity >= this => ШТОРМ regime
 
 string   PREFIX_OBJ = "MRA_";
 datetime gLastBar   = 0;
 datetime gLastAlert = 0;
+
+// --- Hawkes intensity state (density of >Sig seasonal-sigma M5 returns in window)
+double   gTodMed[24];
+datetime gTodBar = 0;
+double   gPrevClose5 = 0.0;
+double   gHawkesI = 0.0;
 
 // Cached closed-bar analysis state
 int      gDir          = 0;
@@ -102,6 +111,7 @@ void OnDeinit(const int reason)
 //+------------------------------------------------------------------+
 void OnTick()
   {
+   UpdateHawkes();
    datetime bt = iTime(_Symbol, _Period, 0);
    if(bt != 0 && bt != gLastBar)
      {
@@ -120,6 +130,38 @@ void OnTick()
 void OnTimer()
   {
    UpdateHUD();
+  }
+
+//+------------------------------------------------------------------+
+void UpdateHawkes()
+  {
+   // seasonality profile + intensity on each closed M5 bar (US500ORB v2.1 core)
+   datetime b5 = iTime(_Symbol, PERIOD_M5, 1);
+   if(b5 == 0 || b5 == gTodBar) return;
+   gTodBar = b5;
+   double c5 = iClose(_Symbol, PERIOD_M5, 1);
+   if(gPrevClose5 > 0.0)
+     {
+      double r = MathAbs(c5 - gPrevClose5);
+      MqlDateTime t5;
+      TimeToStruct(b5, t5);
+      int h = t5.hour;
+      if(gTodMed[h] <= 0.0) gTodMed[h] = r;
+      else                  gTodMed[h] = gTodMed[h] * 0.99 + r * 0.01;
+      double sig = MathMax(gTodMed[h], 1e-12);
+      gHawkesI = 0.0;
+      for(int k = 1; k <= InpHawkesWindow; k++)
+        {
+         double ck = iClose(_Symbol, PERIOD_M5, k + 1);
+         double pk = iClose(_Symbol, PERIOD_M5, k + 2);
+         double rk = MathAbs(ck - pk);
+         MqlDateTime tk;
+         TimeToStruct(iTime(_Symbol, PERIOD_M5, k + 1), tk);
+         double sk = gTodMed[tk.hour];
+         if(sk > 0.0 && rk / sk >= InpHawkesSig) gHawkesI += 1.0;
+        }
+     }
+   gPrevClose5 = c5;
   }
 
 //+------------------------------------------------------------------+
@@ -590,7 +632,7 @@ void UpdateHUD()
    InspectManualPositions(mDir, mVol, mPnl, mSL);
 
    int boxW = 465;
-   int boxH = (mDir != 0) ? 204 : 164;
+   int boxH = (mDir != 0) ? 228 : 188;
    string bgName = PREFIX_OBJ + "HUD_BG";
    if(ObjectFind(0, bgName) < 0)
      {
@@ -634,21 +676,28 @@ void UpdateHUD()
             StringFormat("ATR: %.1f п. | Спред: %.2f п. (%.0f%% ATR)", atrPip, spPips, spRat),
             spreadWarn ? clrTomato : clrSilver, 9, false);
 
+   string hRegime = (gHawkesI >= InpHawkesStorm) ? "ШТОРМ (импульсы выгорают)" : "ШТИЛЬ (расширения живы)";
+   color  hRegCol = (gHawkesI >= InpHawkesStorm) ? clrOrangeRed : clrLimeGreen;
+   PutLabel("L10", tx, y0 + 104,
+            StringFormat("Hawkes I: %.0f (>= %.0f ШТОРМ) | Режим: %s",
+                         gHawkesI, InpHawkesStorm, hRegime),
+            hRegCol, 9, true);
+
    if(gClosedTier >= 1 && inSess && !spreadWarn && !eodWarn)
      {
-      PutLabel("L6", tx, y0 + 104,
+      PutLabel("L6", tx, y0 + 128,
                StringFormat("Лот (%s, T%d): %.2f (риск %.2f%% = $%.0f)",
                             (gDir > 0 ? "BUY" : "SELL"), gClosedTier, activeLot, activeRisk, riskUsd),
                clrAqua, 9, true);
      }
    else
      {
-      PutLabel("L6", tx, y0 + 104,
+      PutLabel("L6", tx, y0 + 128,
                StringFormat("Вход: ПРОПУСК (Справ: T1=%.2f | T2=%.2f лота)", lotT1, lotT2),
                clrSilver, 9, false);
      }
 
-   PutLabel("L7", tx, y0 + 124,
+   PutLabel("L7", tx, y0 + 148,
             StringFormat("Стоп SuperTrend: %s (%.1f п.)",
                          DoubleToString(gSTBand, _Digits), slPips),
             (gDir > 0) ? clrLimeGreen : clrTomato, 9, false);
@@ -668,11 +717,11 @@ void UpdateHUD()
          posHint = StringFormat("ПОДТЯНИ SL -> %s", DoubleToString(gSTBand, _Digits));
          posCol  = clrGold;
         }
-      PutLabel("L8", tx, y0 + 148,
+      PutLabel("L8", tx, y0 + 172,
                StringFormat("Открыто: %s %.2f | P/L: %+.2f USD",
                             (mDir > 0 ? "BUY" : "SELL"), mVol, mPnl),
                (mPnl >= 0.0) ? clrLimeGreen : clrOrange, 9, true);
-      PutLabel("L9", tx, y0 + 168, posHint, posCol, 9, true);
+      PutLabel("L9", tx, y0 + 192, posHint, posCol, 9, true);
      }
    else
      {
