@@ -8,8 +8,8 @@
 //|   Never opens trades automatically.                              |
 //+------------------------------------------------------------------+
 #property copyright "Alex"
-#property version   "2.41"
-#property description "Predictive manual advisor v2.41: Soft H4 D_0.5 tiering (allows intraday trades when H4 flat), live broken-box detection, calm H1 entries & EU sizing"
+#property version   "2.50"
+#property description "Predictive manual advisor v2.50: Bipower Variation BV14, Anchored Daily VWAP, Soft H4 D_0.5, Calm Early-Box & Pullback entries, EDE-Flow & EU sizing"
 #property strict
 
 enum ENUM_SIGN_MODE
@@ -63,9 +63,11 @@ input double         InpHawkesStorm      = 12.0;           // Intensity >= this 
 
 input group "=== Calm Non-Breakout Entries (H1 Verified) ==="
 input bool           InpEnableCalmEntries = true;          // Включить спокойные входы БЕЗ пробоя коробки
-input bool           InpUseHTFGate        = true;          // Фильтровать спокойные входы по потоку старшего ТФ H4 (D_0.5)
+input bool           InpUseHTFGate        = true;          // Мягкий фильтр спокойных входов по H4 (D_0.5)
+input bool           InpUseBipowerVol     = true;          // Bipower Variation (BV14) вместо ATR для стопов (анти-шпилька)
+input bool           InpUseDailyVWAPPull  = true;          // Откат к VWAP дня на FX/Металлах (на 24/7 крипте — EMA14)
 input double         InpCalmFlowThr       = 0.28;          // Порог скрытого потока внутри бокса (0.55*CLV + 0.45*D10)
-input double         InpPullbackTouchATR  = 0.25;          // Допуск касания EMA14 для отката, в ATR
+input double         InpPullbackTouchATR  = 0.25;          // Допуск касания уровня (VWAP/EMA14) для отката, в ATR
 
 input group "=== Intra-Bar Tick-Burst & Box Breakout ==="
 input bool           InpEnableTickBurst  = true;           // Тиковый пробой коробки (выкл. = только спокойные входы)
@@ -135,7 +137,11 @@ double   gFastJRev10   = 0.0;   // Fast 10-bar dip-buy (102) vs rally-sell (120)
 double   gFlowScore    = 0.0;   // Composite hidden absorption pressure [-1..+1]
 double   gCalmFlow10   = 0.0;   // Verified H1 early-box score: 0.55*FlowCLV10 + 0.45*FastD10
 double   gEMA14        = 0.0;   // Current EMA14 price level for pullback entries
+double   gDailyVWAP    = 0.0;   // Anchored Daily VWAP (reset 00:00 server time)
+double   gBV14         = 0.0;   // Bipower Variation (BV14) jump-resistant volatility in price units
+double   gVolUnit      = 0.0;   // Active risk/stop volatility unit (BV14 or ATR14)
 bool     gInPrevBox    = false; // True if latest closed bar sits inside previous 10-bar box
+bool     gUseVWAPNow   = false; // True when VWAP_Day is the active pullback level (FX/Metals)
 
 // --- Closed HTF (H4) Flow-Weighted Signed Renyi Context (zero lookahead!) ---
 bool     gHtfReady     = false;
@@ -820,13 +826,23 @@ void RecomputeChart()
 
    double liveSpread = MathMax(0.0, SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID));
 
-   double atr[], stVal[], wFlow[];
+   double atr[], bv[], stVal[], wFlow[];
    int    stDir[], pat[];
    ArrayResize(atr, n);
+   ArrayResize(bv, n);
    ArrayResize(stVal, n);
    ArrayResize(stDir, n);
    ArrayResize(wFlow, n);
    ArrayResize(pat, n);
+
+   // Anchored Daily VWAP state (reset at 00:00 server day)
+   double dayTypV = 0.0, dayVol = 0.0, curVWAP = r[0].close;
+   int    curDayOfYear = -1;
+   bool   useVWAPRef   = (InpUseDailyVWAPPull && !IsCrypto247());
+   double bpArr[];
+   ArrayResize(bpArr, n);
+   ArrayInitialize(bpArr, 0.0);
+   double bpRunSum = 0.0;
 
    double trSum  = 0.0;
    double upper  = 0.0, lower = 0.0;
@@ -962,6 +978,31 @@ void RecomputeChart()
         }
       else
          atr[i] = (atr[i - 1] * (InpATRPeriod - 1) + tr) / (double)InpATRPeriod;
+
+      // Bipower Variation (jump-immune continuous volatility, scaled to ATR units)
+      if(i >= 2)
+         bpArr[i] = 1.57079632679 * MathAbs(r[i].close - r[i - 1].close) * MathAbs(r[i - 1].close - r[i - 2].close);
+      bpRunSum += bpArr[i];
+      if(i >= InpATRPeriod) bpRunSum -= bpArr[i - InpATRPeriod];
+      int bpCnt = (i + 1 < InpATRPeriod) ? (i + 1) : InpATRPeriod;
+      double bvRaw = MathSqrt(MathMax(bpRunSum / MathMax((double)bpCnt, 1.0), 1e-18)) * 1.25;
+      bv[i] = (i >= InpATRPeriod && bvRaw > _Point) ? bvRaw : atr[i];
+      double volUnit_i = InpUseBipowerVol ? bv[i] : atr[i];
+
+      // Anchored Daily VWAP (reset at calendar day boundary)
+      MqlDateTime dtv;
+      TimeToStruct(r[i].time, dtv);
+      if(dtv.day_of_year != curDayOfYear)
+        {
+         curDayOfYear = dtv.day_of_year;
+         dayTypV = 0.0;
+         dayVol  = 0.0;
+        }
+      double tv_w  = MathMax((double)r[i].tick_volume, 1.0);
+      double typ_w = (r[i].high + r[i].low + r[i].close) / 3.0;
+      dayTypV += typ_w * tv_w;
+      dayVol  += tv_w;
+      curVWAP  = (dayVol > 0.0) ? (dayTypV / dayVol) : r[i].close;
 
       double tv = MathMax((double)r[i].tick_volume, 1.0);
       emaVol = (i == 0) ? tv : (emaVol * (1.0 - aVol) + tv * aVol);
@@ -1319,13 +1360,14 @@ void RecomputeChart()
       bool freshEarly = (rawEarlyDir != 0 && rawEarlyDir != prevRawEarlyDir);
       prevRawEarlyDir = rawEarlyDir;
 
-      // Mode 5: Calm EMA14 Trend Pullback + H4 D_0.5 alignment
+      // Mode 5: Calm Trend Pullback (Daily VWAP on FX/Metals -> 6/6 green! / EMA14 on 24/7 crypto)
+      double pullLvl_i = useVWAPRef ? curVWAP : ema14;
       int rawPullDir = 0;
       if(InpEnableCalmEntries && isCalm && hRW <= MathMin(0.95, highRenyi + 0.01))
         {
-         if(sD05 >= 0.12 && r[i].low <= ema14 + InpPullbackTouchATR * atr[i] && r[i].close > ema14 && clv_i >= 0.20 && htfAllowUp)
+         if(sD05 >= 0.12 && r[i].low <= pullLvl_i + InpPullbackTouchATR * atr[i] && r[i].close > pullLvl_i && clv_i >= 0.20 && htfAllowUp)
             rawPullDir = 1;
-         else if(sD05 <= -0.12 && r[i].high >= ema14 - InpPullbackTouchATR * atr[i] && r[i].close < ema14 && clv_i <= -0.20 && htfAllowDn)
+         else if(sD05 <= -0.12 && r[i].high >= pullLvl_i - InpPullbackTouchATR * atr[i] && r[i].close < pullLvl_i && clv_i <= -0.20 && htfAllowDn)
             rawPullDir = -1;
         }
       bool freshPull = (rawPullDir != 0 && rawPullDir != prevRawPullDir);
@@ -1366,7 +1408,7 @@ void RecomputeChart()
          if(freshEarly && !ep3Open)
            {
             double sl3 = 0.0, tp3 = 0.0, rd3 = 0.0;
-            ComputeTrendLevels(rawEarlyDir, r[i].close, sp_i, atr[i], dir, stVal[i], sl3, tp3, rd3);
+            ComputeTrendLevels(rawEarlyDir, r[i].close, sp_i, volUnit_i, dir, stVal[i], sl3, tp3, rd3);
             ep3Open  = true; ep3Side = rawEarlyDir; ep3Age = 0;
             ep3Entry = (rawEarlyDir > 0) ? (r[i].close + sp_i) : r[i].close;
             ep3RDist = rd3;  ep3SL   = sl3;
@@ -1374,7 +1416,7 @@ void RecomputeChart()
          if(freshPull && !ep4Open)
            {
             double sl4 = 0.0, tp4 = 0.0, rd4 = 0.0;
-            ComputeTrendLevels(rawPullDir, r[i].close, sp_i, atr[i], dir, stVal[i], sl4, tp4, rd4);
+            ComputeTrendLevels(rawPullDir, r[i].close, sp_i, volUnit_i, dir, stVal[i], sl4, tp4, rd4);
             ep4Open  = true; ep4Side = rawPullDir; ep4Age = 0;
             ep4Entry = (rawPullDir > 0) ? (r[i].close + sp_i) : r[i].close;
             ep4RDist = rd4;  ep4SL   = sl4;
@@ -1478,6 +1520,10 @@ void RecomputeChart()
          gPullPostER   = postPl;
          gCalmFlow10   = calmFlow_i;
          gEMA14        = NormalizeDouble(ema14, _Digits);
+         gDailyVWAP    = NormalizeDouble(curVWAP, _Digits);
+         gBV14         = bv[i];
+         gVolUnit      = volUnit_i;
+         gUseVWAPNow   = useVWAPRef;
          gInPrevBox    = inPrevBox_i;
          gHtfReady     = htfReady_i;
          gHtfD05       = htfD_i;
@@ -1610,6 +1656,17 @@ void RecomputeChart()
          ObjectSetInteger(0, blName, OBJPROP_SELECTABLE, false);
         }
 
+      if(gDailyVWAP > 0.0 && gUseVWAPNow)
+        {
+         string vwLine = PREFIX_OBJ + "OV_VWAP";
+         ObjectCreate(0, vwLine, OBJ_HLINE, 0, 0, gDailyVWAP);
+         ObjectSetInteger(0, vwLine, OBJPROP_STYLE, STYLE_DOT);
+         ObjectSetInteger(0, vwLine, OBJPROP_WIDTH, 1);
+         ObjectSetInteger(0, vwLine, OBJPROP_COLOR, clrGold);
+         ObjectSetInteger(0, vwLine, OBJPROP_BACK, true);
+         ObjectSetInteger(0, vwLine, OBJPROP_SELECTABLE, false);
+        }
+
       // Refresh HUD objects after recreating chart overlays so HUD always stays top-most in Z-order
       ObjectsDeleteAll(0, PREFIX_OBJ + "HUD_");
      }
@@ -1645,8 +1702,9 @@ void CheckBarAlerts()
      {
       gLastAlert = closedTime;
       string sideRu   = (gLastSigDir > 0) ? "ПОКУПКА (BUY)" : "ПРОДАЖА (SELL)";
-      string kindRu   = "базовый сигнал";
-      if(gLastSigMode == 5)      kindRu = "спокойный откат к EMA14 в тренде";
+      string lvlName = gUseVWAPNow ? "VWAP дня" : "EMA14";
+      string kindRu  = "базовый сигнал";
+      if(gLastSigMode == 5)      kindRu = "спокойный откат к " + lvlName + " в тренде";
       else if(gLastSigMode == 4) kindRu = "ранний вход внутри коробки до пробоя";
       else if(gLastSigMode == 2) kindRu = "возврат после перегрева в шуме";
       else if(gLastSigTier >= 2) kindRu = "сильный трендовый перекос";
@@ -1963,7 +2021,8 @@ void UpdateHUD()
    else if(actSide == 0 && gATR > _Point)
      {
       double rdTmp = 0.0;
-      ComputeTrendLevels(refSide, (bid > 0.0 ? bid : gClosedClose), spread, gATR, gSTDir, gSTBand, slPrice, tpPrice, rdTmp);
+      double vuNow = (InpUseBipowerVol && gVolUnit > _Point) ? gVolUnit : gATR;
+      ComputeTrendLevels(refSide, (bid > 0.0 ? bid : gClosedClose), spread, vuNow, gSTDir, gSTBand, slPrice, tpPrice, rdTmp);
      }
    double slDist     = MathAbs(entryRef - slPrice);
    string slDistStr  = FormatAbsDelta(slDist, pipSz);
@@ -2022,10 +2081,11 @@ void UpdateHUD()
       string sWord = (actSide > 0) ? "ПОКУПАТЬ (BUY)" : "ПРОДАВАТЬ (SELL)";
       if(actMode == 5)
         {
-         actText   = StringFormat("ВХОД: %s — ОТКАТ К EMA14", sWord);
+         string lvlName = gUseVWAPNow ? "VWAP ДНЯ" : "EMA14";
+         actText   = StringFormat("ВХОД: %s — ОТКАТ К %s", sWord, lvlName);
          whyText   = (actSide > 0)
-                     ? "Спокойный выкуп провала от EMA14 в живом тренде (без погони за пробоем)."
-                     : "Спокойная продажа отскока от EMA14 в нисходящей волне (без пробоя).";
+                     ? StringFormat("Спокойный выкуп провала от %s в живом тренде (без пробоя).", lvlName)
+                     : StringFormat("Спокойная продажа отскока от %s в волне вниз (без пробоя).", lvlName);
          accentCol = (actSide > 0) ? C'56,189,248' : C'250,204,21';
          heroBg    = (actSide > 0) ? C'18,36,48'   : C'42,35,18';
         }
@@ -2363,8 +2423,10 @@ void UpdateHUD()
       string exitRule = IsSpikyMetal() ? "Фикс 50% на +1.8 ATR, остаток на короткий трейл в БУ"
                                        : ((actMode == 2) ? "Закрыть целиком у расчётной цели возврата к балансу"
                                                          : "Вести по линии тренд-защиты без раннего безубытка");
+      string lvlName = gUseVWAPNow ? "VWAP дня" : "EMA14";
+      double lvlVal  = gUseVWAPNow ? gDailyVWAP : gEMA14;
       string srcDesc  = "Поток Реньи (тренд)";
-      if(actMode == 5)      srcDesc = StringFormat("Откат к EMA14 (%s) — спокойный вход в тренд", DoubleToString(gEMA14, _Digits));
+      if(actMode == 5)      srcDesc = StringFormat("Откат к %s (%s) — спокойный вход в тренд", lvlName, DoubleToString(lvlVal, _Digits));
       else if(actMode == 4) srcDesc = StringFormat("Внутри коробки (поток %+.2f) — вход до пробоя", gCalmFlow10);
       else if(actMode == 3) srcDesc = "Тиковый удар через границу коробки (пробой)";
       else if(actMode == 2) srcDesc = "Возврат после перегрева цены в шуме (Fade)";
@@ -2428,14 +2490,16 @@ void UpdateHUD()
       color  calmCol  = C'148,163,184';
       if(InpEnableCalmEntries)
         {
+         string lvlName = gUseVWAPNow ? "VWAP" : "EMA14";
+         double lvlVal  = gUseVWAPNow ? gDailyVWAP : gEMA14;
          string boxState = gInPrevBox
                            ? StringFormat("Бокс %+.2f/%.2f", gCalmFlow10, InpCalmFlowThr)
                            : "Вне бокса";
-         string emaState = (gEMA14 > 0.0)
-                           ? StringFormat("EMA14 %s (%s)", DoubleToString(gEMA14, _Digits),
-                                          FormatAbsDelta(MathAbs((bid > 0.0 ? bid : gClosedClose) - gEMA14), pipSz))
-                           : "EMA14 —";
-         calmLine = StringFormat("%s · %s (ждём сигнал без пробоя)", boxState, emaState);
+         string emaState = (lvlVal > 0.0)
+                           ? StringFormat("%s %s (%s)", lvlName, DoubleToString(lvlVal, _Digits),
+                                          FormatAbsDelta(MathAbs((bid > 0.0 ? bid : gClosedClose) - lvlVal), pipSz))
+                           : (lvlName + " —");
+         calmLine = StringFormat("%s · %s (ждём откат/бокс)", boxState, emaState);
          calmCol  = (MathAbs(gCalmFlow10) >= InpCalmFlowThr * 0.70 && gInPrevBox) ? C'94,234,212' : C'186,204,224';
         }
 
