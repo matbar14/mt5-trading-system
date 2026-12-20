@@ -1,0 +1,116 @@
+{
+  "XAUUSD": {
+    "M5_Unspent_Stage": {
+      "net": 2252.08,
+      "pf": 1.14,
+      "sharpe": 9.87,
+      "eq_dd_pct": 10.23,
+      "trades": 696,
+      "win_raw": "385 (55.32%)",
+      "elapsed_s": 59.0
+    },
+    "M15_Unspent_Stage": {
+      "net": -853.04,
+      "pf": 0.88,
+      "sharpe": -5.0,
+      "eq_dd_pct": 13.45,
+      "trades": 318,
+      "win_raw": "161 (50.63%)",
+      "elapsed_s": 60.2
+    },
+    "M15_Unspent_PureST": {
+      "net": -2609.01,
+      "pf": 0.69,
+      "sharpe": -5.0,
+      "eq_dd_pct": 29.92,
+      "trades": 212,
+      "win_raw": "62 (29.25%)",
+      "elapsed_s": 63.6
+    },
+    "M15_ISF2_ScaledTick_Hawkes": {
+      "net": 1807.96,
+      "pf": 1.1,
+      "sharpe": 4.27,
+      "eq_dd_pct": 14.86,
+      "trades": 867,
+      "win_raw": "447 (51.56%)",
+      "elapsed_s": 101.2
+    }
+  },
+  "EURUSD": {
+    "M5_Unspent_Stage": {
+      "net": -2477.24,
+      "pf": 0.81,
+      "sharpe": -5.0,
+      "eq_dd_pct": 31.55,
+      "trades": 550,
+      "win_raw": "273 (49.64%)",
+      "elapsed_s": 21.5
+    },
+    "M15_Unspent_Stage": {
+      "net": -851.94,
+      "pf": 0.87,
+      "sharpe": -5.0,
+      "eq_dd_pct": 14.44,
+      "trades": 258,
+      "win_raw": "128 (49.61%)",
+      "elapsed_s": 21.0
+    },
+    "M15_Unspent_PureST": {
+      "net": 1328.52,
+      "pf": 1.16,
+      "sharpe": 2.59,
+      "eq_dd_pct": 16.96,
+      "trades": 171,
+      "win_raw": "69 (40.35%)",
+      "elapsed_s": 21.7
+    },
+    "M15_ISF2_ScaledTick_Hawkes": {
+      "net": -688.61,
+      "pf": 0.95,
+      "sharpe": -2.18,
+      "eq_dd_pct": 19.91,
+      "trades": 623,
+      "win_raw": "312 (50.08%)",
+      "elapsed_s": 27.3
+    }
+  },
+  "BTCUSD": {
+    "M5_Unspent_Stage": {
+      "net": -6023.33,
+      "pf": 0.89,
+      "sharpe": -5.0,
+      "eq_dd_pct": 64.03,
+      "trades": 2913,
+      "win_raw": "1472 (50.53%)",
+      "elapsed_s": 36.6
+    },
+    "M15_Unspent_Stage": {
+      "net": -3903.29,
+      "pf": 0.86,
+      "sharpe": -5.0,
+      "eq_dd_pct": 47.78,
+      "trades": 1372,
+      "win_raw": "677 (49.34%)",
+      "elapsed_s": 35.8
+    },
+    "M15_Unspent_PureST": {
+      "net": 4644.36,
+      "pf": 1.12,
+      "sharpe": 0.97,
+      "eq_dd_pct": 41.66,
+      "trades": 608,
+      "win_raw": "158 (25.99%)",
+      "elapsed_s": 41.2
+    },
+    "M15_ISF2_ScaledTick_Hawkes": {
+      "net": -2337.33,
+      "pf": 0.94,
+      "sharpe": -2.8,
+      "eq_dd_pct": 38.21,
+      "trades": 1810,
+      "win_raw": "900 (49.72%)",
+      "elapsed_s": 57.0
+    }
+  }
+}

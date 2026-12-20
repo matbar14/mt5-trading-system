@@ -1,0 +1,1952 @@
+[
+  {
+    "horizon": 1,
+    "regimes": {
+      "M1": {
+        "vol_regime": {
+          "validation": {
+            "0": {
+              "n": 24942,
+              "direction_log_loss": 0.9951639763103397,
+              "direction_mcc": 0.13723834631366905,
+              "magnitude_MAE": 7.60682722837446e-05,
+              "magnitude_spearman": 0.3206654831653787
+            },
+            "1": {
+              "n": 24858,
+              "direction_log_loss": 1.0772043000338958,
+              "direction_mcc": 0.07223657520223847,
+              "magnitude_MAE": 0.00011254346779148676,
+              "magnitude_spearman": 0.31979426958725776
+            },
+            "2": {
+              "n": 24119,
+              "direction_log_loss": 1.0890202312597892,
+              "direction_mcc": 0.0525638347060055,
+              "magnitude_MAE": 0.00017183937145296167,
+              "magnitude_spearman": 0.3455917333288381
+            }
+          },
+          "test": {
+            "0": {
+              "n": 23726,
+              "direction_log_loss": 0.979825690976494,
+              "direction_mcc": 0.1302192188927366,
+              "magnitude_MAE": 5.6351797280337145e-05,
+              "magnitude_spearman": 0.27420582095756935
+            },
+            "1": {
+              "n": 22836,
+              "direction_log_loss": 1.0751539784312214,
+              "direction_mcc": 0.07728762350870355,
+              "magnitude_MAE": 8.502617144526022e-05,
+              "magnitude_spearman": 0.26920374102850386
+            },
+            "2": {
+              "n": 23877,
+              "direction_log_loss": 1.0868077262675533,
+              "direction_mcc": 0.05827549627896017,
+              "magnitude_MAE": 0.00012818675123142464,
+              "magnitude_spearman": 0.3172906638764744
+            }
+          }
+        },
+        "entropy_regime": {
+          "validation": {
+            "0": {
+              "n": 24837,
+              "direction_log_loss": 1.0670556569698157,
+              "direction_mcc": 0.08447578208438851,
+              "magnitude_MAE": 0.00012425543882977266,
+              "magnitude_spearman": 0.4358476874211535
+            },
+            "1": {
+              "n": 24952,
+              "direction_log_loss": 1.0492491789468128,
+              "direction_mcc": 0.0998101215110648,
+              "magnitude_MAE": 0.00011997246903554612,
+              "magnitude_spearman": 0.4269556265801954
+            },
+            "2": {
+              "n": 24130,
+              "direction_log_loss": 1.0435671976746683,
+              "direction_mcc": 0.09818614941176054,
+              "magnitude_MAE": 0.00011437251504956109,
+              "magnitude_spearman": 0.4262022672062361
+            }
+          },
+          "test": {
+            "0": {
+              "n": 22890,
+              "direction_log_loss": 1.056877567037804,
+              "direction_mcc": 0.08870389627067725,
+              "magnitude_MAE": 9.466461853163546e-05,
+              "magnitude_spearman": 0.4131504621453791
+            },
+            "1": {
+              "n": 23171,
+              "direction_log_loss": 1.0461978756992114,
+              "direction_mcc": 0.11067168203393954,
+              "magnitude_MAE": 9.033812425989758e-05,
+              "magnitude_spearman": 0.41211375837479414
+            },
+            "2": {
+              "n": 24378,
+              "direction_log_loss": 1.038472811072782,
+              "direction_mcc": 0.11370697934680016,
+              "magnitude_MAE": 8.529320112949156e-05,
+              "magnitude_spearman": 0.3977123290850967
+            }
+          }
+        },
+        "session": {
+          "validation": {
+            "0": {
+              "n": 21673,
+              "direction_log_loss": 1.0885770444418514,
+              "direction_mcc": 0.06466331610886678,
+              "magnitude_MAE": 9.579551306129916e-05,
+              "magnitude_spearman": 0.3608648632881973
+            },
+            "1": {
+              "n": 18479,
+              "direction_log_loss": 1.0897425039734134,
+              "direction_mcc": 0.029217369596716485,
+              "magnitude_MAE": 0.0001420877674419414,
+              "magnitude_spearman": 0.3087234359607801
+            },
+            "2": {
+              "n": 12330,
+              "direction_log_loss": 1.0905393310767093,
+              "direction_mcc": 0.04096831280848642,
+              "magnitude_MAE": 0.00017355686272279905,
+              "magnitude_spearman": 0.30305858365344684
+            },
+            "3": {
+              "n": 21437,
+              "direction_log_loss": 0.9650684040603235,
+              "direction_mcc": 0.08333737024806168,
+              "magnitude_MAE": 9.319037380354684e-05,
+              "magnitude_spearman": 0.3961098629631026
+            }
+          },
+          "test": {
+            "0": {
+              "n": 20580,
+              "direction_log_loss": 1.0822351919819093,
+              "direction_mcc": 0.06947130409250668,
+              "magnitude_MAE": 7.130966024994645e-05,
+              "magnitude_spearman": 0.2922556693281681
+            },
+            "1": {
+              "n": 17639,
+              "direction_log_loss": 1.0903016517550654,
+              "direction_mcc": 0.029128643536456843,
+              "magnitude_MAE": 0.00010631632212402932,
+              "magnitude_spearman": 0.2685292925896124
+            },
+            "2": {
+              "n": 11760,
+              "direction_log_loss": 1.0944844395718278,
+              "direction_mcc": 0.05146965475928431,
+              "magnitude_MAE": 0.0001311107804582486,
+              "magnitude_spearman": 0.32474077464041295
+            },
+            "3": {
+              "n": 20460,
+              "direction_log_loss": 0.9469159618765418,
+              "direction_mcc": 0.0850184111862356,
+              "magnitude_MAE": 7.109708017943856e-05,
+              "magnitude_spearman": 0.37532085545588034
+            }
+          }
+        }
+      },
+      "M3": {
+        "vol_regime": {
+          "validation": {
+            "0": {
+              "n": 24942,
+              "direction_log_loss": 0.9956026597444044,
+              "direction_mcc": 0.13154047372109398,
+              "magnitude_MAE": 7.612086256843475e-05,
+              "magnitude_spearman": 0.3189932493007892
+            },
+            "1": {
+              "n": 24858,
+              "direction_log_loss": 1.0772153135691893,
+              "direction_mcc": 0.07282768302584858,
+              "magnitude_MAE": 0.00011259992464951975,
+              "magnitude_spearman": 0.3176252983960156
+            },
+            "2": {
+              "n": 24119,
+              "direction_log_loss": 1.0889921908376343,
+              "direction_mcc": 0.051062412018214286,
+              "magnitude_MAE": 0.0001719475071755702,
+              "magnitude_spearman": 0.34522904126134973
+            }
+          },
+          "test": {
+            "0": {
+              "n": 23726,
+              "direction_log_loss": 0.9804512457166655,
+              "direction_mcc": 0.13169462098545334,
+              "magnitude_MAE": 5.6448491619799285e-05,
+              "magnitude_spearman": 0.27427674729574464
+            },
+            "1": {
+              "n": 22836,
+              "direction_log_loss": 1.075099736788017,
+              "direction_mcc": 0.07606340851266039,
+              "magnitude_MAE": 8.512270460496262e-05,
+              "magnitude_spearman": 0.2676140182220478
+            },
+            "2": {
+              "n": 23877,
+              "direction_log_loss": 1.0866519377792887,
+              "direction_mcc": 0.05645467705386097,
+              "magnitude_MAE": 0.00012832773772957255,
+              "magnitude_spearman": 0.31655439891870335
+            }
+          }
+        },
+        "entropy_regime": {
+          "validation": {
+            "0": {
+              "n": 24837,
+              "direction_log_loss": 1.067490223614214,
+              "direction_mcc": 0.08087614868775739,
+              "magnitude_MAE": 0.00012432604025758778,
+              "magnitude_spearman": 0.4351288361145726
+            },
+            "1": {
+              "n": 24952,
+              "direction_log_loss": 1.0490599651711443,
+              "direction_mcc": 0.09769898283703364,
+              "magnitude_MAE": 0.00012005834063931574,
+              "magnitude_spearman": 0.42583155394725186
+            },
+            "2": {
+              "n": 24130,
+              "direction_log_loss": 1.043752321591551,
+              "direction_mcc": 0.0976193024033836,
+              "magnitude_MAE": 0.00011443165475247925,
+              "magnitude_spearman": 0.4252386351524122
+            }
+          },
+          "test": {
+            "0": {
+              "n": 22890,
+              "direction_log_loss": 1.0567669042360257,
+              "direction_mcc": 0.08856980735984733,
+              "magnitude_MAE": 9.476392412884458e-05,
+              "magnitude_spearman": 0.4128870785644125
+            },
+            "1": {
+              "n": 23171,
+              "direction_log_loss": 1.0465649695971362,
+              "direction_mcc": 0.11058101301832256,
+              "magnitude_MAE": 9.043135400925739e-05,
+              "magnitude_spearman": 0.4113345228377557
+            },
+            "2": {
+              "n": 24378,
+              "direction_log_loss": 1.038633227296044,
+              "direction_mcc": 0.11228429627167483,
+              "magnitude_MAE": 8.543396756261924e-05,
+              "magnitude_spearman": 0.3971467266346412
+            }
+          }
+        },
+        "session": {
+          "validation": {
+            "0": {
+              "n": 21673,
+              "direction_log_loss": 1.0886079661541788,
+              "direction_mcc": 0.059982028588067254,
+              "magnitude_MAE": 9.58902930752511e-05,
+              "magnitude_spearman": 0.35843399647035773
+            },
+            "1": {
+              "n": 18479,
+              "direction_log_loss": 1.0901304110577115,
+              "direction_mcc": 0.02698445119336612,
+              "magnitude_MAE": 0.00014207210828780963,
+              "magnitude_spearman": 0.3085986285861647
+            },
+            "2": {
+              "n": 12330,
+              "direction_log_loss": 1.0900268546875616,
+              "direction_mcc": 0.041408770655871105,
+              "magnitude_MAE": 0.00017357428863489947,
+              "magnitude_spearman": 0.3017262629135683
+            },
+            "3": {
+              "n": 21437,
+              "direction_log_loss": 0.9654891552067988,
+              "direction_mcc": 0.0818904231844185,
+              "magnitude_MAE": 9.334634589488157e-05,
+              "magnitude_spearman": 0.39509787675736274
+            }
+          },
+          "test": {
+            "0": {
+              "n": 20580,
+              "direction_log_loss": 1.0819898144369664,
+              "direction_mcc": 0.07139231145030497,
+              "magnitude_MAE": 7.149457352299725e-05,
+              "magnitude_spearman": 0.2905009474077066
+            },
+            "1": {
+              "n": 17639,
+              "direction_log_loss": 1.0904318257440182,
+              "direction_mcc": 0.024090472792594787,
+              "magnitude_MAE": 0.00010631119822080558,
+              "magnitude_spearman": 0.2678680935807653
+            },
+            "2": {
+              "n": 11760,
+              "direction_log_loss": 1.0942132128231763,
+              "direction_mcc": 0.05312128802817433,
+              "magnitude_MAE": 0.00013128664091286953,
+              "magnitude_spearman": 0.32301314549480853
+            },
+            "3": {
+              "n": 20460,
+              "direction_log_loss": 0.9476895124784349,
+              "direction_mcc": 0.08393375393613124,
+              "magnitude_MAE": 7.119882417614213e-05,
+              "magnitude_spearman": 0.37621082482093837
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "horizon": 2,
+    "regimes": {
+      "M1": {
+        "vol_regime": {
+          "validation": {
+            "0": {
+              "n": 24908,
+              "direction_log_loss": 1.0152310626935013,
+              "direction_mcc": 0.12718079792154877,
+              "magnitude_MAE": 0.00010845971120435553,
+              "magnitude_spearman": 0.3274327571961935
+            },
+            "1": {
+              "n": 24841,
+              "direction_log_loss": 1.080022254674751,
+              "direction_mcc": 0.06623613509195217,
+              "magnitude_MAE": 0.00016089842091935553,
+              "magnitude_spearman": 0.32440485100099026
+            },
+            "2": {
+              "n": 24113,
+              "direction_log_loss": 1.0896714751223577,
+              "direction_mcc": 0.058981919917116585,
+              "magnitude_MAE": 0.00024273158027688396,
+              "magnitude_spearman": 0.3544847444943747
+            }
+          },
+          "test": {
+            "0": {
+              "n": 23693,
+              "direction_log_loss": 1.017173467380599,
+              "direction_mcc": 0.1325035645863752,
+              "magnitude_MAE": 8.004029940575237e-05,
+              "magnitude_spearman": 0.2858453780552283
+            },
+            "1": {
+              "n": 22822,
+              "direction_log_loss": 1.0798976989806528,
+              "direction_mcc": 0.07131739066435466,
+              "magnitude_MAE": 0.00012036912581587231,
+              "magnitude_spearman": 0.2729739573893216
+            },
+            "2": {
+              "n": 23874,
+              "direction_log_loss": 1.0888047463588706,
+              "direction_mcc": 0.0557228302357781,
+              "magnitude_MAE": 0.00018162423134712857,
+              "magnitude_spearman": 0.3119868669730262
+            }
+          }
+        },
+        "entropy_regime": {
+          "validation": {
+            "0": {
+              "n": 24815,
+              "direction_log_loss": 1.0725541101283667,
+              "direction_mcc": 0.07835079136368017,
+              "magnitude_MAE": 0.0001767228200098437,
+              "magnitude_spearman": 0.43813250730929704
+            },
+            "1": {
+              "n": 24935,
+              "direction_log_loss": 1.0572731380386193,
+              "direction_mcc": 0.09108887500497165,
+              "magnitude_MAE": 0.00017055915186733032,
+              "magnitude_spearman": 0.4327238332612782
+            },
+            "2": {
+              "n": 24112,
+              "direction_log_loss": 1.053953238127996,
+              "direction_mcc": 0.08916875053989741,
+              "magnitude_MAE": 0.0001622888821166286,
+              "magnitude_spearman": 0.4320623237456805
+            }
+          },
+          "test": {
+            "0": {
+              "n": 22879,
+              "direction_log_loss": 1.0656722538747485,
+              "direction_mcc": 0.08421449132936948,
+              "magnitude_MAE": 0.00013401221688852155,
+              "magnitude_spearman": 0.4125727462726076
+            },
+            "1": {
+              "n": 23150,
+              "direction_log_loss": 1.0628873811637705,
+              "direction_mcc": 0.09404175685383474,
+              "magnitude_MAE": 0.00012807302478947706,
+              "magnitude_spearman": 0.4114025822042522
+            },
+            "2": {
+              "n": 24360,
+              "direction_log_loss": 1.0571462394505342,
+              "direction_mcc": 0.08867405508586025,
+              "magnitude_MAE": 0.0001210426875329556,
+              "magnitude_spearman": 0.4039239738134936
+            }
+          }
+        },
+        "session": {
+          "validation": {
+            "0": {
+              "n": 21673,
+              "direction_log_loss": 1.0904295199874205,
+              "direction_mcc": 0.039138873715232,
+              "magnitude_MAE": 0.00013593594537814687,
+              "magnitude_spearman": 0.3647251456722382
+            },
+            "1": {
+              "n": 18476,
+              "direction_log_loss": 1.0887885611137857,
+              "direction_mcc": 0.028751503316354537,
+              "magnitude_MAE": 0.0002030851268642907,
+              "magnitude_spearman": 0.3183150863357873
+            },
+            "2": {
+              "n": 12330,
+              "direction_log_loss": 1.0925278203725057,
+              "direction_mcc": 0.048460540672165445,
+              "magnitude_MAE": 0.00024406775783816304,
+              "magnitude_spearman": 0.32050062614359476
+            },
+            "3": {
+              "n": 21383,
+              "direction_log_loss": 0.9900973647548034,
+              "direction_mcc": 0.0863426784947074,
+              "magnitude_MAE": 0.0001329880163532965,
+              "magnitude_spearman": 0.38668702250919845
+            }
+          },
+          "test": {
+            "0": {
+              "n": 20580,
+              "direction_log_loss": 1.0857851762867667,
+              "direction_mcc": 0.05107433689519786,
+              "magnitude_MAE": 0.00010083036005861977,
+              "magnitude_spearman": 0.303591956806314
+            },
+            "1": {
+              "n": 17639,
+              "direction_log_loss": 1.092577460418616,
+              "direction_mcc": 0.011284501347326765,
+              "magnitude_MAE": 0.00015247733544384274,
+              "magnitude_spearman": 0.2598647244571933
+            },
+            "2": {
+              "n": 11760,
+              "direction_log_loss": 1.0934040871924628,
+              "direction_mcc": 0.0643657248286312,
+              "magnitude_MAE": 0.0001829060743323772,
+              "magnitude_spearman": 0.3237375598202689
+            },
+            "3": {
+              "n": 20410,
+              "direction_log_loss": 0.9928258670096852,
+              "direction_mcc": 0.06834913230135697,
+              "magnitude_MAE": 0.00010112415180414422,
+              "magnitude_spearman": 0.37781996243912713
+            }
+          }
+        }
+      },
+      "M3": {
+        "vol_regime": {
+          "validation": {
+            "0": {
+              "n": 24908,
+              "direction_log_loss": 1.0157584894693004,
+              "direction_mcc": 0.12715194316339698,
+              "magnitude_MAE": 0.00010842434702390553,
+              "magnitude_spearman": 0.3270941835833008
+            },
+            "1": {
+              "n": 24841,
+              "direction_log_loss": 1.0803530374213655,
+              "direction_mcc": 0.06946331977923335,
+              "magnitude_MAE": 0.00016077695134671005,
+              "magnitude_spearman": 0.32338330252843317
+            },
+            "2": {
+              "n": 24113,
+              "direction_log_loss": 1.0897397094235701,
+              "direction_mcc": 0.06005013975283484,
+              "magnitude_MAE": 0.00024258937932815177,
+              "magnitude_spearman": 0.35494169653296737
+            }
+          },
+          "test": {
+            "0": {
+              "n": 23693,
+              "direction_log_loss": 1.0177344638780934,
+              "direction_mcc": 0.13137820010801976,
+              "magnitude_MAE": 7.997722177036649e-05,
+              "magnitude_spearman": 0.28648906362248727
+            },
+            "1": {
+              "n": 22822,
+              "direction_log_loss": 1.0798285747165455,
+              "direction_mcc": 0.0654833054644795,
+              "magnitude_MAE": 0.00012019781303291016,
+              "magnitude_spearman": 0.2722347244969075
+            },
+            "2": {
+              "n": 23874,
+              "direction_log_loss": 1.0889301725147635,
+              "direction_mcc": 0.05555762845007746,
+              "magnitude_MAE": 0.00018135363597609433,
+              "magnitude_spearman": 0.3123031462424473
+            }
+          }
+        },
+        "entropy_regime": {
+          "validation": {
+            "0": {
+              "n": 24815,
+              "direction_log_loss": 1.0729928546446033,
+              "direction_mcc": 0.07875195172469993,
+              "magnitude_MAE": 0.0001766366251992559,
+              "magnitude_spearman": 0.43793089034690086
+            },
+            "1": {
+              "n": 24935,
+              "direction_log_loss": 1.0577246936661604,
+              "direction_mcc": 0.09321224940691766,
+              "magnitude_MAE": 0.0001704770452460918,
+              "magnitude_spearman": 0.4324086746050461
+            },
+            "2": {
+              "n": 24112,
+              "direction_log_loss": 1.05398859269428,
+              "direction_mcc": 0.09123198480910644,
+              "magnitude_MAE": 0.00016215861854196879,
+              "magnitude_spearman": 0.4316977387830558
+            }
+          },
+          "test": {
+            "0": {
+              "n": 22879,
+              "direction_log_loss": 1.066046116987557,
+              "direction_mcc": 0.08354798536258794,
+              "magnitude_MAE": 0.00013395840463683515,
+              "magnitude_spearman": 0.4120479746087057
+            },
+            "1": {
+              "n": 23150,
+              "direction_log_loss": 1.0632475542369628,
+              "direction_mcc": 0.08778753857455274,
+              "magnitude_MAE": 0.00012784657703198508,
+              "magnitude_spearman": 0.4114343262279238
+            },
+            "2": {
+              "n": 24360,
+              "direction_log_loss": 1.057056622837361,
+              "direction_mcc": 0.08866291367503328,
+              "magnitude_MAE": 0.00012082138389815436,
+              "magnitude_spearman": 0.4040838936947843
+            }
+          }
+        },
+        "session": {
+          "validation": {
+            "0": {
+              "n": 21673,
+              "direction_log_loss": 1.0907293672593779,
+              "direction_mcc": 0.0436576946010923,
+              "magnitude_MAE": 0.00013597881081567735,
+              "magnitude_spearman": 0.36297690401048915
+            },
+            "1": {
+              "n": 18476,
+              "direction_log_loss": 1.0890368428621575,
+              "direction_mcc": 0.0284293092358865,
+              "magnitude_MAE": 0.00020297293634744922,
+              "magnitude_spearman": 0.31805230681114094
+            },
+            "2": {
+              "n": 12330,
+              "direction_log_loss": 1.0926959514052108,
+              "direction_mcc": 0.048058886674462634,
+              "magnitude_MAE": 0.000243700676693633,
+              "magnitude_spearman": 0.3211806706873466
+            },
+            "3": {
+              "n": 21383,
+              "direction_log_loss": 0.9905575693521042,
+              "direction_mcc": 0.08944476552881263,
+              "magnitude_MAE": 0.00013291051327777412,
+              "magnitude_spearman": 0.3872906498203819
+            }
+          },
+          "test": {
+            "0": {
+              "n": 20580,
+              "direction_log_loss": 1.0855348887647636,
+              "direction_mcc": 0.04432033718992027,
+              "magnitude_MAE": 0.00010089412945105236,
+              "magnitude_spearman": 0.3014950813086736
+            },
+            "1": {
+              "n": 17639,
+              "direction_log_loss": 1.0928206450768725,
+              "direction_mcc": 0.010953223754845079,
+              "magnitude_MAE": 0.00015214207944965402,
+              "magnitude_spearman": 0.25961701328608744
+            },
+            "2": {
+              "n": 11760,
+              "direction_log_loss": 1.0933022832057817,
+              "direction_mcc": 0.057299038606047965,
+              "magnitude_MAE": 0.00018259000167235266,
+              "magnitude_spearman": 0.32301331569044534
+            },
+            "3": {
+              "n": 20410,
+              "direction_log_loss": 0.9936473838154013,
+              "direction_mcc": 0.07205759552938308,
+              "magnitude_MAE": 0.00010095040502467774,
+              "magnitude_spearman": 0.3802979253905879
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "horizon": 3,
+    "regimes": {
+      "M1": {
+        "vol_regime": {
+          "validation": {
+            "0": {
+              "n": 24871,
+              "direction_log_loss": 1.024199761126384,
+              "direction_mcc": 0.12167532232120527,
+              "magnitude_MAE": 0.0001346562040816571,
+              "magnitude_spearman": 0.3184648177105829
+            },
+            "1": {
+              "n": 24826,
+              "direction_log_loss": 1.0819605209863108,
+              "direction_mcc": 0.07504453457947448,
+              "magnitude_MAE": 0.00019680421661714663,
+              "magnitude_spearman": 0.3238670338496479
+            },
+            "2": {
+              "n": 24108,
+              "direction_log_loss": 1.0899010547455827,
+              "direction_mcc": 0.05856359825223807,
+              "magnitude_MAE": 0.0002972630911538933,
+              "magnitude_spearman": 0.34939090064456124
+            }
+          },
+          "test": {
+            "0": {
+              "n": 23659,
+              "direction_log_loss": 1.0302235972129143,
+              "direction_mcc": 0.12766276586868783,
+              "magnitude_MAE": 9.82333524034279e-05,
+              "magnitude_spearman": 0.28527770350787074
+            },
+            "1": {
+              "n": 22809,
+              "direction_log_loss": 1.0817730396525291,
+              "direction_mcc": 0.07171427578623771,
+              "magnitude_MAE": 0.00014924762352359108,
+              "magnitude_spearman": 0.27426894702651183
+            },
+            "2": {
+              "n": 23871,
+              "direction_log_loss": 1.090271232999638,
+              "direction_mcc": 0.06347883577148135,
+              "magnitude_MAE": 0.00022193978344063546,
+              "magnitude_spearman": 0.3053859203318061
+            }
+          }
+        },
+        "entropy_regime": {
+          "validation": {
+            "0": {
+              "n": 24795,
+              "direction_log_loss": 1.0752973398598322,
+              "direction_mcc": 0.07621555044075057,
+              "magnitude_MAE": 0.00021688418298176728,
+              "magnitude_spearman": 0.43604282785593895
+            },
+            "1": {
+              "n": 24913,
+              "direction_log_loss": 1.0614328469727872,
+              "direction_mcc": 0.09380542593266233,
+              "magnitude_MAE": 0.00021012644419380689,
+              "magnitude_spearman": 0.42117490037693905
+            },
+            "2": {
+              "n": 24097,
+              "direction_log_loss": 1.0583676276021647,
+              "direction_mcc": 0.08751173026513273,
+              "magnitude_MAE": 0.00019872976361194353,
+              "magnitude_spearman": 0.4322505779327508
+            }
+          },
+          "test": {
+            "0": {
+              "n": 22870,
+              "direction_log_loss": 1.0702775507693512,
+              "direction_mcc": 0.08129549452345408,
+              "magnitude_MAE": 0.00016424020154090228,
+              "magnitude_spearman": 0.4124883013634829
+            },
+            "1": {
+              "n": 23128,
+              "direction_log_loss": 1.0683782054120092,
+              "direction_mcc": 0.09012258754755077,
+              "magnitude_MAE": 0.000157409676916729,
+              "magnitude_spearman": 0.4086201823744822
+            },
+            "2": {
+              "n": 24341,
+              "direction_log_loss": 1.0635301437888838,
+              "direction_mcc": 0.09378842889218782,
+              "magnitude_MAE": 0.00014910940729646088,
+              "magnitude_spearman": 0.4016166795654295
+            }
+          }
+        },
+        "session": {
+          "validation": {
+            "0": {
+              "n": 21673,
+              "direction_log_loss": 1.0882337340561385,
+              "direction_mcc": 0.050566939496499215,
+              "magnitude_MAE": 0.0001666165419412941,
+              "magnitude_spearman": 0.36201009111595606
+            },
+            "1": {
+              "n": 18473,
+              "direction_log_loss": 1.0893216923112001,
+              "direction_mcc": 0.029880758239695684,
+              "magnitude_MAE": 0.00024863288491464166,
+              "magnitude_spearman": 0.30749048813503355
+            },
+            "2": {
+              "n": 12330,
+              "direction_log_loss": 1.0933316647229,
+              "direction_mcc": 0.05038893194465428,
+              "magnitude_MAE": 0.0002994879286686469,
+              "magnitude_spearman": 0.32525597854481597
+            },
+            "3": {
+              "n": 21329,
+              "direction_log_loss": 1.004259459631961,
+              "direction_mcc": 0.09248758209986323,
+              "magnitude_MAE": 0.00016430928679187843,
+              "magnitude_spearman": 0.3774783493392607
+            }
+          },
+          "test": {
+            "0": {
+              "n": 20580,
+              "direction_log_loss": 1.0861544041825304,
+              "direction_mcc": 0.04837059687896293,
+              "magnitude_MAE": 0.0001238235796907355,
+              "magnitude_spearman": 0.29975243335268403
+            },
+            "1": {
+              "n": 17639,
+              "direction_log_loss": 1.0921356984864283,
+              "direction_mcc": 0.022568828700952885,
+              "magnitude_MAE": 0.00018856795028941348,
+              "magnitude_spearman": 0.2606733841626485
+            },
+            "2": {
+              "n": 11760,
+              "direction_log_loss": 1.0954062027722316,
+              "direction_mcc": 0.053148022780952306,
+              "magnitude_MAE": 0.00022405702490678106,
+              "magnitude_spearman": 0.315229685360219
+            },
+            "3": {
+              "n": 20360,
+              "direction_log_loss": 1.0105535256654816,
+              "direction_mcc": 0.08420422124530859,
+              "magnitude_MAE": 0.00012361819950292984,
+              "magnitude_spearman": 0.3793178958712654
+            }
+          }
+        }
+      },
+      "M3": {
+        "vol_regime": {
+          "validation": {
+            "0": {
+              "n": 24871,
+              "direction_log_loss": 1.024606001552958,
+              "direction_mcc": 0.12186317304479385,
+              "magnitude_MAE": 0.0001346430885713989,
+              "magnitude_spearman": 0.3184288205359424
+            },
+            "1": {
+              "n": 24826,
+              "direction_log_loss": 1.0817510287626237,
+              "direction_mcc": 0.07798901333934695,
+              "magnitude_MAE": 0.00019661752245043952,
+              "magnitude_spearman": 0.3233442019466525
+            },
+            "2": {
+              "n": 24108,
+              "direction_log_loss": 1.090856969039585,
+              "direction_mcc": 0.05678829346889933,
+              "magnitude_MAE": 0.0002972823044558223,
+              "magnitude_spearman": 0.34845470691831293
+            }
+          },
+          "test": {
+            "0": {
+              "n": 23659,
+              "direction_log_loss": 1.0303708139756738,
+              "direction_mcc": 0.12223274484473534,
+              "magnitude_MAE": 9.835148623290486e-05,
+              "magnitude_spearman": 0.28070701828163214
+            },
+            "1": {
+              "n": 22809,
+              "direction_log_loss": 1.0814171422084944,
+              "direction_mcc": 0.06897907201526823,
+              "magnitude_MAE": 0.00014897577881979276,
+              "magnitude_spearman": 0.2737242290418599
+            },
+            "2": {
+              "n": 23871,
+              "direction_log_loss": 1.0897151248916825,
+              "direction_mcc": 0.05862707760936233,
+              "magnitude_MAE": 0.00022184720723036582,
+              "magnitude_spearman": 0.30379098276114913
+            }
+          }
+        },
+        "entropy_regime": {
+          "validation": {
+            "0": {
+              "n": 24795,
+              "direction_log_loss": 1.0762760357564658,
+              "direction_mcc": 0.07378968667624054,
+              "magnitude_MAE": 0.0002168771360524637,
+              "magnitude_spearman": 0.4357285982371545
+            },
+            "1": {
+              "n": 24913,
+              "direction_log_loss": 1.06221535327212,
+              "direction_mcc": 0.09433154290349705,
+              "magnitude_MAE": 0.00021003488743964776,
+              "magnitude_spearman": 0.42102060139074166
+            },
+            "2": {
+              "n": 24097,
+              "direction_log_loss": 1.0577113877927098,
+              "direction_mcc": 0.0923215576664076,
+              "magnitude_MAE": 0.00019864501493256653,
+              "magnitude_spearman": 0.4313973081144116
+            }
+          },
+          "test": {
+            "0": {
+              "n": 22870,
+              "direction_log_loss": 1.0705145108778926,
+              "direction_mcc": 0.0726261280296484,
+              "magnitude_MAE": 0.00016428158490508707,
+              "magnitude_spearman": 0.41092807656577696
+            },
+            "1": {
+              "n": 23128,
+              "direction_log_loss": 1.0680028301527054,
+              "direction_mcc": 0.09309963231466074,
+              "magnitude_MAE": 0.00015731398351478683,
+              "magnitude_spearman": 0.40741903560489207
+            },
+            "2": {
+              "n": 24341,
+              "direction_log_loss": 1.0629283969937227,
+              "direction_mcc": 0.08721382576322388,
+              "magnitude_MAE": 0.0001489307496886603,
+              "magnitude_spearman": 0.4010057631759858
+            }
+          }
+        },
+        "session": {
+          "validation": {
+            "0": {
+              "n": 21673,
+              "direction_log_loss": 1.088747903069392,
+              "direction_mcc": 0.056275222311038056,
+              "magnitude_MAE": 0.00016670250636922733,
+              "magnitude_spearman": 0.361415404470319
+            },
+            "1": {
+              "n": 18473,
+              "direction_log_loss": 1.0889612820791852,
+              "direction_mcc": 0.0329714935212571,
+              "magnitude_MAE": 0.000248628790565683,
+              "magnitude_spearman": 0.305948340634577
+            },
+            "2": {
+              "n": 12330,
+              "direction_log_loss": 1.094412280299622,
+              "direction_mcc": 0.04704457331236678,
+              "magnitude_MAE": 0.0002993051122682979,
+              "magnitude_spearman": 0.3246248071566629
+            },
+            "3": {
+              "n": 21329,
+              "direction_log_loss": 1.0047347850871944,
+              "direction_mcc": 0.0924610045586356,
+              "magnitude_MAE": 0.00016412028510978476,
+              "magnitude_spearman": 0.377198554949168
+            }
+          },
+          "test": {
+            "0": {
+              "n": 20580,
+              "direction_log_loss": 1.0860285540432615,
+              "direction_mcc": 0.04641715082410097,
+              "magnitude_MAE": 0.00012397901311257464,
+              "magnitude_spearman": 0.2981221268431757
+            },
+            "1": {
+              "n": 17639,
+              "direction_log_loss": 1.0918052274451304,
+              "direction_mcc": 0.013423460214799187,
+              "magnitude_MAE": 0.00018841596563681144,
+              "magnitude_spearman": 0.25836833375546814
+            },
+            "2": {
+              "n": 11760,
+              "direction_log_loss": 1.094176455379558,
+              "direction_mcc": 0.052813735537374173,
+              "magnitude_MAE": 0.00022362054237428015,
+              "magnitude_spearman": 0.3139555527659043
+            },
+            "3": {
+              "n": 20360,
+              "direction_log_loss": 1.0107977046362866,
+              "direction_mcc": 0.08353324761625339,
+              "magnitude_MAE": 0.0001235690643239182,
+              "magnitude_spearman": 0.3755216922873557
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "horizon": 6,
+    "regimes": {
+      "M1": {
+        "vol_regime": {
+          "validation": {
+            "0": {
+              "n": 24762,
+              "direction_log_loss": 1.0401831563595338,
+              "direction_mcc": 0.1250296726591288,
+              "magnitude_MAE": 0.0001950110750469031,
+              "magnitude_spearman": 0.3189437498476536
+            },
+            "1": {
+              "n": 24779,
+              "direction_log_loss": 1.084041868811211,
+              "direction_mcc": 0.08392838204943474,
+              "magnitude_MAE": 0.0002800024292097437,
+              "magnitude_spearman": 0.3433566246470359
+            },
+            "2": {
+              "n": 24093,
+              "direction_log_loss": 1.0896302591640683,
+              "direction_mcc": 0.062328509933770954,
+              "magnitude_MAE": 0.00041646462545461737,
+              "magnitude_spearman": 0.33432520352508877
+            }
+          },
+          "test": {
+            "0": {
+              "n": 23564,
+              "direction_log_loss": 1.041944423589068,
+              "direction_mcc": 0.11708697701148695,
+              "magnitude_MAE": 0.0001428552281200372,
+              "magnitude_spearman": 0.2881078467456542
+            },
+            "1": {
+              "n": 22764,
+              "direction_log_loss": 1.0850945871460993,
+              "direction_mcc": 0.06336280848790796,
+              "magnitude_MAE": 0.0002145572925582152,
+              "magnitude_spearman": 0.2873080945416156
+            },
+            "2": {
+              "n": 23861,
+              "direction_log_loss": 1.0913323722629216,
+              "direction_mcc": 0.05269234587490705,
+              "magnitude_MAE": 0.00031014874037637154,
+              "magnitude_spearman": 0.30232032701955625
+            }
+          }
+        },
+        "entropy_regime": {
+          "validation": {
+            "0": {
+              "n": 24732,
+              "direction_log_loss": 1.078468899394669,
+              "direction_mcc": 0.09024756274288999,
+              "magnitude_MAE": 0.0003081356329097459,
+              "magnitude_spearman": 0.4259712479375016
+            },
+            "1": {
+              "n": 24847,
+              "direction_log_loss": 1.0672755495035755,
+              "direction_mcc": 0.09545949004579284,
+              "magnitude_MAE": 0.0002959970505721015,
+              "magnitude_spearman": 0.42431769205552744
+            },
+            "2": {
+              "n": 24055,
+              "direction_log_loss": 1.067539481219845,
+              "direction_mcc": 0.08573664923362036,
+              "magnitude_MAE": 0.00028374464627266293,
+              "magnitude_spearman": 0.418200884819111
+            }
+          },
+          "test": {
+            "0": {
+              "n": 22828,
+              "direction_log_loss": 1.0749217370376165,
+              "direction_mcc": 0.06869444927657861,
+              "magnitude_MAE": 0.00023194677626549014,
+              "magnitude_spearman": 0.4144691976178235
+            },
+            "1": {
+              "n": 23074,
+              "direction_log_loss": 1.0704229452506635,
+              "direction_mcc": 0.0881181699294299,
+              "magnitude_MAE": 0.00022276681692076907,
+              "magnitude_spearman": 0.4035747620614162
+            },
+            "2": {
+              "n": 24287,
+              "direction_log_loss": 1.0728579430149319,
+              "direction_mcc": 0.07462814213170417,
+              "magnitude_MAE": 0.0002147601332036866,
+              "magnitude_spearman": 0.39416324063788316
+            }
+          }
+        },
+        "session": {
+          "validation": {
+            "0": {
+              "n": 21671,
+              "direction_log_loss": 1.085548790505478,
+              "direction_mcc": 0.0625135656078572,
+              "magnitude_MAE": 0.00023845605215890844,
+              "magnitude_spearman": 0.3631818164790041
+            },
+            "1": {
+              "n": 18466,
+              "direction_log_loss": 1.0895573826170026,
+              "direction_mcc": 0.03731354420693631,
+              "magnitude_MAE": 0.0003511413797059119,
+              "magnitude_spearman": 0.30215241963101436
+            },
+            "2": {
+              "n": 12328,
+              "direction_log_loss": 1.0934797389580893,
+              "direction_mcc": 0.04811020259317434,
+              "magnitude_MAE": 0.0004212372749293316,
+              "magnitude_spearman": 0.3137513806487611
+            },
+            "3": {
+              "n": 21169,
+              "direction_log_loss": 1.027249181858499,
+              "direction_mcc": 0.10114898948975261,
+              "magnitude_MAE": 0.00023412327958164666,
+              "magnitude_spearman": 0.3570752236243797
+            }
+          },
+          "test": {
+            "0": {
+              "n": 20580,
+              "direction_log_loss": 1.086143185779159,
+              "direction_mcc": 0.04722613024596693,
+              "magnitude_MAE": 0.00017772209561526639,
+              "magnitude_spearman": 0.2868442340975224
+            },
+            "1": {
+              "n": 17639,
+              "direction_log_loss": 1.0953999693152656,
+              "direction_mcc": 0.007647449635221897,
+              "magnitude_MAE": 0.00026941381619107456,
+              "magnitude_spearman": 0.2744663193182814
+            },
+            "2": {
+              "n": 11760,
+              "direction_log_loss": 1.0929602570143166,
+              "direction_mcc": 0.051236620047511484,
+              "magnitude_MAE": 0.0003119832757084961,
+              "magnitude_spearman": 0.3174996477247542
+            },
+            "3": {
+              "n": 20210,
+              "direction_log_loss": 1.0275088505312586,
+              "direction_mcc": 0.0843482065130835,
+              "magnitude_MAE": 0.00017675643460900094,
+              "magnitude_spearman": 0.3758435109359807
+            }
+          }
+        }
+      },
+      "M3": {
+        "vol_regime": {
+          "validation": {
+            "0": {
+              "n": 24762,
+              "direction_log_loss": 1.0412174438851995,
+              "direction_mcc": 0.12381944569725402,
+              "magnitude_MAE": 0.00019505003616887757,
+              "magnitude_spearman": 0.31677826097026957
+            },
+            "1": {
+              "n": 24779,
+              "direction_log_loss": 1.0843203343183998,
+              "direction_mcc": 0.08337100940364922,
+              "magnitude_MAE": 0.0002795703632649096,
+              "magnitude_spearman": 0.34367588847510083
+            },
+            "2": {
+              "n": 24093,
+              "direction_log_loss": 1.0901266590822138,
+              "direction_mcc": 0.06573643736098493,
+              "magnitude_MAE": 0.0004163827786563334,
+              "magnitude_spearman": 0.3341954122310421
+            }
+          },
+          "test": {
+            "0": {
+              "n": 23564,
+              "direction_log_loss": 1.0420861433351876,
+              "direction_mcc": 0.11331565614171976,
+              "magnitude_MAE": 0.00014309880573562804,
+              "magnitude_spearman": 0.2829860177114943
+            },
+            "1": {
+              "n": 22764,
+              "direction_log_loss": 1.083694900056293,
+              "direction_mcc": 0.06971793702887848,
+              "magnitude_MAE": 0.00021401176218815787,
+              "magnitude_spearman": 0.28666588477661353
+            },
+            "2": {
+              "n": 23861,
+              "direction_log_loss": 1.0907092795611355,
+              "direction_mcc": 0.05629004867531936,
+              "magnitude_MAE": 0.0003097043754745439,
+              "magnitude_spearman": 0.303292826072834
+            }
+          }
+        },
+        "entropy_regime": {
+          "validation": {
+            "0": {
+              "n": 24732,
+              "direction_log_loss": 1.0793614808463243,
+              "direction_mcc": 0.08852350697528225,
+              "magnitude_MAE": 0.00030808316416458,
+              "magnitude_spearman": 0.42558961616863633
+            },
+            "1": {
+              "n": 24847,
+              "direction_log_loss": 1.0684524362779388,
+              "direction_mcc": 0.0907178460527611,
+              "magnitude_MAE": 0.000295891872833684,
+              "magnitude_spearman": 0.423677980371599
+            },
+            "2": {
+              "n": 24055,
+              "direction_log_loss": 1.0672548608746406,
+              "direction_mcc": 0.09390833183894322,
+              "magnitude_MAE": 0.00028342029235938653,
+              "magnitude_spearman": 0.41827840389022863
+            }
+          },
+          "test": {
+            "0": {
+              "n": 22828,
+              "direction_log_loss": 1.075770609280931,
+              "direction_mcc": 0.06880495126312987,
+              "magnitude_MAE": 0.00023201868379934607,
+              "magnitude_spearman": 0.4123902253561447
+            },
+            "1": {
+              "n": 23074,
+              "direction_log_loss": 1.0688875339598651,
+              "direction_mcc": 0.08843357877863685,
+              "magnitude_MAE": 0.0002223907965378058,
+              "magnitude_spearman": 0.4033487682362998
+            },
+            "2": {
+              "n": 24287,
+              "direction_log_loss": 1.07173221389159,
+              "direction_mcc": 0.08025797111360887,
+              "magnitude_MAE": 0.0002143382205673345,
+              "magnitude_spearman": 0.394011847309634
+            }
+          }
+        },
+        "session": {
+          "validation": {
+            "0": {
+              "n": 21671,
+              "direction_log_loss": 1.0862672058889338,
+              "direction_mcc": 0.06285906674581564,
+              "magnitude_MAE": 0.00023834134497185445,
+              "magnitude_spearman": 0.3620903187923401
+            },
+            "1": {
+              "n": 18466,
+              "direction_log_loss": 1.0897734115476418,
+              "direction_mcc": 0.03284674198157149,
+              "magnitude_MAE": 0.0003507478693084791,
+              "magnitude_spearman": 0.30174537706672255
+            },
+            "2": {
+              "n": 12328,
+              "direction_log_loss": 1.094346293425949,
+              "direction_mcc": 0.0591902512036029,
+              "magnitude_MAE": 0.0004206617721463374,
+              "magnitude_spearman": 0.31417077034812657
+            },
+            "3": {
+              "n": 21169,
+              "direction_log_loss": 1.0279213928393303,
+              "direction_mcc": 0.09872955996337907,
+              "magnitude_MAE": 0.00023436579642715778,
+              "magnitude_spearman": 0.3564744076849772
+            }
+          },
+          "test": {
+            "0": {
+              "n": 20580,
+              "direction_log_loss": 1.086015851806736,
+              "direction_mcc": 0.037429216215793926,
+              "magnitude_MAE": 0.0001778883743967263,
+              "magnitude_spearman": 0.2812437325308112
+            },
+            "1": {
+              "n": 17639,
+              "direction_log_loss": 1.0944860798098808,
+              "direction_mcc": 0.010558802776017045,
+              "magnitude_MAE": 0.0002686047246646418,
+              "magnitude_spearman": 0.2762979572672307
+            },
+            "2": {
+              "n": 11760,
+              "direction_log_loss": 1.0912932629106653,
+              "direction_mcc": 0.06095361129549962,
+              "magnitude_MAE": 0.00031055730476191627,
+              "magnitude_spearman": 0.3188902571009423
+            },
+            "3": {
+              "n": 20210,
+              "direction_log_loss": 1.0272591658714263,
+              "direction_mcc": 0.09319489151843262,
+              "magnitude_MAE": 0.00017726792323400682,
+              "magnitude_spearman": 0.3729593487775211
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "horizon": 12,
+    "regimes": {
+      "M1": {
+        "vol_regime": {
+          "validation": {
+            "0": {
+              "n": 24579,
+              "direction_log_loss": 1.0547585588937036,
+              "direction_mcc": 0.12325569080282353,
+              "magnitude_MAE": 0.0002871671479536607,
+              "magnitude_spearman": 0.33415987738302344
+            },
+            "1": {
+              "n": 24655,
+              "direction_log_loss": 1.0856334089911965,
+              "direction_mcc": 0.07847129190033943,
+              "magnitude_MAE": 0.00040096925044345194,
+              "magnitude_spearman": 0.3528286554598608
+            },
+            "2": {
+              "n": 24058,
+              "direction_log_loss": 1.091041323953019,
+              "direction_mcc": 0.0551658791968998,
+              "magnitude_MAE": 0.0005769409645862572,
+              "magnitude_spearman": 0.3344544655284501
+            }
+          },
+          "test": {
+            "0": {
+              "n": 23401,
+              "direction_log_loss": 1.05216321889308,
+              "direction_mcc": 0.11302245097931127,
+              "magnitude_MAE": 0.00020874454425769243,
+              "magnitude_spearman": 0.32671614797585397
+            },
+            "1": {
+              "n": 22656,
+              "direction_log_loss": 1.0896078296159897,
+              "direction_mcc": 0.06108526937935364,
+              "magnitude_MAE": 0.000311396907145946,
+              "magnitude_spearman": 0.2867640317963496
+            },
+            "2": {
+              "n": 23832,
+              "direction_log_loss": 1.0926294576964533,
+              "direction_mcc": 0.06308206649282345,
+              "magnitude_MAE": 0.00042852990178222537,
+              "magnitude_spearman": 0.2768380405085751
+            }
+          }
+        },
+        "entropy_regime": {
+          "validation": {
+            "0": {
+              "n": 24639,
+              "direction_log_loss": 1.080644214914061,
+              "direction_mcc": 0.08445744499212812,
+              "magnitude_MAE": 0.0004363431474080559,
+              "magnitude_spearman": 0.42995371966062995
+            },
+            "1": {
+              "n": 24684,
+              "direction_log_loss": 1.0749139615947003,
+              "direction_mcc": 0.08732374705944936,
+              "magnitude_MAE": 0.00042350138592803195,
+              "magnitude_spearman": 0.3990544082939317
+            },
+            "2": {
+              "n": 23969,
+              "direction_log_loss": 1.0755686699535607,
+              "direction_mcc": 0.08600220642153833,
+              "magnitude_MAE": 0.00040132908782251577,
+              "magnitude_spearman": 0.41299797362136953
+            }
+          },
+          "test": {
+            "0": {
+              "n": 22748,
+              "direction_log_loss": 1.081132082678357,
+              "direction_mcc": 0.07140774486211753,
+              "magnitude_MAE": 0.00033213167843713513,
+              "magnitude_spearman": 0.39753151126171715
+            },
+            "1": {
+              "n": 22975,
+              "direction_log_loss": 1.0755543349782528,
+              "direction_mcc": 0.08446739332704495,
+              "magnitude_MAE": 0.00031334952475329316,
+              "magnitude_spearman": 0.4048917187069881
+            },
+            "2": {
+              "n": 24166,
+              "direction_log_loss": 1.0776677251521174,
+              "direction_mcc": 0.08052597041992036,
+              "magnitude_MAE": 0.0003061337116383326,
+              "magnitude_spearman": 0.37942823353558214
+            }
+          }
+        },
+        "session": {
+          "validation": {
+            "0": {
+              "n": 21665,
+              "direction_log_loss": 1.0818583843978569,
+              "direction_mcc": 0.07851455827081788,
+              "magnitude_MAE": 0.0003434501133387504,
+              "magnitude_spearman": 0.37133502125821544
+            },
+            "1": {
+              "n": 18454,
+              "direction_log_loss": 1.0953283251654804,
+              "direction_mcc": 0.013947192568267958,
+              "magnitude_MAE": 0.0005094739137172119,
+              "magnitude_spearman": 0.27560101847294743
+            },
+            "2": {
+              "n": 12322,
+              "direction_log_loss": 1.090001705796258,
+              "direction_mcc": 0.07435100586321142,
+              "magnitude_MAE": 0.000576424476445346,
+              "magnitude_spearman": 0.3287526437560344
+            },
+            "3": {
+              "n": 20851,
+              "direction_log_loss": 1.0482385813621977,
+              "direction_mcc": 0.10416374905749874,
+              "magnitude_MAE": 0.0003299047152305167,
+              "magnitude_spearman": 0.3706828151136768
+            }
+          },
+          "test": {
+            "0": {
+              "n": 20580,
+              "direction_log_loss": 1.085278987467155,
+              "direction_mcc": 0.04758328721299592,
+              "magnitude_MAE": 0.0002554863996781093,
+              "magnitude_spearman": 0.28085241868192085
+            },
+            "1": {
+              "n": 17639,
+              "direction_log_loss": 1.0948871745931346,
+              "direction_mcc": 0.017677394115703075,
+              "magnitude_MAE": 0.00038924149348617236,
+              "magnitude_spearman": 0.26663902081191754
+            },
+            "2": {
+              "n": 11760,
+              "direction_log_loss": 1.0933562877580323,
+              "direction_mcc": 0.054337921349874016,
+              "magnitude_MAE": 0.0004325124492214206,
+              "magnitude_spearman": 0.28870286544419616
+            },
+            "3": {
+              "n": 19910,
+              "direction_log_loss": 1.046797856863983,
+              "direction_mcc": 0.09380837410280177,
+              "magnitude_MAE": 0.00024824092495855435,
+              "magnitude_spearman": 0.4037125290183571
+            }
+          }
+        }
+      },
+      "M3": {
+        "vol_regime": {
+          "validation": {
+            "0": {
+              "n": 24579,
+              "direction_log_loss": 1.0568137804095705,
+              "direction_mcc": 0.11102898974971173,
+              "magnitude_MAE": 0.00028748191741697466,
+              "magnitude_spearman": 0.33147462605300587
+            },
+            "1": {
+              "n": 24655,
+              "direction_log_loss": 1.0856690674169376,
+              "direction_mcc": 0.07884199786984429,
+              "magnitude_MAE": 0.00040064422490694145,
+              "magnitude_spearman": 0.35279898647832814
+            },
+            "2": {
+              "n": 24058,
+              "direction_log_loss": 1.0896170054944125,
+              "direction_mcc": 0.0638824559585328,
+              "magnitude_MAE": 0.0005762662478971284,
+              "magnitude_spearman": 0.3354528132379469
+            }
+          },
+          "test": {
+            "0": {
+              "n": 23401,
+              "direction_log_loss": 1.052956553377299,
+              "direction_mcc": 0.11835062488377833,
+              "magnitude_MAE": 0.00020875950018112,
+              "magnitude_spearman": 0.325834843485071
+            },
+            "1": {
+              "n": 22656,
+              "direction_log_loss": 1.090196363940983,
+              "direction_mcc": 0.06098969382985789,
+              "magnitude_MAE": 0.00031171002780135923,
+              "magnitude_spearman": 0.28339832215844446
+            },
+            "2": {
+              "n": 23832,
+              "direction_log_loss": 1.0932538504058158,
+              "direction_mcc": 0.05881217642546779,
+              "magnitude_MAE": 0.00042853024724111196,
+              "magnitude_spearman": 0.2752941161087896
+            }
+          }
+        },
+        "entropy_regime": {
+          "validation": {
+            "0": {
+              "n": 24639,
+              "direction_log_loss": 1.0814457967921522,
+              "direction_mcc": 0.0823048117770098,
+              "magnitude_MAE": 0.00043576885148389604,
+              "magnitude_spearman": 0.4304372880874599
+            },
+            "1": {
+              "n": 24684,
+              "direction_log_loss": 1.0755419006695992,
+              "direction_mcc": 0.08759714280065903,
+              "magnitude_MAE": 0.0004233274356491289,
+              "magnitude_spearman": 0.3988937682479329
+            },
+            "2": {
+              "n": 23969,
+              "direction_log_loss": 1.074812608817463,
+              "direction_mcc": 0.08368707217663608,
+              "magnitude_MAE": 0.00040140980649617267,
+              "magnitude_spearman": 0.411136738445616
+            }
+          },
+          "test": {
+            "0": {
+              "n": 22748,
+              "direction_log_loss": 1.0822589306162536,
+              "direction_mcc": 0.07537629908761107,
+              "magnitude_MAE": 0.00033249567237818675,
+              "magnitude_spearman": 0.39524282797424615
+            },
+            "1": {
+              "n": 22975,
+              "direction_log_loss": 1.0754309016622747,
+              "direction_mcc": 0.08539539657001745,
+              "magnitude_MAE": 0.000313419497473361,
+              "magnitude_spearman": 0.4034013167060144
+            },
+            "2": {
+              "n": 24166,
+              "direction_log_loss": 1.0786600914736066,
+              "direction_mcc": 0.07670976175601553,
+              "magnitude_MAE": 0.00030603293040415056,
+              "magnitude_spearman": 0.37917691583371077
+            }
+          }
+        },
+        "session": {
+          "validation": {
+            "0": {
+              "n": 21665,
+              "direction_log_loss": 1.0821137371129677,
+              "direction_mcc": 0.06610109254894757,
+              "magnitude_MAE": 0.00034291237398949715,
+              "magnitude_spearman": 0.37113690999489174
+            },
+            "1": {
+              "n": 18454,
+              "direction_log_loss": 1.093541118415911,
+              "direction_mcc": 0.02288315703610848,
+              "magnitude_MAE": 0.0005091387188494079,
+              "magnitude_spearman": 0.2714399368920093
+            },
+            "2": {
+              "n": 12322,
+              "direction_log_loss": 1.091091639769914,
+              "direction_mcc": 0.08164506160937876,
+              "magnitude_MAE": 0.0005760818277415059,
+              "magnitude_spearman": 0.3259999100106651
+            },
+            "3": {
+              "n": 20851,
+              "direction_log_loss": 1.0497323670323464,
+              "direction_mcc": 0.09957128843084459,
+              "magnitude_MAE": 0.0003301708322680596,
+              "magnitude_spearman": 0.3691504304342395
+            }
+          },
+          "test": {
+            "0": {
+              "n": 20580,
+              "direction_log_loss": 1.0866374613026508,
+              "direction_mcc": 0.04732688948875328,
+              "magnitude_MAE": 0.0002554162832535406,
+              "magnitude_spearman": 0.28017750674791825
+            },
+            "1": {
+              "n": 17639,
+              "direction_log_loss": 1.0952069284841939,
+              "direction_mcc": 0.007382702207296848,
+              "magnitude_MAE": 0.00038988948121182005,
+              "magnitude_spearman": 0.2624968996923952
+            },
+            "2": {
+              "n": 11760,
+              "direction_log_loss": 1.092897606529947,
+              "direction_mcc": 0.06543881647966658,
+              "magnitude_MAE": 0.0004324162790996894,
+              "magnitude_spearman": 0.2875712482524533
+            },
+            "3": {
+              "n": 19910,
+              "direction_log_loss": 1.0477308423891036,
+              "direction_mcc": 0.09668657891613945,
+              "magnitude_MAE": 0.000248170426679591,
+              "magnitude_spearman": 0.4022309750536152
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "horizon": 24,
+    "regimes": {
+      "M1": {
+        "vol_regime": {
+          "validation": {
+            "0": {
+              "n": 24292,
+              "direction_log_loss": 1.0616353131872056,
+              "direction_mcc": 0.09870799906733564,
+              "magnitude_MAE": 0.00043748945340742646,
+              "magnitude_spearman": 0.33783380930004947
+            },
+            "1": {
+              "n": 24340,
+              "direction_log_loss": 1.0782959626501085,
+              "direction_mcc": 0.1039203984253806,
+              "magnitude_MAE": 0.0005933352556989301,
+              "magnitude_spearman": 0.3705875216052641
+            },
+            "2": {
+              "n": 23976,
+              "direction_log_loss": 1.0845359171255606,
+              "direction_mcc": 0.08197275612714161,
+              "magnitude_MAE": 0.0007931888230838853,
+              "magnitude_spearman": 0.3337705797371827
+            }
+          },
+          "test": {
+            "0": {
+              "n": 23160,
+              "direction_log_loss": 1.0651415157252384,
+              "direction_mcc": 0.11259305031306216,
+              "magnitude_MAE": 0.00031441568956214113,
+              "magnitude_spearman": 0.335805212218436
+            },
+            "1": {
+              "n": 22391,
+              "direction_log_loss": 1.084876179773506,
+              "direction_mcc": 0.0710980935880177,
+              "magnitude_MAE": 0.00046007706751315634,
+              "magnitude_spearman": 0.33263851783628107
+            },
+            "2": {
+              "n": 23738,
+              "direction_log_loss": 1.093236041108918,
+              "direction_mcc": 0.05886870865801558,
+              "magnitude_MAE": 0.0005962329981828665,
+              "magnitude_spearman": 0.26120468444890693
+            }
+          }
+        },
+        "entropy_regime": {
+          "validation": {
+            "0": {
+              "n": 24430,
+              "direction_log_loss": 1.076109162527,
+              "direction_mcc": 0.0992271043449227,
+              "magnitude_MAE": 0.0006392552408962661,
+              "magnitude_spearman": 0.40559846740573746
+            },
+            "1": {
+              "n": 24452,
+              "direction_log_loss": 1.074809771903083,
+              "direction_mcc": 0.09798495555171874,
+              "magnitude_MAE": 0.0006027297596561833,
+              "magnitude_spearman": 0.39932090137921167
+            },
+            "2": {
+              "n": 23726,
+              "direction_log_loss": 1.0733881195625425,
+              "direction_mcc": 0.09987081248123406,
+              "magnitude_MAE": 0.0005787665653686091,
+              "magnitude_spearman": 0.3912813744717901
+            }
+          },
+          "test": {
+            "0": {
+              "n": 22599,
+              "direction_log_loss": 1.0819628922485802,
+              "direction_mcc": 0.0907973628055486,
+              "magnitude_MAE": 0.0004773090507376811,
+              "magnitude_spearman": 0.38194939276012657
+            },
+            "1": {
+              "n": 22802,
+              "direction_log_loss": 1.0772494114160418,
+              "direction_mcc": 0.08611493390324554,
+              "magnitude_MAE": 0.00045074180886860144,
+              "magnitude_spearman": 0.38885477110040056
+            },
+            "2": {
+              "n": 23888,
+              "direction_log_loss": 1.0840864328664745,
+              "direction_mcc": 0.07564925876428386,
+              "magnitude_MAE": 0.000446764481596134,
+              "magnitude_spearman": 0.37657656278706775
+            }
+          }
+        },
+        "session": {
+          "validation": {
+            "0": {
+              "n": 21653,
+              "direction_log_loss": 1.0792526117543795,
+              "direction_mcc": 0.07953991597082519,
+              "magnitude_MAE": 0.0005105620253530795,
+              "magnitude_spearman": 0.36208502135074194
+            },
+            "1": {
+              "n": 18430,
+              "direction_log_loss": 1.089735523615854,
+              "direction_mcc": 0.027024208113003673,
+              "magnitude_MAE": 0.0007474696671455307,
+              "magnitude_spearman": 0.26021586608354874
+            },
+            "2": {
+              "n": 12310,
+              "direction_log_loss": 1.082074744668885,
+              "direction_mcc": 0.1039141488301392,
+              "magnitude_MAE": 0.0007916938164942583,
+              "magnitude_spearman": 0.32909700929420177
+            },
+            "3": {
+              "n": 20215,
+              "direction_log_loss": 1.0519208161473133,
+              "direction_mcc": 0.12008360487919954,
+              "magnitude_MAE": 0.0004704404039890037,
+              "magnitude_spearman": 0.3724076008322787
+            }
+          },
+          "test": {
+            "0": {
+              "n": 20580,
+              "direction_log_loss": 1.0835072957754754,
+              "direction_mcc": 0.03175503338127338,
+              "magnitude_MAE": 0.00038028346529771586,
+              "magnitude_spearman": 0.2827444027744826
+            },
+            "1": {
+              "n": 17639,
+              "direction_log_loss": 1.0950157681295478,
+              "direction_mcc": 0.004314434373460506,
+              "magnitude_MAE": 0.0005773495236651272,
+              "magnitude_spearman": 0.2604296600263298
+            },
+            "2": {
+              "n": 11760,
+              "direction_log_loss": 1.0972614032479793,
+              "direction_mcc": 0.06523949103350976,
+              "magnitude_MAE": 0.0005978919529290053,
+              "magnitude_spearman": 0.26891119422798
+            },
+            "3": {
+              "n": 19310,
+              "direction_log_loss": 1.056137742416156,
+              "direction_mcc": 0.13172510542882998,
+              "magnitude_MAE": 0.00034673850697099326,
+              "magnitude_spearman": 0.3962254669595571
+            }
+          }
+        }
+      },
+      "M3": {
+        "vol_regime": {
+          "validation": {
+            "0": {
+              "n": 24292,
+              "direction_log_loss": 1.0651556056728158,
+              "direction_mcc": 0.09083632677835056,
+              "magnitude_MAE": 0.0004375755645642348,
+              "magnitude_spearman": 0.3378745036007763
+            },
+            "1": {
+              "n": 24340,
+              "direction_log_loss": 1.082967874547581,
+              "direction_mcc": 0.08284718572714307,
+              "magnitude_MAE": 0.0005947087031900856,
+              "magnitude_spearman": 0.36751309814978844
+            },
+            "2": {
+              "n": 23976,
+              "direction_log_loss": 1.0831553039822936,
+              "direction_mcc": 0.09082378179991527,
+              "magnitude_MAE": 0.0007943182721194727,
+              "magnitude_spearman": 0.3322696405833651
+            }
+          },
+          "test": {
+            "0": {
+              "n": 23160,
+              "direction_log_loss": 1.0666339100276503,
+              "direction_mcc": 0.1053580194861699,
+              "magnitude_MAE": 0.00031518396611914375,
+              "magnitude_spearman": 0.33390550054515544
+            },
+            "1": {
+              "n": 22391,
+              "direction_log_loss": 1.0827719894472227,
+              "direction_mcc": 0.09342704113800114,
+              "magnitude_MAE": 0.0004616802855500184,
+              "magnitude_spearman": 0.329633981349701
+            },
+            "2": {
+              "n": 23738,
+              "direction_log_loss": 1.0909289778905644,
+              "direction_mcc": 0.06822256539524432,
+              "magnitude_MAE": 0.0005975871595965811,
+              "magnitude_spearman": 0.2598742237807069
+            }
+          }
+        },
+        "entropy_regime": {
+          "validation": {
+            "0": {
+              "n": 24430,
+              "direction_log_loss": 1.0797665445507425,
+              "direction_mcc": 0.08880070725724667,
+              "magnitude_MAE": 0.0006399766502501814,
+              "magnitude_spearman": 0.4041180245359866
+            },
+            "1": {
+              "n": 24452,
+              "direction_log_loss": 1.0760164021820153,
+              "direction_mcc": 0.09939907578805028,
+              "magnitude_MAE": 0.000603361060056026,
+              "magnitude_spearman": 0.3983291608970735
+            },
+            "2": {
+              "n": 23726,
+              "direction_log_loss": 1.0753805891529276,
+              "direction_mcc": 0.08870577564515379,
+              "magnitude_MAE": 0.0005800116385516175,
+              "magnitude_spearman": 0.3890293979876009
+            }
+          },
+          "test": {
+            "0": {
+              "n": 22599,
+              "direction_log_loss": 1.0824966696527878,
+              "direction_mcc": 0.09763740212410592,
+              "magnitude_MAE": 0.0004776140236677673,
+              "magnitude_spearman": 0.38144419228875653
+            },
+            "1": {
+              "n": 22802,
+              "direction_log_loss": 1.0758274153105332,
+              "direction_mcc": 0.09638384981941148,
+              "magnitude_MAE": 0.00045227253290278194,
+              "magnitude_spearman": 0.385772977296941
+            },
+            "2": {
+              "n": 23888,
+              "direction_log_loss": 1.0821208174700787,
+              "direction_mcc": 0.08488549331504622,
+              "magnitude_MAE": 0.0004486081006135451,
+              "magnitude_spearman": 0.37453176652255604
+            }
+          }
+        },
+        "session": {
+          "validation": {
+            "0": {
+              "n": 21653,
+              "direction_log_loss": 1.0828174318192323,
+              "direction_mcc": 0.06632952582446121,
+              "magnitude_MAE": 0.0005105526477825581,
+              "magnitude_spearman": 0.362078921166902
+            },
+            "1": {
+              "n": 18430,
+              "direction_log_loss": 1.0902266972463366,
+              "direction_mcc": 0.022104395473810032,
+              "magnitude_MAE": 0.0007492214516552829,
+              "magnitude_spearman": 0.25177377517048244
+            },
+            "2": {
+              "n": 12310,
+              "direction_log_loss": 1.0839396759651194,
+              "direction_mcc": 0.1003672595293001,
+              "magnitude_MAE": 0.0007942163580642883,
+              "magnitude_spearman": 0.32704972934816984
+            },
+            "3": {
+              "n": 20215,
+              "direction_log_loss": 1.0547369930847983,
+              "direction_mcc": 0.11828831828860827,
+              "magnitude_MAE": 0.0004704140063400232,
+              "magnitude_spearman": 0.37395858213850464
+            }
+          },
+          "test": {
+            "0": {
+              "n": 20580,
+              "direction_log_loss": 1.085723768218926,
+              "direction_mcc": 0.03680853391705245,
+              "magnitude_MAE": 0.0003812501799886468,
+              "magnitude_spearman": 0.28222092367435375
+            },
+            "1": {
+              "n": 17639,
+              "direction_log_loss": 1.0944277225449592,
+              "direction_mcc": 0.027810829604421425,
+              "magnitude_MAE": 0.0005789143950668745,
+              "magnitude_spearman": 0.2586760627284105
+            },
+            "2": {
+              "n": 11760,
+              "direction_log_loss": 1.0918556639106973,
+              "direction_mcc": 0.0698378484923271,
+              "magnitude_MAE": 0.0006002997501266565,
+              "magnitude_spearman": 0.2662990876320217
+            },
+            "3": {
+              "n": 19310,
+              "direction_log_loss": 1.0541187308966098,
+              "direction_mcc": 0.13618695450006174,
+              "magnitude_MAE": 0.00034725754237871774,
+              "magnitude_spearman": 0.3942773001296331
+            }
+          }
+        }
+      }
+    }
+  }
+]

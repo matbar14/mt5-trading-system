@@ -1,0 +1,89 @@
+{
+  "XAUUSD": {
+    "M15_AntiExhaust_Stage": {
+      "net": 282.23,
+      "pf": 1.03,
+      "sharpe": 1.5,
+      "eq_dd_pct": 5.93,
+      "trades": 404,
+      "win_raw": "219 (54.21%)",
+      "elapsed_s": 60.9
+    },
+    "M15_AntiExhaust_PureST": {
+      "net": -1234.72,
+      "pf": 0.87,
+      "sharpe": -2.2,
+      "eq_dd_pct": 25.73,
+      "trades": 244,
+      "win_raw": "79 (32.38%)",
+      "elapsed_s": 65.0
+    },
+    "M15_Unspent_Fix40NoBE": {
+      "net": -2507.48,
+      "pf": 0.7,
+      "sharpe": -5.0,
+      "eq_dd_pct": 28.96,
+      "trades": 258,
+      "win_raw": "108 (41.86%)",
+      "elapsed_s": 62.9
+    }
+  },
+  "EURUSD": {
+    "M15_AntiExhaust_Stage": {
+      "net": 83.97,
+      "pf": 1.01,
+      "sharpe": 0.46,
+      "eq_dd_pct": 11.89,
+      "trades": 311,
+      "win_raw": "164 (52.73%)",
+      "elapsed_s": 21.3
+    },
+    "M15_AntiExhaust_PureST": {
+      "net": 1997.46,
+      "pf": 1.21,
+      "sharpe": 3.18,
+      "eq_dd_pct": 17.49,
+      "trades": 196,
+      "win_raw": "80 (40.82%)",
+      "elapsed_s": 21.9
+    },
+    "M15_Unspent_Fix40NoBE": {
+      "net": 579.6,
+      "pf": 1.08,
+      "sharpe": 1.38,
+      "eq_dd_pct": 16.66,
+      "trades": 215,
+      "win_raw": "113 (52.56%)",
+      "elapsed_s": 22.0
+    }
+  },
+  "BTCUSD": {
+    "M15_AntiExhaust_Stage": {
+      "net": -3784.31,
+      "pf": 0.88,
+      "sharpe": -5.0,
+      "eq_dd_pct": 48.16,
+      "trades": 1559,
+      "win_raw": "772 (49.52%)",
+      "elapsed_s": 36.3
+    },
+    "M15_AntiExhaust_PureST": {
+      "net": 6237.92,
+      "pf": 1.15,
+      "sharpe": 1.17,
+      "eq_dd_pct": 44.27,
+      "trades": 643,
+      "win_raw": "167 (25.97%)",
+      "elapsed_s": 41.9
+    },
+    "M15_Unspent_Fix40NoBE": {
+      "net": 4117.39,
+      "pf": 1.11,
+      "sharpe": 1.17,
+      "eq_dd_pct": 29.84,
+      "trades": 847,
+      "win_raw": "398 (46.99%)",
+      "elapsed_s": 41.7
+    }
+  }
+}

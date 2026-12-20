@@ -1,0 +1,284 @@
+[
+  {
+    "horizon": 1,
+    "splits": {
+      "validation": {
+        "M1": {
+          "n_trades": 4514,
+          "gross_mean": 5.527052602422924e-06,
+          "cost_mean": 5.44930710240752e-05,
+          "net_mean": -4.896601842165227e-05,
+          "net_positive_share": 0.02698900147458705
+        },
+        "M3": {
+          "n_trades": 4121,
+          "gross_mean": 9.223563975974397e-06,
+          "cost_mean": 5.427859809840276e-05,
+          "net_mean": -4.505503412242836e-05,
+          "net_positive_share": 0.025040923172661968
+        },
+        "executable_m3": {
+          "n_trades": 4121,
+          "mean_net_return": -2.8907691275193517e-06,
+          "positive_share": 0.5008493084202863
+        }
+      },
+      "test": {
+        "M1": {
+          "n_trades": 3041,
+          "gross_mean": 1.3201248692688724e-06,
+          "cost_mean": 5.173977579048606e-05,
+          "net_mean": -5.041965092121718e-05,
+          "net_positive_share": 0.0184130950183847
+        },
+        "M3": {
+          "n_trades": 2916,
+          "gross_mean": -3.018257936610111e-07,
+          "cost_mean": 5.178745186913205e-05,
+          "net_mean": -5.2089277662793056e-05,
+          "net_positive_share": 0.01734834395718281
+        },
+        "executable_m3": {
+          "n_trades": 2916,
+          "mean_net_return": 9.973095069238312e-07,
+          "positive_share": 0.49519890260631
+        }
+      }
+    }
+  },
+  {
+    "horizon": 2,
+    "splits": {
+      "validation": {
+        "M1": {
+          "n_trades": 5808,
+          "gross_mean": 1.4420879871640439e-05,
+          "cost_mean": 5.415098268482745e-05,
+          "net_mean": -3.973010281318701e-05,
+          "net_positive_share": 0.03710974520050906
+        },
+        "M3": {
+          "n_trades": 5448,
+          "gross_mean": 1.536489112682065e-05,
+          "cost_mean": 5.397970574780003e-05,
+          "net_mean": -3.8614814620979376e-05,
+          "net_positive_share": 0.03464569061222279
+        },
+        "executable_m3": {
+          "n_trades": 5448,
+          "mean_net_return": 6.485698904932078e-06,
+          "positive_share": 0.5025697503671072
+        }
+      },
+      "test": {
+        "M1": {
+          "n_trades": 3558,
+          "gross_mean": 1.2009885500217696e-05,
+          "cost_mean": 5.198652709996098e-05,
+          "net_mean": -3.997664159974329e-05,
+          "net_positive_share": 0.02287289207120431
+        },
+        "M3": {
+          "n_trades": 3834,
+          "gross_mean": 1.4628358672261147e-05,
+          "cost_mean": 5.204887829529414e-05,
+          "net_mean": -3.742051962303299e-05,
+          "net_positive_share": 0.02503232039097018
+        },
+        "executable_m3": {
+          "n_trades": 3834,
+          "mean_net_return": -2.2018894254300908e-05,
+          "positive_share": 0.4692227438706312
+        }
+      }
+    }
+  },
+  {
+    "horizon": 3,
+    "splits": {
+      "validation": {
+        "M1": {
+          "n_trades": 6809,
+          "gross_mean": 2.0713379107168912e-05,
+          "cost_mean": 5.424965272773253e-05,
+          "net_mean": -3.353627362056362e-05,
+          "net_positive_share": 0.043371045322132644
+        },
+        "M3": {
+          "n_trades": 6909,
+          "gross_mean": 2.2088043180772803e-05,
+          "cost_mean": 5.417658955402232e-05,
+          "net_mean": -3.208854637324951e-05,
+          "net_positive_share": 0.04487500846826096
+        },
+        "executable_m3": {
+          "n_trades": 6909,
+          "mean_net_return": 3.736159910223998e-06,
+          "positive_share": 0.49442755825734547
+        }
+      },
+      "test": {
+        "M1": {
+          "n_trades": 5566,
+          "gross_mean": -1.1004507983876985e-06,
+          "cost_mean": 5.1874196405047775e-05,
+          "net_mean": -5.297464720343547e-05,
+          "net_positive_share": 0.03412047370590995
+        },
+        "M3": {
+          "n_trades": 5000,
+          "gross_mean": 9.856051734943568e-06,
+          "cost_mean": 5.204296232409896e-05,
+          "net_mean": -4.2186910589155394e-05,
+          "net_positive_share": 0.03197372723524645
+        },
+        "executable_m3": {
+          "n_trades": 5000,
+          "mean_net_return": -9.845539079222687e-06,
+          "positive_share": 0.4806
+        }
+      }
+    }
+  },
+  {
+    "horizon": 6,
+    "splits": {
+      "validation": {
+        "M1": {
+          "n_trades": 10120,
+          "gross_mean": 2.4270105691737493e-05,
+          "cost_mean": 5.3926558324126446e-05,
+          "net_mean": -2.9656452632388952e-05,
+          "net_positive_share": 0.06581198902680827
+        },
+        "M3": {
+          "n_trades": 10538,
+          "gross_mean": 1.9912373431720342e-05,
+          "cost_mean": 5.380182636478072e-05,
+          "net_mean": -3.388945293306037e-05,
+          "net_positive_share": 0.06763180052693049
+        },
+        "executable_m3": {
+          "n_trades": 10538,
+          "mean_net_return": 7.504685969505728e-06,
+          "positive_share": 0.5089200986904536
+        }
+      },
+      "test": {
+        "M1": {
+          "n_trades": 10964,
+          "gross_mean": -3.278534373630883e-06,
+          "cost_mean": 5.194587469755183e-05,
+          "net_mean": -5.5224409071182715e-05,
+          "net_positive_share": 0.06931285529071507
+        },
+        "M3": {
+          "n_trades": 9855,
+          "gross_mean": 8.962365330819334e-06,
+          "cost_mean": 5.199461332483743e-05,
+          "net_mean": -4.30322479940181e-05,
+          "net_positive_share": 0.06378492356352135
+        },
+        "executable_m3": {
+          "n_trades": 9855,
+          "mean_net_return": -1.0001735156776072e-06,
+          "positive_share": 0.502080162354135
+        }
+      }
+    }
+  },
+  {
+    "horizon": 12,
+    "splits": {
+      "validation": {
+        "M1": {
+          "n_trades": 14128,
+          "gross_mean": 3.6768572650609756e-05,
+          "cost_mean": 5.633200024194995e-05,
+          "net_mean": -1.95634275913402e-05,
+          "net_positive_share": 0.09477159853735742
+        },
+        "M3": {
+          "n_trades": 14090,
+          "gross_mean": 4.2747826262903044e-05,
+          "cost_mean": 5.5547854077092695e-05,
+          "net_mean": -1.280002781418964e-05,
+          "net_positive_share": 0.09479888664520002
+        },
+        "executable_m3": {
+          "n_trades": 14090,
+          "mean_net_return": 2.5714782792350158e-05,
+          "positive_share": 0.5132718239886445
+        }
+      },
+      "test": {
+        "M1": {
+          "n_trades": 13651,
+          "gross_mean": -2.3450555030127147e-06,
+          "cost_mean": 5.226462372618757e-05,
+          "net_mean": -5.460967922920029e-05,
+          "net_positive_share": 0.08992831489934039
+        },
+        "M3": {
+          "n_trades": 14180,
+          "gross_mean": -2.3022509832181242e-06,
+          "cost_mean": 5.2077744952327096e-05,
+          "net_mean": -5.4379995935545225e-05,
+          "net_positive_share": 0.094993489676487
+        },
+        "executable_m3": {
+          "n_trades": 14180,
+          "mean_net_return": -3.331355824024537e-06,
+          "positive_share": 0.4937940761636107
+        }
+      }
+    }
+  },
+  {
+    "horizon": 24,
+    "splits": {
+      "validation": {
+        "M1": {
+          "n_trades": 18980,
+          "gross_mean": 4.08176233882155e-05,
+          "cost_mean": 6.157075013168562e-05,
+          "net_mean": -2.0753126743470102e-05,
+          "net_positive_share": 0.12746529308065227
+        },
+        "M3": {
+          "n_trades": 20218,
+          "gross_mean": 1.6369796944049963e-05,
+          "cost_mean": 6.222100405850307e-05,
+          "net_mean": -4.5851207114453116e-05,
+          "net_positive_share": 0.13468212869105334
+        },
+        "executable_m3": {
+          "n_trades": 20218,
+          "mean_net_return": 8.703966692047957e-05,
+          "positive_share": 0.5232960728064101
+        }
+      },
+      "test": {
+        "M1": {
+          "n_trades": 20701,
+          "gross_mean": 1.7885640181575482e-06,
+          "cost_mean": 5.489144517383008e-05,
+          "net_mean": -5.310288115567252e-05,
+          "net_positive_share": 0.14453953730029298
+        },
+        "M3": {
+          "n_trades": 21524,
+          "gross_mean": 2.7902772336114817e-05,
+          "cost_mean": 5.597542526900185e-05,
+          "net_mean": -2.807265293288703e-05,
+          "net_positive_share": 0.15078872548312142
+        },
+        "executable_m3": {
+          "n_trades": 21524,
+          "mean_net_return": -2.829756988631192e-05,
+          "positive_share": 0.4860156104813232
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "features": {
+    "rows": 368713,
+    "duplicates_timestamp": 0,
+    "invalid_prices": 0,
+    "invalid_ohlc": 0,
+    "zero_volume": 0,
+    "missing_atr": 258,
+    "missing_entropy": {
+      "w25": 258,
+      "w50": 258,
+      "w100": 258,
+      "w200": 258
+    },
+    "entropy_out_of_range": {
+      "w25": 0,
+      "w50": 0,
+      "w100": 0,
+      "w200": 0
+    },
+    "superstrend_direction_values": [
+      -1.0,
+      1.0
+    ]
+  },
+  "labels": {
+    "rows": 2212278,
+    "horizons": {
+      "1": {
+        "rows": 368713,
+        "complete": 368712,
+        "bad_quality": 267,
+        "dup_timestamp": 0,
+        "class_counts": {
+          "-1": 115318,
+          "0": 141315,
+          "1": 111821
+        },
+        "max_abs_return": 0.012562966764536174
+      },
+      "2": {
+        "rows": 368713,
+        "complete": 368711,
+        "bad_quality": 534,
+        "dup_timestamp": 0,
+        "class_counts": {
+          "-1": 118943,
+          "0": 132732,
+          "1": 116778
+        },
+        "max_abs_return": 0.013563992651796704
+      },
+      "3": {
+        "rows": 368713,
+        "complete": 368710,
+        "bad_quality": 801,
+        "dup_timestamp": 0,
+        "class_counts": {
+          "-1": 119911,
+          "0": 130483,
+          "1": 118058
+        },
+        "max_abs_return": 0.016007832574730815
+      },
+      "6": {
+        "rows": 368713,
+        "complete": 368707,
+        "bad_quality": 1602,
+        "dup_timestamp": 0,
+        "class_counts": {
+          "-1": 121550,
+          "0": 127756,
+          "1": 119143
+        },
+        "max_abs_return": 0.018216709203817072
+      },
+      "12": {
+        "rows": 368713,
+        "complete": 368701,
+        "bad_quality": 3204,
+        "dup_timestamp": 0,
+        "class_counts": {
+          "-1": 122186,
+          "0": 125633,
+          "1": 120624
+        },
+        "max_abs_return": 0.01940280587906578
+      },
+      "24": {
+        "rows": 368713,
+        "complete": 368689,
+        "bad_quality": 6408,
+        "dup_timestamp": 0,
+        "class_counts": {
+          "-1": 122495,
+          "0": 123648,
+          "1": 122288
+        },
+        "max_abs_return": 0.022090619766330588
+      }
+    }
+  }
+}

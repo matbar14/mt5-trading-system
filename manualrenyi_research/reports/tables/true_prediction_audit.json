@@ -1,0 +1,302 @@
+{
+  "EURUSD_M5": {
+    "ordinal_transition_2bar_hit_buggy_vs_fixed": [
+      49.27,
+      50.5
+    ],
+    "causal_barrier_prob_oos2026": {
+      "ALL_BARS_P>=50%": {
+        "n_bars": 70232,
+        "n_nonoverlap_trades": 12366,
+        "true_barrier_hit_mid_pct": 50.35,
+        "bidask_win_pct": 38.42,
+        "bidask_net_er": -0.231
+      },
+      "CONF_P>=54%": {
+        "n_bars": 18255,
+        "n_nonoverlap_trades": 5388,
+        "true_barrier_hit_mid_pct": 50.9,
+        "bidask_win_pct": 39.18,
+        "bidask_net_er": -0.2158
+      },
+      "CONF_P>=57%": {
+        "n_bars": 5956,
+        "n_nonoverlap_trades": 2015,
+        "true_barrier_hit_mid_pct": 52.12,
+        "bidask_win_pct": 39.35,
+        "bidask_net_er": -0.2108
+      },
+      "CONF_P>=60%": {
+        "n_bars": 2042,
+        "n_nonoverlap_trades": 768,
+        "true_barrier_hit_mid_pct": 52.5,
+        "bidask_win_pct": 38.41,
+        "bidask_net_er": -0.2293
+      },
+      "INSIDE_ACCUM_BOX_P>=55%": {
+        "n_bars": 3906,
+        "n_nonoverlap_trades": 1274,
+        "true_barrier_hit_mid_pct": 50.15,
+        "bidask_win_pct": 35.32,
+        "bidask_net_er": -0.293
+      },
+      "INSIDE_ACCUM_BOX_P>=58%": {
+        "n_bars": 1158,
+        "n_nonoverlap_trades": 356,
+        "true_barrier_hit_mid_pct": 54.75,
+        "bidask_win_pct": 37.08,
+        "bidask_net_er": -0.2624
+      }
+    }
+  },
+  "EURUSD_M15": {
+    "ordinal_transition_2bar_hit_buggy_vs_fixed": [
+      48.78,
+      50.93
+    ],
+    "causal_barrier_prob_oos2026": {
+      "ALL_BARS_P>=50%": {
+        "n_bars": 23388,
+        "n_nonoverlap_trades": 3993,
+        "true_barrier_hit_mid_pct": 49.73,
+        "bidask_win_pct": 43.38,
+        "bidask_net_er": -0.1316
+      },
+      "CONF_P>=54%": {
+        "n_bars": 5915,
+        "n_nonoverlap_trades": 1600,
+        "true_barrier_hit_mid_pct": 50.53,
+        "bidask_win_pct": 43.88,
+        "bidask_net_er": -0.1155
+      },
+      "CONF_P>=57%": {
+        "n_bars": 1962,
+        "n_nonoverlap_trades": 588,
+        "true_barrier_hit_mid_pct": 52.85,
+        "bidask_win_pct": 44.39,
+        "bidask_net_er": -0.1147
+      },
+      "CONF_P>=60%": {
+        "n_bars": 657,
+        "n_nonoverlap_trades": 221,
+        "true_barrier_hit_mid_pct": 52.82,
+        "bidask_win_pct": 43.89,
+        "bidask_net_er": -0.1233
+      },
+      "INSIDE_ACCUM_BOX_P>=55%": {
+        "n_bars": 1293,
+        "n_nonoverlap_trades": 367,
+        "true_barrier_hit_mid_pct": 52.59,
+        "bidask_win_pct": 44.69,
+        "bidask_net_er": -0.1054
+      },
+      "INSIDE_ACCUM_BOX_P>=58%": {
+        "n_bars": 428,
+        "n_nonoverlap_trades": 108,
+        "true_barrier_hit_mid_pct": 54.67,
+        "bidask_win_pct": 39.81,
+        "bidask_net_er": -0.184
+      }
+    }
+  },
+  "XAUUSD_M5": {
+    "ordinal_transition_2bar_hit_buggy_vs_fixed": [
+      49.57,
+      50.57
+    ],
+    "causal_barrier_prob_oos2026": {
+      "ALL_BARS_P>=50%": {
+        "n_bars": 66901,
+        "n_nonoverlap_trades": 10416,
+        "true_barrier_hit_mid_pct": 48.51,
+        "bidask_win_pct": 48.01,
+        "bidask_net_er": -0.0389
+      },
+      "CONF_P>=54%": {
+        "n_bars": 12715,
+        "n_nonoverlap_trades": 3557,
+        "true_barrier_hit_mid_pct": 47.31,
+        "bidask_win_pct": 47.85,
+        "bidask_net_er": -0.0436
+      },
+      "CONF_P>=57%": {
+        "n_bars": 2751,
+        "n_nonoverlap_trades": 1018,
+        "true_barrier_hit_mid_pct": 45.73,
+        "bidask_win_pct": 45.38,
+        "bidask_net_er": -0.0923
+      },
+      "CONF_P>=60%": {
+        "n_bars": 594,
+        "n_nonoverlap_trades": 274,
+        "true_barrier_hit_mid_pct": 40.91,
+        "bidask_win_pct": 42.7,
+        "bidask_net_er": -0.1488
+      },
+      "INSIDE_ACCUM_BOX_P>=55%": {
+        "n_bars": 2254,
+        "n_nonoverlap_trades": 684,
+        "true_barrier_hit_mid_pct": 46.23,
+        "bidask_win_pct": 44.88,
+        "bidask_net_er": -0.1032
+      },
+      "INSIDE_ACCUM_BOX_P>=58%": {
+        "n_bars": 371,
+        "n_nonoverlap_trades": 124,
+        "true_barrier_hit_mid_pct": 41.78,
+        "bidask_win_pct": 41.94,
+        "bidask_net_er": -0.1675
+      }
+    }
+  },
+  "XAUUSD_M15": {
+    "ordinal_transition_2bar_hit_buggy_vs_fixed": [
+      49.32,
+      50.26
+    ],
+    "causal_barrier_prob_oos2026": {
+      "ALL_BARS_P>=50%": {
+        "n_bars": 22274,
+        "n_nonoverlap_trades": 3567,
+        "true_barrier_hit_mid_pct": 48.51,
+        "bidask_win_pct": 48.61,
+        "bidask_net_er": -0.0282
+      },
+      "CONF_P>=54%": {
+        "n_bars": 3935,
+        "n_nonoverlap_trades": 1063,
+        "true_barrier_hit_mid_pct": 46.25,
+        "bidask_win_pct": 47.6,
+        "bidask_net_er": -0.0554
+      },
+      "CONF_P>=57%": {
+        "n_bars": 865,
+        "n_nonoverlap_trades": 274,
+        "true_barrier_hit_mid_pct": 46.24,
+        "bidask_win_pct": 45.26,
+        "bidask_net_er": -0.0999
+      },
+      "CONF_P>=60%": {
+        "n_bars": 209,
+        "n_nonoverlap_trades": 77,
+        "true_barrier_hit_mid_pct": 44.02,
+        "bidask_win_pct": 42.86,
+        "bidask_net_er": -0.1267
+      },
+      "INSIDE_ACCUM_BOX_P>=55%": {
+        "n_bars": 672,
+        "n_nonoverlap_trades": 191,
+        "true_barrier_hit_mid_pct": 44.64,
+        "bidask_win_pct": 41.36,
+        "bidask_net_er": -0.1769
+      },
+      "INSIDE_ACCUM_BOX_P>=58%": {
+        "n_bars": 114,
+        "n_nonoverlap_trades": 35,
+        "true_barrier_hit_mid_pct": 41.23,
+        "bidask_win_pct": 40.0,
+        "bidask_net_er": -0.1704
+      }
+    }
+  },
+  "BTCUSD_M5": {
+    "ordinal_transition_2bar_hit_buggy_vs_fixed": [
+      49.56,
+      51.39
+    ],
+    "causal_barrier_prob_oos2026": {
+      "ALL_BARS_P>=50%": {
+        "n_bars": 98829,
+        "n_nonoverlap_trades": 15393,
+        "true_barrier_hit_mid_pct": 49.36,
+        "bidask_win_pct": 46.53,
+        "bidask_net_er": -0.0706
+      },
+      "CONF_P>=54%": {
+        "n_bars": 20141,
+        "n_nonoverlap_trades": 5511,
+        "true_barrier_hit_mid_pct": 49.35,
+        "bidask_win_pct": 46.94,
+        "bidask_net_er": -0.0629
+      },
+      "CONF_P>=57%": {
+        "n_bars": 5450,
+        "n_nonoverlap_trades": 1687,
+        "true_barrier_hit_mid_pct": 50.13,
+        "bidask_win_pct": 46.41,
+        "bidask_net_er": -0.0743
+      },
+      "CONF_P>=60%": {
+        "n_bars": 1407,
+        "n_nonoverlap_trades": 517,
+        "true_barrier_hit_mid_pct": 51.53,
+        "bidask_win_pct": 46.03,
+        "bidask_net_er": -0.0841
+      },
+      "INSIDE_ACCUM_BOX_P>=55%": {
+        "n_bars": 4379,
+        "n_nonoverlap_trades": 1210,
+        "true_barrier_hit_mid_pct": 49.08,
+        "bidask_win_pct": 47.77,
+        "bidask_net_er": -0.0537
+      },
+      "INSIDE_ACCUM_BOX_P>=58%": {
+        "n_bars": 1087,
+        "n_nonoverlap_trades": 326,
+        "true_barrier_hit_mid_pct": 49.31,
+        "bidask_win_pct": 47.24,
+        "bidask_net_er": -0.0716
+      }
+    }
+  },
+  "BTCUSD_M15": {
+    "ordinal_transition_2bar_hit_buggy_vs_fixed": [
+      50.01,
+      52.06
+    ],
+    "causal_barrier_prob_oos2026": {
+      "ALL_BARS_P>=50%": {
+        "n_bars": 32882,
+        "n_nonoverlap_trades": 5180,
+        "true_barrier_hit_mid_pct": 49.64,
+        "bidask_win_pct": 47.43,
+        "bidask_net_er": -0.0509
+      },
+      "CONF_P>=54%": {
+        "n_bars": 6892,
+        "n_nonoverlap_trades": 1683,
+        "true_barrier_hit_mid_pct": 49.22,
+        "bidask_win_pct": 46.46,
+        "bidask_net_er": -0.0663
+      },
+      "CONF_P>=57%": {
+        "n_bars": 2067,
+        "n_nonoverlap_trades": 534,
+        "true_barrier_hit_mid_pct": 51.86,
+        "bidask_win_pct": 47.0,
+        "bidask_net_er": -0.0582
+      },
+      "CONF_P>=60%": {
+        "n_bars": 731,
+        "n_nonoverlap_trades": 192,
+        "true_barrier_hit_mid_pct": 49.38,
+        "bidask_win_pct": 45.31,
+        "bidask_net_er": -0.0921
+      },
+      "INSIDE_ACCUM_BOX_P>=55%": {
+        "n_bars": 1706,
+        "n_nonoverlap_trades": 414,
+        "true_barrier_hit_mid_pct": 51.29,
+        "bidask_win_pct": 48.55,
+        "bidask_net_er": -0.0272
+      },
+      "INSIDE_ACCUM_BOX_P>=58%": {
+        "n_bars": 539,
+        "n_nonoverlap_trades": 129,
+        "true_barrier_hit_mid_pct": 53.06,
+        "bidask_win_pct": 45.74,
+        "bidask_net_er": -0.0683
+      }
+    }
+  }
+}

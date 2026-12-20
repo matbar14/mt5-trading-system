@@ -1,0 +1,620 @@
+{
+  "EURUSD_M5": {
+    "ESD_EntropyStateDrift": {
+      "all_|t|>=1.5": {
+        "n_nonoverlap": 4616,
+        "hit_pct": 49.09,
+        "gross_atr": -0.0067,
+        "net_atr": -0.3015
+      },
+      "sig_|t|>=2.0": {
+        "n_nonoverlap": 1858,
+        "hit_pct": 48.44,
+        "gross_atr": -0.0579,
+        "net_atr": -0.3647
+      },
+      "beat_cost_|t|>=2_mu>=1.5sp": {
+        "n_nonoverlap": 580,
+        "hit_pct": 47.59,
+        "gross_atr": -0.0761,
+        "net_atr": -0.2119
+      }
+    },
+    "EDE_EntropyDisplacement_Unweighted": {
+      "t>=2.0": {
+        "n_nonoverlap": 2791,
+        "hit_pct": 50.63,
+        "gross_atr": -0.006,
+        "net_atr": -0.3008
+      },
+      "EDE_rule_t>=2_mu>=2sp": {
+        "n_nonoverlap": 329,
+        "hit_pct": 48.63,
+        "gross_atr": 0.0073,
+        "net_atr": -0.0898
+      }
+    },
+    "EDE_EntropyDisplacement_FlowWeighted": {
+      "t>=2.0": {
+        "n_nonoverlap": 2197,
+        "hit_pct": 49.2,
+        "gross_atr": -0.0173,
+        "net_atr": -0.302
+      },
+      "EDE_rule_t>=2_mu>=2sp": {
+        "n_nonoverlap": 366,
+        "hit_pct": 49.18,
+        "gross_atr": -0.153,
+        "net_atr": -0.2627
+      }
+    },
+    "OTE_OrdinalTransition": {
+      "Buggy_{0,1,5}": {
+        "all_h1_hit_pct": 48.82,
+        "sig_u>=0.08_n": 42900,
+        "sig_h1_hit_pct": 48.48,
+        "sig_h3_hit_pct": 47.67,
+        "sig_h3_gross_atr": -0.0297
+      },
+      "Fixed_{0,1,2}": {
+        "all_h1_hit_pct": 48.91,
+        "sig_u>=0.08_n": 61655,
+        "sig_h1_hit_pct": 48.91,
+        "sig_h3_hit_pct": 48.08,
+        "sig_h3_gross_atr": -0.0187
+      },
+      "FlowWeighted_Fixed": {
+        "all_h1_hit_pct": 48.53,
+        "sig_u>=0.08_n": 53535,
+        "sig_h1_hit_pct": 48.53,
+        "sig_h3_hit_pct": 47.78,
+        "sig_h3_gross_atr": -0.0209
+      }
+    },
+    "PreBreakout_Tests": {
+      "BoxFirstBreak_AllInBox_P>=58%": {
+        "n": 36869,
+        "hit_pct": 77.3
+      },
+      "BoxFirstBreak_AllInBox_P>=65%": {
+        "n": 29305,
+        "hit_pct": 81.1
+      },
+      "BoxFirstBreak_DEAD_CENTER_|pos|<=0.35_Flow": {
+        "n": 6290,
+        "hit_pct": 56.84
+      },
+      "Symmetric_1ATR_InBox_Flow>=0.15": {
+        "n": 27234,
+        "hit_pct": 48.16
+      },
+      "Symmetric_1ATR_InBox_OTE_Flow": {
+        "n": 35381,
+        "hit_pct": 48.57
+      },
+      "Symmetric_1ATR_AllBars_EDE_w_t>=2": {
+        "n": 6988,
+        "hit_pct": 50.19
+      },
+      "Symmetric_1ATR_AllBars_ESD_t>=2": {
+        "n": 5088,
+        "hit_pct": 49.76
+      }
+    }
+  },
+  "EURUSD_M15": {
+    "ESD_EntropyStateDrift": {
+      "all_|t|>=1.5": {
+        "n_nonoverlap": 1802,
+        "hit_pct": 49.78,
+        "gross_atr": 0.0103,
+        "net_atr": -0.1372
+      },
+      "sig_|t|>=2.0": {
+        "n_nonoverlap": 920,
+        "hit_pct": 48.7,
+        "gross_atr": -0.0246,
+        "net_atr": -0.1761
+      },
+      "beat_cost_|t|>=2_mu>=1.5sp": {
+        "n_nonoverlap": 740,
+        "hit_pct": 47.84,
+        "gross_atr": -0.0158,
+        "net_atr": -0.1259
+      }
+    },
+    "EDE_EntropyDisplacement_Unweighted": {
+      "t>=2.0": {
+        "n_nonoverlap": 1171,
+        "hit_pct": 49.02,
+        "gross_atr": -0.0047,
+        "net_atr": -0.1367
+      },
+      "EDE_rule_t>=2_mu>=2sp": {
+        "n_nonoverlap": 507,
+        "hit_pct": 48.32,
+        "gross_atr": -0.0638,
+        "net_atr": -0.1437
+      }
+    },
+    "EDE_EntropyDisplacement_FlowWeighted": {
+      "t>=2.0": {
+        "n_nonoverlap": 926,
+        "hit_pct": 51.51,
+        "gross_atr": 0.1043,
+        "net_atr": -0.0401
+      },
+      "EDE_rule_t>=2_mu>=2sp": {
+        "n_nonoverlap": 558,
+        "hit_pct": 51.79,
+        "gross_atr": 0.0955,
+        "net_atr": 0.007
+      }
+    },
+    "OTE_OrdinalTransition": {
+      "Buggy_{0,1,5}": {
+        "all_h1_hit_pct": 48.77,
+        "sig_u>=0.08_n": 13416,
+        "sig_h1_hit_pct": 48.05,
+        "sig_h3_hit_pct": 47.56,
+        "sig_h3_gross_atr": -0.0241
+      },
+      "Fixed_{0,1,2}": {
+        "all_h1_hit_pct": 48.71,
+        "sig_u>=0.08_n": 20866,
+        "sig_h1_hit_pct": 48.71,
+        "sig_h3_hit_pct": 48.64,
+        "sig_h3_gross_atr": -0.0063
+      },
+      "FlowWeighted_Fixed": {
+        "all_h1_hit_pct": 48.24,
+        "sig_u>=0.08_n": 18147,
+        "sig_h1_hit_pct": 48.18,
+        "sig_h3_hit_pct": 48.23,
+        "sig_h3_gross_atr": -0.0173
+      }
+    },
+    "PreBreakout_Tests": {
+      "BoxFirstBreak_AllInBox_P>=58%": {
+        "n": 11909,
+        "hit_pct": 77.14
+      },
+      "BoxFirstBreak_AllInBox_P>=65%": {
+        "n": 9419,
+        "hit_pct": 81.06
+      },
+      "BoxFirstBreak_DEAD_CENTER_|pos|<=0.35_Flow": {
+        "n": 2005,
+        "hit_pct": 57.21
+      },
+      "Symmetric_1ATR_InBox_Flow>=0.15": {
+        "n": 8603,
+        "hit_pct": 48.15
+      },
+      "Symmetric_1ATR_InBox_OTE_Flow": {
+        "n": 11146,
+        "hit_pct": 48.47
+      },
+      "Symmetric_1ATR_AllBars_EDE_w_t>=2": {
+        "n": 2777,
+        "hit_pct": 51.13
+      },
+      "Symmetric_1ATR_AllBars_ESD_t>=2": {
+        "n": 2528,
+        "hit_pct": 49.68
+      }
+    }
+  },
+  "XAUUSD_M5": {
+    "ESD_EntropyStateDrift": {
+      "all_|t|>=1.5": {
+        "n_nonoverlap": 5737,
+        "hit_pct": 51.25,
+        "gross_atr": 0.0237,
+        "net_atr": -0.0093
+      },
+      "sig_|t|>=2.0": {
+        "n_nonoverlap": 2810,
+        "hit_pct": 50.18,
+        "gross_atr": -0.0144,
+        "net_atr": -0.0466
+      },
+      "beat_cost_|t|>=2_mu>=1.5sp": {
+        "n_nonoverlap": 2810,
+        "hit_pct": 50.18,
+        "gross_atr": -0.0144,
+        "net_atr": -0.0466
+      }
+    },
+    "EDE_EntropyDisplacement_Unweighted": {
+      "t>=2.0": {
+        "n_nonoverlap": 3130,
+        "hit_pct": 50.89,
+        "gross_atr": 0.0173,
+        "net_atr": -0.0144
+      },
+      "EDE_rule_t>=2_mu>=2sp": {
+        "n_nonoverlap": 3125,
+        "hit_pct": 50.94,
+        "gross_atr": 0.0191,
+        "net_atr": -0.0125
+      }
+    },
+    "EDE_EntropyDisplacement_FlowWeighted": {
+      "t>=2.0": {
+        "n_nonoverlap": 3114,
+        "hit_pct": 51.48,
+        "gross_atr": 0.0363,
+        "net_atr": 0.0038
+      },
+      "EDE_rule_t>=2_mu>=2sp": {
+        "n_nonoverlap": 3113,
+        "hit_pct": 51.46,
+        "gross_atr": 0.0361,
+        "net_atr": 0.0035
+      }
+    },
+    "OTE_OrdinalTransition": {
+      "Buggy_{0,1,5}": {
+        "all_h1_hit_pct": 49.45,
+        "sig_u>=0.08_n": 36424,
+        "sig_h1_hit_pct": 49.1,
+        "sig_h3_hit_pct": 48.7,
+        "sig_h3_gross_atr": -0.0041
+      },
+      "Fixed_{0,1,2}": {
+        "all_h1_hit_pct": 49.36,
+        "sig_u>=0.08_n": 58930,
+        "sig_h1_hit_pct": 49.36,
+        "sig_h3_hit_pct": 49.0,
+        "sig_h3_gross_atr": -0.0047
+      },
+      "FlowWeighted_Fixed": {
+        "all_h1_hit_pct": 49.12,
+        "sig_u>=0.08_n": 50597,
+        "sig_h1_hit_pct": 49.13,
+        "sig_h3_hit_pct": 48.93,
+        "sig_h3_gross_atr": 0.0002
+      }
+    },
+    "PreBreakout_Tests": {
+      "BoxFirstBreak_AllInBox_P>=58%": {
+        "n": 35145,
+        "hit_pct": 78.43
+      },
+      "BoxFirstBreak_AllInBox_P>=65%": {
+        "n": 27936,
+        "hit_pct": 82.45
+      },
+      "BoxFirstBreak_DEAD_CENTER_|pos|<=0.35_Flow": {
+        "n": 6075,
+        "hit_pct": 58.9
+      },
+      "Symmetric_1ATR_InBox_Flow>=0.15": {
+        "n": 25869,
+        "hit_pct": 49.98
+      },
+      "Symmetric_1ATR_InBox_OTE_Flow": {
+        "n": 34195,
+        "hit_pct": 50.21
+      },
+      "Symmetric_1ATR_AllBars_EDE_w_t>=2": {
+        "n": 9444,
+        "hit_pct": 51.15
+      },
+      "Symmetric_1ATR_AllBars_ESD_t>=2": {
+        "n": 7932,
+        "hit_pct": 48.69
+      }
+    }
+  },
+  "XAUUSD_M15": {
+    "ESD_EntropyStateDrift": {
+      "all_|t|>=1.5": {
+        "n_nonoverlap": 1988,
+        "hit_pct": 50.91,
+        "gross_atr": -0.0015,
+        "net_atr": -0.0199
+      },
+      "sig_|t|>=2.0": {
+        "n_nonoverlap": 1010,
+        "hit_pct": 50.99,
+        "gross_atr": 0.0111,
+        "net_atr": -0.0066
+      },
+      "beat_cost_|t|>=2_mu>=1.5sp": {
+        "n_nonoverlap": 1010,
+        "hit_pct": 50.99,
+        "gross_atr": 0.0111,
+        "net_atr": -0.0066
+      }
+    },
+    "EDE_EntropyDisplacement_Unweighted": {
+      "t>=2.0": {
+        "n_nonoverlap": 1496,
+        "hit_pct": 51.8,
+        "gross_atr": 0.0593,
+        "net_atr": 0.0414
+      },
+      "EDE_rule_t>=2_mu>=2sp": {
+        "n_nonoverlap": 1496,
+        "hit_pct": 51.8,
+        "gross_atr": 0.0593,
+        "net_atr": 0.0414
+      }
+    },
+    "EDE_EntropyDisplacement_FlowWeighted": {
+      "t>=2.0": {
+        "n_nonoverlap": 1154,
+        "hit_pct": 53.47,
+        "gross_atr": 0.0893,
+        "net_atr": 0.0716
+      },
+      "EDE_rule_t>=2_mu>=2sp": {
+        "n_nonoverlap": 1154,
+        "hit_pct": 53.47,
+        "gross_atr": 0.0893,
+        "net_atr": 0.0716
+      }
+    },
+    "OTE_OrdinalTransition": {
+      "Buggy_{0,1,5}": {
+        "all_h1_hit_pct": 48.82,
+        "sig_u>=0.08_n": 13134,
+        "sig_h1_hit_pct": 48.59,
+        "sig_h3_hit_pct": 48.88,
+        "sig_h3_gross_atr": -0.0028
+      },
+      "Fixed_{0,1,2}": {
+        "all_h1_hit_pct": 48.67,
+        "sig_u>=0.08_n": 20415,
+        "sig_h1_hit_pct": 48.67,
+        "sig_h3_hit_pct": 49.28,
+        "sig_h3_gross_atr": 0.0003
+      },
+      "FlowWeighted_Fixed": {
+        "all_h1_hit_pct": 48.46,
+        "sig_u>=0.08_n": 17638,
+        "sig_h1_hit_pct": 48.49,
+        "sig_h3_hit_pct": 49.13,
+        "sig_h3_gross_atr": -0.0004
+      }
+    },
+    "PreBreakout_Tests": {
+      "BoxFirstBreak_AllInBox_P>=58%": {
+        "n": 11645,
+        "hit_pct": 78.35
+      },
+      "BoxFirstBreak_AllInBox_P>=65%": {
+        "n": 9200,
+        "hit_pct": 82.5
+      },
+      "BoxFirstBreak_DEAD_CENTER_|pos|<=0.35_Flow": {
+        "n": 1999,
+        "hit_pct": 57.58
+      },
+      "Symmetric_1ATR_InBox_Flow>=0.15": {
+        "n": 8604,
+        "hit_pct": 50.19
+      },
+      "Symmetric_1ATR_InBox_OTE_Flow": {
+        "n": 11236,
+        "hit_pct": 50.1
+      },
+      "Symmetric_1ATR_AllBars_EDE_w_t>=2": {
+        "n": 3393,
+        "hit_pct": 50.84
+      },
+      "Symmetric_1ATR_AllBars_ESD_t>=2": {
+        "n": 2856,
+        "hit_pct": 48.63
+      }
+    }
+  },
+  "BTCUSD_M5": {
+    "ESD_EntropyStateDrift": {
+      "all_|t|>=1.5": {
+        "n_nonoverlap": 7543,
+        "hit_pct": 50.67,
+        "gross_atr": 0.0216,
+        "net_atr": -0.0593
+      },
+      "sig_|t|>=2.0": {
+        "n_nonoverlap": 3835,
+        "hit_pct": 50.95,
+        "gross_atr": 0.0262,
+        "net_atr": -0.0511
+      },
+      "beat_cost_|t|>=2_mu>=1.5sp": {
+        "n_nonoverlap": 3556,
+        "hit_pct": 50.7,
+        "gross_atr": 0.0178,
+        "net_atr": -0.0502
+      }
+    },
+    "EDE_EntropyDisplacement_Unweighted": {
+      "t>=2.0": {
+        "n_nonoverlap": 3557,
+        "hit_pct": 50.04,
+        "gross_atr": 0.0162,
+        "net_atr": -0.0659
+      },
+      "EDE_rule_t>=2_mu>=2sp": {
+        "n_nonoverlap": 2392,
+        "hit_pct": 49.87,
+        "gross_atr": -0.0114,
+        "net_atr": -0.0656
+      }
+    },
+    "EDE_EntropyDisplacement_FlowWeighted": {
+      "t>=2.0": {
+        "n_nonoverlap": 3678,
+        "hit_pct": 50.16,
+        "gross_atr": 0.0075,
+        "net_atr": -0.0703
+      },
+      "EDE_rule_t>=2_mu>=2sp": {
+        "n_nonoverlap": 2997,
+        "hit_pct": 50.22,
+        "gross_atr": 0.0178,
+        "net_atr": -0.0408
+      }
+    },
+    "OTE_OrdinalTransition": {
+      "Buggy_{0,1,5}": {
+        "all_h1_hit_pct": 48.99,
+        "sig_u>=0.08_n": 56650,
+        "sig_h1_hit_pct": 48.68,
+        "sig_h3_hit_pct": 48.2,
+        "sig_h3_gross_atr": -0.0181
+      },
+      "Fixed_{0,1,2}": {
+        "all_h1_hit_pct": 48.98,
+        "sig_u>=0.08_n": 90009,
+        "sig_h1_hit_pct": 48.98,
+        "sig_h3_hit_pct": 48.7,
+        "sig_h3_gross_atr": -0.0045
+      },
+      "FlowWeighted_Fixed": {
+        "all_h1_hit_pct": 48.51,
+        "sig_u>=0.08_n": 74633,
+        "sig_h1_hit_pct": 48.53,
+        "sig_h3_hit_pct": 48.24,
+        "sig_h3_gross_atr": -0.0093
+      }
+    },
+    "PreBreakout_Tests": {
+      "BoxFirstBreak_AllInBox_P>=58%": {
+        "n": 51251,
+        "hit_pct": 77.19
+      },
+      "BoxFirstBreak_AllInBox_P>=65%": {
+        "n": 40382,
+        "hit_pct": 81.17
+      },
+      "BoxFirstBreak_DEAD_CENTER_|pos|<=0.35_Flow": {
+        "n": 8960,
+        "hit_pct": 58.23
+      },
+      "Symmetric_1ATR_InBox_Flow>=0.15": {
+        "n": 37215,
+        "hit_pct": 49.37
+      },
+      "Symmetric_1ATR_InBox_OTE_Flow": {
+        "n": 50482,
+        "hit_pct": 49.81
+      },
+      "Symmetric_1ATR_AllBars_EDE_w_t>=2": {
+        "n": 11050,
+        "hit_pct": 50.38
+      },
+      "Symmetric_1ATR_AllBars_ESD_t>=2": {
+        "n": 10579,
+        "hit_pct": 51.58
+      }
+    }
+  },
+  "BTCUSD_M15": {
+    "ESD_EntropyStateDrift": {
+      "all_|t|>=1.5": {
+        "n_nonoverlap": 2481,
+        "hit_pct": 50.71,
+        "gross_atr": 0.0283,
+        "net_atr": -0.0166
+      },
+      "sig_|t|>=2.0": {
+        "n_nonoverlap": 1178,
+        "hit_pct": 50.59,
+        "gross_atr": -0.0052,
+        "net_atr": -0.0488
+      },
+      "beat_cost_|t|>=2_mu>=1.5sp": {
+        "n_nonoverlap": 1163,
+        "hit_pct": 50.64,
+        "gross_atr": -0.0042,
+        "net_atr": -0.0457
+      }
+    },
+    "EDE_EntropyDisplacement_Unweighted": {
+      "t>=2.0": {
+        "n_nonoverlap": 1201,
+        "hit_pct": 49.96,
+        "gross_atr": 0.0215,
+        "net_atr": -0.0182
+      },
+      "EDE_rule_t>=2_mu>=2sp": {
+        "n_nonoverlap": 1155,
+        "hit_pct": 49.7,
+        "gross_atr": -0.0105,
+        "net_atr": -0.0474
+      }
+    },
+    "EDE_EntropyDisplacement_FlowWeighted": {
+      "t>=2.0": {
+        "n_nonoverlap": 1185,
+        "hit_pct": 50.46,
+        "gross_atr": 0.0254,
+        "net_atr": -0.0138
+      },
+      "EDE_rule_t>=2_mu>=2sp": {
+        "n_nonoverlap": 1161,
+        "hit_pct": 50.04,
+        "gross_atr": 0.0036,
+        "net_atr": -0.0339
+      }
+    },
+    "OTE_OrdinalTransition": {
+      "Buggy_{0,1,5}": {
+        "all_h1_hit_pct": 48.48,
+        "sig_u>=0.08_n": 19810,
+        "sig_h1_hit_pct": 47.97,
+        "sig_h3_hit_pct": 48.6,
+        "sig_h3_gross_atr": -0.0126
+      },
+      "Fixed_{0,1,2}": {
+        "all_h1_hit_pct": 48.39,
+        "sig_u>=0.08_n": 30560,
+        "sig_h1_hit_pct": 48.39,
+        "sig_h3_hit_pct": 48.55,
+        "sig_h3_gross_atr": -0.0089
+      },
+      "FlowWeighted_Fixed": {
+        "all_h1_hit_pct": 47.59,
+        "sig_u>=0.08_n": 25213,
+        "sig_h1_hit_pct": 47.61,
+        "sig_h3_hit_pct": 48.09,
+        "sig_h3_gross_atr": -0.0058
+      }
+    },
+    "PreBreakout_Tests": {
+      "BoxFirstBreak_AllInBox_P>=58%": {
+        "n": 16565,
+        "hit_pct": 76.03
+      },
+      "BoxFirstBreak_AllInBox_P>=65%": {
+        "n": 12826,
+        "hit_pct": 79.99
+      },
+      "BoxFirstBreak_DEAD_CENTER_|pos|<=0.35_Flow": {
+        "n": 3062,
+        "hit_pct": 58.16
+      },
+      "Symmetric_1ATR_InBox_Flow>=0.15": {
+        "n": 11820,
+        "hit_pct": 47.46
+      },
+      "Symmetric_1ATR_InBox_OTE_Flow": {
+        "n": 16273,
+        "hit_pct": 48.6
+      },
+      "Symmetric_1ATR_AllBars_EDE_w_t>=2": {
+        "n": 3965,
+        "hit_pct": 52.26
+      },
+      "Symmetric_1ATR_AllBars_ESD_t>=2": {
+        "n": 3359,
+        "hit_pct": 49.09
+      }
+    }
+  }
+}

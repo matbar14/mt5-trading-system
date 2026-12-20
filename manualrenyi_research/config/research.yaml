@@ -1,0 +1,79 @@
+# ManualRenyi Research — конфигурация исследования
+symbol: EURUSD
+timeframe: M5
+point: 0.00001
+digits: 5
+pip_size: 0.0001
+
+source:
+  m1_csv: ../backtest/data/eurm1.csv
+  timezone_storage: UTC
+  source_timezone: broker
+
+windows:
+  - 25
+  - 50
+  - 100
+  - 200
+
+horizons:
+  - 1
+  - 2
+  - 3
+  - 6
+  - 12
+  - 24
+
+entropy:
+  alpha: 0.5
+  normalization: ln_6
+  dirichlet_alpha: 0.5
+
+original:
+  atr_period: 14
+  pe_window: 25
+  st_mult: 4.5          # AutoTF M5 setting of ManualRenyiAdvisor
+  high_renyi: 0.90
+  base_shannon: 0.90
+  min_norm_var: 0.47
+  history_bars: 140
+  calc_bars: 260        # max(140 + 14 + 25 + 60, 260)
+
+labels:
+  threshold_mode: dynamic
+  fixed_delta: 0.00020
+  dynamic_atr_k: 0.25
+  cost_round_trip_spread: true
+  commission_per_lot: 0.0
+  slippage_points: 0.0
+
+split:
+  train_start: "2022-01-01"
+  train_end: "2024-12-31"
+  validation_start: "2025-01-01"
+  validation_end: "2025-12-31"
+  test_start: "2026-01-01"
+  test_end: "2026-12-31"
+  embargo_bars: 24
+  purge_bars: 24
+  random_seed: 42
+
+models:
+  baseline: true
+  renyi_only: true
+  combined: true
+  direction_model: logistic_regression
+  magnitude_model: quantile_hist_gb
+  n_jobs: 2
+
+statistics:
+  bootstrap_blocks: [6, 12, 24, 48, 288]
+  bootstrap_reps: 1000
+  permutation_reps: 25
+  dm_max_lag: 48
+  fdr_alpha: 0.05
+
+walk_forward:
+  n_folds: 4
+  min_train_days: 180
+  step_days: 120

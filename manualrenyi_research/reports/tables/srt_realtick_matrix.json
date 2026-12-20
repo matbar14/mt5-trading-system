@@ -1,0 +1,218 @@
+{
+  "BTCUSD": {
+    "M5_BarOnly_Renyi": {
+      "net": -4292.25,
+      "pf": 0.87,
+      "sharpe": -5.0,
+      "eq_dd_pct": 55.0,
+      "trades": 1627,
+      "win_raw": "812 (49.91%)",
+      "ticks": "39988147",
+      "elapsed_s": 48.5
+    },
+    "M5_Tick_NoGate": {
+      "net": -8088.38,
+      "pf": 0.87,
+      "sharpe": -5.0,
+      "eq_dd_pct": 82.48,
+      "trades": 4806,
+      "win_raw": "2403 (50.00%)",
+      "ticks": "39988147",
+      "elapsed_s": 38.5
+    },
+    "M5_Tick_LiveRenyi": {
+      "net": -1553.65,
+      "pf": 0.95,
+      "sharpe": -4.08,
+      "eq_dd_pct": 38.12,
+      "trades": 1361,
+      "win_raw": "703 (51.65%)",
+      "ticks": "39988147",
+      "elapsed_s": 33.9
+    },
+    "M15_BarOnly_Renyi": {
+      "net": -71.19,
+      "pf": 0.99,
+      "sharpe": -0.2,
+      "eq_dd_pct": 13.91,
+      "trades": 632,
+      "win_raw": "331 (52.37%)",
+      "ticks": "39988147",
+      "elapsed_s": 34.5
+    },
+    "M15_Tick_NoGate": {
+      "net": -4724.75,
+      "pf": 0.89,
+      "sharpe": -4.78,
+      "eq_dd_pct": 55.52,
+      "trades": 2469,
+      "win_raw": "1238 (50.14%)",
+      "ticks": "39988147",
+      "elapsed_s": 38.3
+    },
+    "M15_Tick_LiveRenyi": {
+      "net": -1404.85,
+      "pf": 0.89,
+      "sharpe": -5.0,
+      "eq_dd_pct": 19.69,
+      "trades": 561,
+      "win_raw": "281 (50.09%)",
+      "ticks": "39988147",
+      "elapsed_s": 34.2
+    },
+    "M15_Tick_Fix50ST": {
+      "net": 295.44,
+      "pf": 1.03,
+      "sharpe": 0.34,
+      "eq_dd_pct": 22.38,
+      "trades": 466,
+      "win_raw": "280 (60.09%)",
+      "ticks": "39988147",
+      "elapsed_s": 35.9
+    }
+  },
+  "EURUSD": {
+    "M5_BarOnly_Renyi": {
+      "net": -2300.7,
+      "pf": 0.73,
+      "sharpe": -5.0,
+      "eq_dd_pct": 25.21,
+      "trades": 326,
+      "win_raw": "152 (46.63%)",
+      "ticks": "12041608",
+      "elapsed_s": 25.1
+    },
+    "M5_Tick_NoGate": {
+      "net": -3857.87,
+      "pf": 0.79,
+      "sharpe": -5.0,
+      "eq_dd_pct": 43.67,
+      "trades": 861,
+      "win_raw": "420 (48.78%)",
+      "ticks": "12041608",
+      "elapsed_s": 21.5
+    },
+    "M5_Tick_LiveRenyi": {
+      "net": -1327.89,
+      "pf": 0.76,
+      "sharpe": -5.0,
+      "eq_dd_pct": 16.59,
+      "trades": 208,
+      "win_raw": "100 (48.08%)",
+      "ticks": "12041608",
+      "elapsed_s": 21.3
+    },
+    "M15_BarOnly_Renyi": {
+      "net": -1262.51,
+      "pf": 0.75,
+      "sharpe": -5.0,
+      "eq_dd_pct": 14.99,
+      "trades": 198,
+      "win_raw": "93 (46.97%)",
+      "ticks": "12041608",
+      "elapsed_s": 20.7
+    },
+    "M15_Tick_NoGate": {
+      "net": -1086.04,
+      "pf": 0.9,
+      "sharpe": -4.46,
+      "eq_dd_pct": 19.43,
+      "trades": 459,
+      "win_raw": "232 (50.54%)",
+      "ticks": "12041608",
+      "elapsed_s": 21.2
+    },
+    "M15_Tick_LiveRenyi": {
+      "net": -1303.97,
+      "pf": 0.64,
+      "sharpe": -5.0,
+      "eq_dd_pct": 14.84,
+      "trades": 127,
+      "win_raw": "57 (44.88%)",
+      "ticks": "12041608",
+      "elapsed_s": 21.3
+    },
+    "M15_Tick_Fix50ST": {
+      "net": -1505.74,
+      "pf": 0.59,
+      "sharpe": -5.0,
+      "eq_dd_pct": 16.84,
+      "trades": 112,
+      "win_raw": "61 (54.46%)",
+      "ticks": "12041608",
+      "elapsed_s": 20.8
+    }
+  },
+  "XAUUSD": {
+    "M5_BarOnly_Renyi": {
+      "net": -63.03,
+      "pf": 0.99,
+      "sharpe": -0.5,
+      "eq_dd_pct": 9.74,
+      "trades": 403,
+      "win_raw": "212 (52.61%)",
+      "ticks": "91324182",
+      "elapsed_s": 73.1
+    },
+    "M5_Tick_NoGate": {
+      "net": 2488.65,
+      "pf": 1.1,
+      "sharpe": 6.57,
+      "eq_dd_pct": 14.65,
+      "trades": 1155,
+      "win_raw": "618 (53.51%)",
+      "ticks": "91324182",
+      "elapsed_s": 59.9
+    },
+    "M5_Tick_LiveRenyi": {
+      "net": 518.06,
+      "pf": 1.08,
+      "sharpe": 6.12,
+      "eq_dd_pct": 5.79,
+      "trades": 301,
+      "win_raw": "165 (54.82%)",
+      "ticks": "91324182",
+      "elapsed_s": 57.7
+    },
+    "M15_BarOnly_Renyi": {
+      "net": -521.19,
+      "pf": 0.89,
+      "sharpe": -5.0,
+      "eq_dd_pct": 11.94,
+      "trades": 226,
+      "win_raw": "116 (51.33%)",
+      "ticks": "91324182",
+      "elapsed_s": 59.5
+    },
+    "M15_Tick_NoGate": {
+      "net": 1520.11,
+      "pf": 1.11,
+      "sharpe": 5.02,
+      "eq_dd_pct": 5.21,
+      "trades": 639,
+      "win_raw": "352 (55.09%)",
+      "ticks": "91324182",
+      "elapsed_s": 61.8
+    },
+    "M15_Tick_LiveRenyi": {
+      "net": -851.25,
+      "pf": 0.81,
+      "sharpe": -5.0,
+      "eq_dd_pct": 12.28,
+      "trades": 193,
+      "win_raw": "94 (48.70%)",
+      "ticks": "91324182",
+      "elapsed_s": 58.9
+    },
+    "M15_Tick_Fix50ST": {
+      "net": 62.72,
+      "pf": 1.02,
+      "sharpe": 0.37,
+      "eq_dd_pct": 9.75,
+      "trades": 170,
+      "win_raw": "105 (61.76%)",
+      "ticks": "91324182",
+      "elapsed_s": 62.3
+    }
+  }
+}
