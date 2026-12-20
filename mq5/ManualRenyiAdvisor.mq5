@@ -8,8 +8,8 @@
 //|   Never opens trades automatically.                              |
 //+------------------------------------------------------------------+
 #property copyright "Alex"
-#property version   "2.54"
-#property description "Predictive manual advisor v2.54: Entropy Channel (EMA24 +/- BV14 colored by H_0.5/D_0.5), ST line hidden by default, non-overlapping arrow lock, tooltips"
+#property version   "2.55"
+#property description "Predictive manual advisor v2.55: Multi-Timeframe parent hierarchy (M5->M30, M15/M30->H1, H1->H4, H4->D1), Entropy Channel, arrow lock, tooltips"
 #property strict
 
 enum ENUM_SIGN_MODE
@@ -67,7 +67,7 @@ input double         InpHawkesStorm      = 12.0;           // Intensity >= this 
 
 input group "=== Calm Non-Breakout Entries (H1 Verified) ==="
 input bool           InpEnableCalmEntries = true;          // Включить спокойные входы БЕЗ пробоя коробки
-input bool           InpUseHTFGate        = true;          // Мягкий фильтр спокойных входов по H4 (D_0.5)
+input bool           InpUseHTFGate        = true;          // Мягкий MTF-фильтр по старшему ТФ (D_0.5)
 input bool           InpUseBipowerVol     = true;          // Bipower Variation (BV14) вместо ATR для стопов (анти-шпилька)
 input bool           InpUseDailyVWAPPull  = true;          // Откат к VWAP дня на FX/Металлах (на 24/7 крипте — EMA14)
 input double         InpCalmFlowThr       = 0.28;          // Порог скрытого потока внутри бокса (0.55*CLV + 0.45*D10)
@@ -923,10 +923,19 @@ void RecomputeChart()
    ArrayResize(edeCellArr, n);
    ArrayInitialize(edeCellArr, -1);
 
-   // --- Build strictly closed HTF (H4, or D1 when chart >= H4) context array (zero lookahead!) ---
-   ENUM_TIMEFRAMES htfTF = (_Period < PERIOD_H4) ? PERIOD_H4 : PERIOD_D1;
+   // --- Build strictly closed Multi-Timeframe parent context (zero lookahead!) ---
+   // Hierarchy: M1/M5 -> M30, M15/M30 -> H1, H1 -> H4, H4 -> D1, >= D1 -> W1
+   ENUM_TIMEFRAMES htfTF = PERIOD_D1;
+   if(_Period <= PERIOD_M5)       htfTF = PERIOD_M30;
+   else if(_Period <= PERIOD_M30) htfTF = PERIOD_H1;
+   else if(_Period < PERIOD_H4)   htfTF = PERIOD_H4;
+   else if(_Period == PERIOD_H4)  htfTF = PERIOD_D1;
+   else                           htfTF = PERIOD_W1;
    int htfSec = PeriodSeconds(htfTF);
-   gHtfLabel  = (htfTF == PERIOD_H4) ? "H4" : "D1";
+   gHtfLabel  = (htfTF == PERIOD_M30) ? "M30" :
+                (htfTF == PERIOD_H1)  ? "H1"  :
+                (htfTF == PERIOD_H4)  ? "H4"  :
+                (htfTF == PERIOD_D1)  ? "D1"  : "W1";
    MqlRates r4[];
    ArraySetAsSeries(r4, false);
    int n4Want = MathMin(Bars(_Symbol, htfTF), MathMax(250, (calcBars * pSec) / MathMax(htfSec, 60) + 120));
