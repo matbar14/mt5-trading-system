@@ -1,0 +1,1103 @@
+{
+  "EURUSD": {
+    "symbol": "EURUSD",
+    "st_grid": [
+      {
+        "mult": 2.0,
+        "all": {
+          "label": "ST=2.0 EarlyBox ALL",
+          "train": {
+            "n": 412,
+            "er": -0.0188,
+            "pf": 0.96,
+            "wr": 33.5,
+            "sum_r": -7.7,
+            "max_ls": 17
+          },
+          "oos26": {
+            "n": 116,
+            "er": 0.0315,
+            "pf": 1.06,
+            "wr": 34.5,
+            "sum_r": 3.7,
+            "max_ls": 11
+          }
+        },
+        "with_st": {
+          "label": "ST=2.0 EarlyBox WITH_ST",
+          "train": {
+            "n": 387,
+            "er": -0.0145,
+            "pf": 0.97,
+            "wr": 34.9,
+            "sum_r": -5.6,
+            "max_ls": 16
+          },
+          "oos26": {
+            "n": 110,
+            "er": -0.0482,
+            "pf": 0.91,
+            "wr": 33.6,
+            "sum_r": -5.3,
+            "max_ls": 10
+          }
+        }
+      },
+      {
+        "mult": 2.5,
+        "all": {
+          "label": "ST=2.5 EarlyBox ALL",
+          "train": {
+            "n": 390,
+            "er": -0.042,
+            "pf": 0.93,
+            "wr": 31.5,
+            "sum_r": -16.4,
+            "max_ls": 17
+          },
+          "oos26": {
+            "n": 106,
+            "er": 0.1005,
+            "pf": 1.18,
+            "wr": 35.8,
+            "sum_r": 10.7,
+            "max_ls": 11
+          }
+        },
+        "with_st": {
+          "label": "ST=2.5 EarlyBox WITH_ST",
+          "train": {
+            "n": 346,
+            "er": -0.0313,
+            "pf": 0.94,
+            "wr": 33.8,
+            "sum_r": -10.8,
+            "max_ls": 17
+          },
+          "oos26": {
+            "n": 99,
+            "er": 0.0264,
+            "pf": 1.05,
+            "wr": 32.3,
+            "sum_r": 2.6,
+            "max_ls": 10
+          }
+        }
+      },
+      {
+        "mult": 3.0,
+        "all": {
+          "label": "ST=3.0 EarlyBox ALL",
+          "train": {
+            "n": 382,
+            "er": -0.0818,
+            "pf": 0.87,
+            "wr": 29.8,
+            "sum_r": -31.2,
+            "max_ls": 16
+          },
+          "oos26": {
+            "n": 101,
+            "er": 0.2206,
+            "pf": 1.37,
+            "wr": 30.7,
+            "sum_r": 22.3,
+            "max_ls": 11
+          }
+        },
+        "with_st": {
+          "label": "ST=3.0 EarlyBox WITH_ST",
+          "train": {
+            "n": 325,
+            "er": -0.028,
+            "pf": 0.95,
+            "wr": 32.6,
+            "sum_r": -9.1,
+            "max_ls": 19
+          },
+          "oos26": {
+            "n": 95,
+            "er": -0.0592,
+            "pf": 0.91,
+            "wr": 26.3,
+            "sum_r": -5.6,
+            "max_ls": 10
+          }
+        }
+      },
+      {
+        "mult": 3.5,
+        "all": {
+          "label": "ST=3.5 EarlyBox ALL",
+          "train": {
+            "n": 367,
+            "er": 0.0306,
+            "pf": 1.05,
+            "wr": 27.8,
+            "sum_r": 11.2,
+            "max_ls": 16
+          },
+          "oos26": {
+            "n": 102,
+            "er": 0.1915,
+            "pf": 1.29,
+            "wr": 28.4,
+            "sum_r": 19.5,
+            "max_ls": 12
+          }
+        },
+        "with_st": {
+          "label": "ST=3.5 EarlyBox WITH_ST",
+          "train": {
+            "n": 305,
+            "er": 0.0455,
+            "pf": 1.07,
+            "wr": 29.8,
+            "sum_r": 13.9,
+            "max_ls": 23
+          },
+          "oos26": {
+            "n": 91,
+            "er": -0.1111,
+            "pf": 0.85,
+            "wr": 23.1,
+            "sum_r": -10.1,
+            "max_ls": 10
+          }
+        }
+      },
+      {
+        "mult": 4.0,
+        "all": {
+          "label": "ST=4.0 EarlyBox ALL",
+          "train": {
+            "n": 363,
+            "er": 0.0223,
+            "pf": 1.03,
+            "wr": 25.1,
+            "sum_r": 8.1,
+            "max_ls": 23
+          },
+          "oos26": {
+            "n": 101,
+            "er": 0.1557,
+            "pf": 1.23,
+            "wr": 25.7,
+            "sum_r": 15.7,
+            "max_ls": 13
+          }
+        },
+        "with_st": {
+          "label": "ST=4.0 EarlyBox WITH_ST",
+          "train": {
+            "n": 301,
+            "er": -0.0551,
+            "pf": 0.92,
+            "wr": 25.2,
+            "sum_r": -16.6,
+            "max_ls": 23
+          },
+          "oos26": {
+            "n": 92,
+            "er": -0.089,
+            "pf": 0.88,
+            "wr": 21.7,
+            "sum_r": -8.2,
+            "max_ls": 11
+          }
+        }
+      },
+      {
+        "mult": 4.5,
+        "all": {
+          "label": "ST=4.5 EarlyBox ALL",
+          "train": {
+            "n": 362,
+            "er": 0.023,
+            "pf": 1.03,
+            "wr": 25.1,
+            "sum_r": 8.3,
+            "max_ls": 18
+          },
+          "oos26": {
+            "n": 100,
+            "er": 0.1266,
+            "pf": 1.17,
+            "wr": 24.0,
+            "sum_r": 12.7,
+            "max_ls": 12
+          }
+        },
+        "with_st": {
+          "label": "ST=4.5 EarlyBox WITH_ST",
+          "train": {
+            "n": 297,
+            "er": 0.0086,
+            "pf": 1.01,
+            "wr": 25.9,
+            "sum_r": 2.6,
+            "max_ls": 18
+          },
+          "oos26": {
+            "n": 87,
+            "er": -0.1282,
+            "pf": 0.84,
+            "wr": 19.5,
+            "sum_r": -11.2,
+            "max_ls": 10
+          }
+        }
+      }
+    ],
+    "anti_chop": [
+      {
+        "label": "Base EarlyBox (no chop)",
+        "train": {
+          "n": 367,
+          "er": 0.0306,
+          "pf": 1.05,
+          "wr": 27.8,
+          "sum_r": 11.2,
+          "max_ls": 16
+        },
+        "oos26": {
+          "n": 102,
+          "er": 0.1915,
+          "pf": 1.29,
+          "wr": 28.4,
+          "sum_r": 19.5,
+          "max_ls": 12
+        }
+      },
+      {
+        "label": "EarlyBox flips24 <= 1",
+        "train": {
+          "n": 347,
+          "er": 0.0052,
+          "pf": 1.01,
+          "wr": 28.2,
+          "sum_r": 1.8,
+          "max_ls": 16
+        },
+        "oos26": {
+          "n": 93,
+          "er": 0.2759,
+          "pf": 1.42,
+          "wr": 29.0,
+          "sum_r": 25.7,
+          "max_ls": 10
+        }
+      },
+      {
+        "label": "EarlyBox ER14 >= 0.25",
+        "train": {
+          "n": 276,
+          "er": 0.0544,
+          "pf": 1.08,
+          "wr": 26.8,
+          "sum_r": 15.0,
+          "max_ls": 15
+        },
+        "oos26": {
+          "n": 79,
+          "er": 0.2148,
+          "pf": 1.33,
+          "wr": 29.1,
+          "sum_r": 17.0,
+          "max_ls": 10
+        }
+      },
+      {
+        "label": "EarlyBox ER14 >= 0.30",
+        "train": {
+          "n": 245,
+          "er": 0.0776,
+          "pf": 1.12,
+          "wr": 27.8,
+          "sum_r": 19.0,
+          "max_ls": 14
+        },
+        "oos26": {
+          "n": 70,
+          "er": 0.0216,
+          "pf": 1.03,
+          "wr": 28.6,
+          "sum_r": 1.5,
+          "max_ls": 10
+        }
+      },
+      {
+        "label": "Base Pullback (VWAP/EMA14)",
+        "train": {
+          "n": 295,
+          "er": 0.0871,
+          "pf": 1.13,
+          "wr": 28.5,
+          "sum_r": 25.7,
+          "max_ls": 9
+        },
+        "oos26": {
+          "n": 74,
+          "er": -0.128,
+          "pf": 0.81,
+          "wr": 25.7,
+          "sum_r": -9.5,
+          "max_ls": 8
+        }
+      },
+      {
+        "label": "Pullback flips24 <= 1",
+        "train": {
+          "n": 285,
+          "er": 0.1179,
+          "pf": 1.18,
+          "wr": 28.8,
+          "sum_r": 33.6,
+          "max_ls": 11
+        },
+        "oos26": {
+          "n": 72,
+          "er": -0.2415,
+          "pf": 0.66,
+          "wr": 23.6,
+          "sum_r": -17.4,
+          "max_ls": 8
+        }
+      }
+    ]
+  },
+  "XAUUSD": {
+    "symbol": "XAUUSD",
+    "st_grid": [
+      {
+        "mult": 2.0,
+        "all": {
+          "label": "ST=2.0 EarlyBox ALL",
+          "train": {
+            "n": 360,
+            "er": 0.0584,
+            "pf": 1.12,
+            "wr": 34.7,
+            "sum_r": 21.0,
+            "max_ls": 9
+          },
+          "oos26": {
+            "n": 102,
+            "er": 0.2466,
+            "pf": 1.57,
+            "wr": 38.2,
+            "sum_r": 25.2,
+            "max_ls": 7
+          }
+        },
+        "with_st": {
+          "label": "ST=2.0 EarlyBox WITH_ST",
+          "train": {
+            "n": 335,
+            "er": 0.0417,
+            "pf": 1.09,
+            "wr": 34.9,
+            "sum_r": 14.0,
+            "max_ls": 9
+          },
+          "oos26": {
+            "n": 92,
+            "er": 0.2529,
+            "pf": 1.58,
+            "wr": 40.2,
+            "sum_r": 23.3,
+            "max_ls": 7
+          }
+        }
+      },
+      {
+        "mult": 2.5,
+        "all": {
+          "label": "ST=2.5 EarlyBox ALL",
+          "train": {
+            "n": 337,
+            "er": 0.0428,
+            "pf": 1.08,
+            "wr": 34.1,
+            "sum_r": 14.4,
+            "max_ls": 10
+          },
+          "oos26": {
+            "n": 94,
+            "er": 0.1352,
+            "pf": 1.28,
+            "wr": 33.0,
+            "sum_r": 12.7,
+            "max_ls": 6
+          }
+        },
+        "with_st": {
+          "label": "ST=2.5 EarlyBox WITH_ST",
+          "train": {
+            "n": 291,
+            "er": -0.0119,
+            "pf": 0.98,
+            "wr": 35.1,
+            "sum_r": -3.5,
+            "max_ls": 9
+          },
+          "oos26": {
+            "n": 85,
+            "er": 0.0593,
+            "pf": 1.12,
+            "wr": 34.1,
+            "sum_r": 5.0,
+            "max_ls": 6
+          }
+        }
+      },
+      {
+        "mult": 3.0,
+        "all": {
+          "label": "ST=3.0 EarlyBox ALL",
+          "train": {
+            "n": 331,
+            "er": 0.1112,
+            "pf": 1.18,
+            "wr": 30.5,
+            "sum_r": 36.8,
+            "max_ls": 8
+          },
+          "oos26": {
+            "n": 94,
+            "er": 0.0476,
+            "pf": 1.08,
+            "wr": 26.6,
+            "sum_r": 4.5,
+            "max_ls": 10
+          }
+        },
+        "with_st": {
+          "label": "ST=3.0 EarlyBox WITH_ST",
+          "train": {
+            "n": 275,
+            "er": 0.1196,
+            "pf": 1.2,
+            "wr": 31.6,
+            "sum_r": 32.9,
+            "max_ls": 8
+          },
+          "oos26": {
+            "n": 78,
+            "er": 0.0343,
+            "pf": 1.06,
+            "wr": 24.4,
+            "sum_r": 2.7,
+            "max_ls": 13
+          }
+        }
+      },
+      {
+        "mult": 3.5,
+        "all": {
+          "label": "ST=3.5 EarlyBox ALL",
+          "train": {
+            "n": 320,
+            "er": 0.1586,
+            "pf": 1.25,
+            "wr": 30.9,
+            "sum_r": 50.7,
+            "max_ls": 14
+          },
+          "oos26": {
+            "n": 84,
+            "er": 0.2552,
+            "pf": 1.41,
+            "wr": 31.0,
+            "sum_r": 21.4,
+            "max_ls": 10
+          }
+        },
+        "with_st": {
+          "label": "ST=3.5 EarlyBox WITH_ST",
+          "train": {
+            "n": 255,
+            "er": 0.0803,
+            "pf": 1.13,
+            "wr": 31.0,
+            "sum_r": 20.5,
+            "max_ls": 14
+          },
+          "oos26": {
+            "n": 69,
+            "er": 0.2085,
+            "pf": 1.33,
+            "wr": 29.0,
+            "sum_r": 14.4,
+            "max_ls": 9
+          }
+        }
+      },
+      {
+        "mult": 4.0,
+        "all": {
+          "label": "ST=4.0 EarlyBox ALL",
+          "train": {
+            "n": 310,
+            "er": 0.1711,
+            "pf": 1.25,
+            "wr": 27.7,
+            "sum_r": 53.0,
+            "max_ls": 16
+          },
+          "oos26": {
+            "n": 83,
+            "er": 0.327,
+            "pf": 1.5,
+            "wr": 30.1,
+            "sum_r": 27.1,
+            "max_ls": 10
+          }
+        },
+        "with_st": {
+          "label": "ST=4.0 EarlyBox WITH_ST",
+          "train": {
+            "n": 244,
+            "er": 0.1114,
+            "pf": 1.17,
+            "wr": 27.0,
+            "sum_r": 27.2,
+            "max_ls": 12
+          },
+          "oos26": {
+            "n": 69,
+            "er": 0.1076,
+            "pf": 1.15,
+            "wr": 24.6,
+            "sum_r": 7.4,
+            "max_ls": 21
+          }
+        }
+      },
+      {
+        "mult": 4.5,
+        "all": {
+          "label": "ST=4.5 EarlyBox ALL",
+          "train": {
+            "n": 305,
+            "er": 0.1737,
+            "pf": 1.25,
+            "wr": 25.2,
+            "sum_r": 53.0,
+            "max_ls": 16
+          },
+          "oos26": {
+            "n": 83,
+            "er": 0.321,
+            "pf": 1.47,
+            "wr": 26.5,
+            "sum_r": 26.6,
+            "max_ls": 11
+          }
+        },
+        "with_st": {
+          "label": "ST=4.5 EarlyBox WITH_ST",
+          "train": {
+            "n": 235,
+            "er": 0.1257,
+            "pf": 1.18,
+            "wr": 24.3,
+            "sum_r": 29.5,
+            "max_ls": 18
+          },
+          "oos26": {
+            "n": 62,
+            "er": 0.1878,
+            "pf": 1.27,
+            "wr": 24.2,
+            "sum_r": 11.6,
+            "max_ls": 17
+          }
+        }
+      }
+    ],
+    "anti_chop": [
+      {
+        "label": "Base EarlyBox (no chop)",
+        "train": {
+          "n": 320,
+          "er": 0.1586,
+          "pf": 1.25,
+          "wr": 30.9,
+          "sum_r": 50.7,
+          "max_ls": 14
+        },
+        "oos26": {
+          "n": 84,
+          "er": 0.2552,
+          "pf": 1.41,
+          "wr": 31.0,
+          "sum_r": 21.4,
+          "max_ls": 10
+        }
+      },
+      {
+        "label": "EarlyBox flips24 <= 1",
+        "train": {
+          "n": 306,
+          "er": 0.1913,
+          "pf": 1.3,
+          "wr": 31.4,
+          "sum_r": 58.5,
+          "max_ls": 13
+        },
+        "oos26": {
+          "n": 75,
+          "er": 0.4888,
+          "pf": 1.83,
+          "wr": 36.0,
+          "sum_r": 36.7,
+          "max_ls": 10
+        }
+      },
+      {
+        "label": "EarlyBox ER14 >= 0.25",
+        "train": {
+          "n": 245,
+          "er": -0.0228,
+          "pf": 0.97,
+          "wr": 30.6,
+          "sum_r": -5.6,
+          "max_ls": 12
+        },
+        "oos26": {
+          "n": 71,
+          "er": 0.2037,
+          "pf": 1.33,
+          "wr": 31.0,
+          "sum_r": 14.5,
+          "max_ls": 8
+        }
+      },
+      {
+        "label": "EarlyBox ER14 >= 0.30",
+        "train": {
+          "n": 219,
+          "er": -0.0194,
+          "pf": 0.97,
+          "wr": 32.4,
+          "sum_r": -4.2,
+          "max_ls": 11
+        },
+        "oos26": {
+          "n": 65,
+          "er": 0.2524,
+          "pf": 1.4,
+          "wr": 32.3,
+          "sum_r": 16.4,
+          "max_ls": 7
+        }
+      },
+      {
+        "label": "Base Pullback (VWAP/EMA14)",
+        "train": {
+          "n": 218,
+          "er": 0.1879,
+          "pf": 1.3,
+          "wr": 30.7,
+          "sum_r": 41.0,
+          "max_ls": 12
+        },
+        "oos26": {
+          "n": 51,
+          "er": 0.1446,
+          "pf": 1.22,
+          "wr": 29.4,
+          "sum_r": 7.4,
+          "max_ls": 5
+        }
+      },
+      {
+        "label": "Pullback flips24 <= 1",
+        "train": {
+          "n": 214,
+          "er": 0.1708,
+          "pf": 1.26,
+          "wr": 29.9,
+          "sum_r": 36.6,
+          "max_ls": 12
+        },
+        "oos26": {
+          "n": 51,
+          "er": 0.1446,
+          "pf": 1.22,
+          "wr": 29.4,
+          "sum_r": 7.4,
+          "max_ls": 5
+        }
+      }
+    ]
+  },
+  "BTCUSD": {
+    "symbol": "BTCUSD",
+    "st_grid": [
+      {
+        "mult": 2.0,
+        "all": {
+          "label": "ST=2.0 EarlyBox ALL",
+          "train": {
+            "n": 214,
+            "er": 0.037,
+            "pf": 1.07,
+            "wr": 29.4,
+            "sum_r": 7.9,
+            "max_ls": 16
+          },
+          "oos26": {
+            "n": 211,
+            "er": 0.2438,
+            "pf": 1.54,
+            "wr": 39.8,
+            "sum_r": 51.4,
+            "max_ls": 8
+          }
+        },
+        "with_st": {
+          "label": "ST=2.0 EarlyBox WITH_ST",
+          "train": {
+            "n": 189,
+            "er": -0.0138,
+            "pf": 0.97,
+            "wr": 29.6,
+            "sum_r": -2.6,
+            "max_ls": 20
+          },
+          "oos26": {
+            "n": 200,
+            "er": 0.2278,
+            "pf": 1.51,
+            "wr": 39.5,
+            "sum_r": 45.6,
+            "max_ls": 8
+          }
+        }
+      },
+      {
+        "mult": 2.5,
+        "all": {
+          "label": "ST=2.5 EarlyBox ALL",
+          "train": {
+            "n": 189,
+            "er": 0.1359,
+            "pf": 1.24,
+            "wr": 32.8,
+            "sum_r": 25.7,
+            "max_ls": 12
+          },
+          "oos26": {
+            "n": 194,
+            "er": 0.1892,
+            "pf": 1.37,
+            "wr": 34.0,
+            "sum_r": 36.7,
+            "max_ls": 9
+          }
+        },
+        "with_st": {
+          "label": "ST=2.5 EarlyBox WITH_ST",
+          "train": {
+            "n": 169,
+            "er": 0.0332,
+            "pf": 1.06,
+            "wr": 30.8,
+            "sum_r": 5.6,
+            "max_ls": 11
+          },
+          "oos26": {
+            "n": 178,
+            "er": 0.1,
+            "pf": 1.19,
+            "wr": 33.7,
+            "sum_r": 17.8,
+            "max_ls": 9
+          }
+        }
+      },
+      {
+        "mult": 3.0,
+        "all": {
+          "label": "ST=3.0 EarlyBox ALL",
+          "train": {
+            "n": 186,
+            "er": 0.1061,
+            "pf": 1.17,
+            "wr": 31.2,
+            "sum_r": 19.7,
+            "max_ls": 12
+          },
+          "oos26": {
+            "n": 182,
+            "er": 0.184,
+            "pf": 1.33,
+            "wr": 34.1,
+            "sum_r": 33.5,
+            "max_ls": 9
+          }
+        },
+        "with_st": {
+          "label": "ST=3.0 EarlyBox WITH_ST",
+          "train": {
+            "n": 162,
+            "er": 0.1159,
+            "pf": 1.18,
+            "wr": 30.2,
+            "sum_r": 18.8,
+            "max_ls": 9
+          },
+          "oos26": {
+            "n": 166,
+            "er": 0.1044,
+            "pf": 1.18,
+            "wr": 32.5,
+            "sum_r": 17.3,
+            "max_ls": 9
+          }
+        }
+      },
+      {
+        "mult": 3.5,
+        "all": {
+          "label": "ST=3.5 EarlyBox ALL",
+          "train": {
+            "n": 181,
+            "er": 0.1222,
+            "pf": 1.18,
+            "wr": 28.7,
+            "sum_r": 22.1,
+            "max_ls": 18
+          },
+          "oos26": {
+            "n": 177,
+            "er": 0.2804,
+            "pf": 1.46,
+            "wr": 32.2,
+            "sum_r": 49.6,
+            "max_ls": 9
+          }
+        },
+        "with_st": {
+          "label": "ST=3.5 EarlyBox WITH_ST",
+          "train": {
+            "n": 153,
+            "er": 0.1028,
+            "pf": 1.15,
+            "wr": 28.8,
+            "sum_r": 15.7,
+            "max_ls": 12
+          },
+          "oos26": {
+            "n": 154,
+            "er": 0.2269,
+            "pf": 1.38,
+            "wr": 30.5,
+            "sum_r": 34.9,
+            "max_ls": 8
+          }
+        }
+      },
+      {
+        "mult": 4.0,
+        "all": {
+          "label": "ST=4.0 EarlyBox ALL",
+          "train": {
+            "n": 175,
+            "er": 0.1671,
+            "pf": 1.24,
+            "wr": 28.6,
+            "sum_r": 29.2,
+            "max_ls": 18
+          },
+          "oos26": {
+            "n": 172,
+            "er": 0.2062,
+            "pf": 1.32,
+            "wr": 27.9,
+            "sum_r": 35.5,
+            "max_ls": 13
+          }
+        },
+        "with_st": {
+          "label": "ST=4.0 EarlyBox WITH_ST",
+          "train": {
+            "n": 143,
+            "er": 0.109,
+            "pf": 1.16,
+            "wr": 30.1,
+            "sum_r": 15.6,
+            "max_ls": 11
+          },
+          "oos26": {
+            "n": 148,
+            "er": 0.1302,
+            "pf": 1.2,
+            "wr": 25.7,
+            "sum_r": 19.3,
+            "max_ls": 17
+          }
+        }
+      },
+      {
+        "mult": 4.5,
+        "all": {
+          "label": "ST=4.5 EarlyBox ALL",
+          "train": {
+            "n": 172,
+            "er": 0.2526,
+            "pf": 1.36,
+            "wr": 25.6,
+            "sum_r": 43.4,
+            "max_ls": 18
+          },
+          "oos26": {
+            "n": 164,
+            "er": 0.2548,
+            "pf": 1.38,
+            "wr": 26.8,
+            "sum_r": 41.8,
+            "max_ls": 13
+          }
+        },
+        "with_st": {
+          "label": "ST=4.5 EarlyBox WITH_ST",
+          "train": {
+            "n": 143,
+            "er": 0.2717,
+            "pf": 1.39,
+            "wr": 27.3,
+            "sum_r": 38.9,
+            "max_ls": 12
+          },
+          "oos26": {
+            "n": 143,
+            "er": 0.2093,
+            "pf": 1.3,
+            "wr": 25.2,
+            "sum_r": 29.9,
+            "max_ls": 17
+          }
+        }
+      }
+    ],
+    "anti_chop": [
+      {
+        "label": "Base EarlyBox (no chop)",
+        "train": {
+          "n": 181,
+          "er": 0.1222,
+          "pf": 1.18,
+          "wr": 28.7,
+          "sum_r": 22.1,
+          "max_ls": 18
+        },
+        "oos26": {
+          "n": 177,
+          "er": 0.2804,
+          "pf": 1.46,
+          "wr": 32.2,
+          "sum_r": 49.6,
+          "max_ls": 9
+        }
+      },
+      {
+        "label": "EarlyBox flips24 <= 1",
+        "train": {
+          "n": 169,
+          "er": 0.159,
+          "pf": 1.24,
+          "wr": 29.0,
+          "sum_r": 26.9,
+          "max_ls": 18
+        },
+        "oos26": {
+          "n": 166,
+          "er": 0.3034,
+          "pf": 1.49,
+          "wr": 31.9,
+          "sum_r": 50.4,
+          "max_ls": 14
+        }
+      },
+      {
+        "label": "EarlyBox ER14 >= 0.25",
+        "train": {
+          "n": 134,
+          "er": 0.0789,
+          "pf": 1.12,
+          "wr": 31.3,
+          "sum_r": 10.6,
+          "max_ls": 16
+        },
+        "oos26": {
+          "n": 135,
+          "er": 0.2435,
+          "pf": 1.39,
+          "wr": 29.6,
+          "sum_r": 32.9,
+          "max_ls": 11
+        }
+      },
+      {
+        "label": "EarlyBox ER14 >= 0.30",
+        "train": {
+          "n": 121,
+          "er": 0.1403,
+          "pf": 1.22,
+          "wr": 32.2,
+          "sum_r": 17.0,
+          "max_ls": 14
+        },
+        "oos26": {
+          "n": 129,
+          "er": 0.1916,
+          "pf": 1.31,
+          "wr": 28.7,
+          "sum_r": 24.7,
+          "max_ls": 10
+        }
+      },
+      {
+        "label": "Base Pullback (VWAP/EMA14)",
+        "train": {
+          "n": 86,
+          "er": 0.1022,
+          "pf": 1.16,
+          "wr": 27.9,
+          "sum_r": 8.8,
+          "max_ls": 11
+        },
+        "oos26": {
+          "n": 118,
+          "er": 0.2589,
+          "pf": 1.43,
+          "wr": 32.2,
+          "sum_r": 30.5,
+          "max_ls": 10
+        }
+      },
+      {
+        "label": "Pullback flips24 <= 1",
+        "train": {
+          "n": 84,
+          "er": 0.1144,
+          "pf": 1.18,
+          "wr": 28.6,
+          "sum_r": 9.6,
+          "max_ls": 11
+        },
+        "oos26": {
+          "n": 114,
+          "er": 0.2618,
+          "pf": 1.43,
+          "wr": 31.6,
+          "sum_r": 29.9,
+          "max_ls": 10
+        }
+      }
+    ]
+  }
+}

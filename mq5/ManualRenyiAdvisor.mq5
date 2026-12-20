@@ -8,8 +8,8 @@
 //|   Never opens trades automatically.                              |
 //+------------------------------------------------------------------+
 #property copyright "Alex"
-#property version   "2.50"
-#property description "Predictive manual advisor v2.50: Bipower Variation BV14, Anchored Daily VWAP, Soft H4 D_0.5, Calm Early-Box & Pullback entries, EDE-Flow & EU sizing"
+#property version   "2.54"
+#property description "Predictive manual advisor v2.54: Entropy Channel (EMA24 +/- BV14 colored by H_0.5/D_0.5), ST line hidden by default, non-overlapping arrow lock, tooltips"
 #property strict
 
 enum ENUM_SIGN_MODE
@@ -57,6 +57,10 @@ input bool           InpDrawChartOverlay = true;           // Draw SuperTrend sh
 input bool           InpAlertSignals     = true;           // Popup alert on entry signal or EXIT warning
 input bool           InpSoundAlert       = true;           // Play sound on alert
 input bool           InpShowTechFooter   = false;          // Показывать тех. строку формул внизу панели
+input bool           InpOneArrowAtATime    = true;         // Не спамить стрелками пока открыта позиция (1:1 с тестом)
+input bool           InpDrawSuperTrend     = false;        // Рисовать линию SuperTrend (выкл. = чистый график)
+input bool           InpDrawEntropyChannel = true;         // Рисовать Канал энтропии (EMA24 +/- BV14, цвет = H_0.5/D_0.5)
+input double         InpEntropyChanMult    = 1.80;         // Ширина Канала энтропии в единицах BV14
 input int            InpHawkesWindow     = 48;             // Hawkes intensity window, M5 bars (48 = 4h)
 input double         InpHawkesSig        = 2.0;            // "Big" return threshold (x seasonal mean |dClose|)
 input double         InpHawkesStorm      = 12.0;           // Intensity >= this => ШТОРМ regime
@@ -854,6 +858,12 @@ void RecomputeChart()
    double aEma14 = 2.0 / 15.0;
    double aEma24 = 2.0 / 25.0;
 
+   // Entropy Channel buffers (strictly closed bars, zero repaint)
+   double chMid[], chUp[], chLo[];
+   int    chState[];
+   ArrayResize(chMid, n); ArrayResize(chUp, n); ArrayResize(chLo, n); ArrayResize(chState, n);
+   ArrayInitialize(chMid, 0.0); ArrayInitialize(chUp, 0.0); ArrayInitialize(chLo, 0.0); ArrayInitialize(chState, 0);
+
    // Local bar-scaled seasonal Hawkes tracker for causal historical calibration
    int    pSec     = MathMax(60, PeriodSeconds(_Period));
    int    locHWin  = MathMax(12, (4 * 3600) / pSec);
@@ -889,6 +899,11 @@ void RecomputeChart()
    int    ep4Side = 0, ep4Age = 0;
    double ep4Entry = 0.0, ep4RDist = 0.0, ep4SL = 0.0;
    double plEffN = 0.0, plSumR = 0.0, plSumW = 0.0;
+
+   // Single non-overlapping visual arrow slot (matches backtest 1:1, removes duplicate spam arrows)
+   bool   visOpen = false;
+   int    visSide = 0, visMode = 0, visAge = 0;
+   double visSL   = 0.0, visTP = 0.0;
 
    int prevRawEarlyDir = 0;
    int prevRawPullDir  = 0;
@@ -987,7 +1002,8 @@ void RecomputeChart()
       int bpCnt = (i + 1 < InpATRPeriod) ? (i + 1) : InpATRPeriod;
       double bvRaw = MathSqrt(MathMax(bpRunSum / MathMax((double)bpCnt, 1.0), 1e-18)) * 1.25;
       bv[i] = (i >= InpATRPeriod && bvRaw > _Point) ? bvRaw : atr[i];
-      double volUnit_i = InpUseBipowerVol ? bv[i] : atr[i];
+      // Clamp BV14 floor at 0.80*ATR so quiet consolidation never chokes stops (still caps jump spikes!)
+      double volUnit_i = InpUseBipowerVol ? MathMax(bv[i], 0.80 * atr[i]) : atr[i];
 
       // Anchored Daily VWAP (reset at calendar day boundary)
       MqlDateTime dtv;
@@ -1230,6 +1246,36 @@ void RecomputeChart()
               }
             if(closed4) { plEffN = plEffN * epDecay + 1.0; plSumR = plSumR * epDecay + rOut4; plSumW = plSumW * epDecay + ((rOut4 > 0.0) ? 1.0 : 0.0); ep4Open = false; }
            }
+
+         // Advance single non-overlapping visual arrow slot
+         if(visOpen)
+           {
+            visAge++;
+            if(visMode == 2)
+              {
+               if(visSide > 0)
+                 { if(r[i].low <= visSL || r[i].high >= visTP || visAge >= 24) visOpen = false; }
+               else
+                 {
+                  double askHi = r[i].high + sp_i, askLo = r[i].low + sp_i;
+                  if(askHi >= visSL || askLo <= visTP || visAge >= 24) visOpen = false;
+                 }
+              }
+            else
+              {
+               if(visSide > 0)
+                 {
+                  if(r[i].low <= visSL || (dir < 0 && r[i].close <= visSL) || visAge >= 72) visOpen = false;
+                  else if(dir > 0 && stVal[i] > visSL && stVal[i] < r[i].close - _Point) visSL = stVal[i];
+                 }
+               else
+                 {
+                  double askHi = r[i].high + sp_i, askCl = r[i].close + sp_i, stAsk = stVal[i] + sp_i;
+                  if(askHi >= visSL || (dir > 0 && askCl >= visSL) || visAge >= 72) visOpen = false;
+                  else if(dir < 0 && stAsk < visSL && stAsk > askCl + _Point) visSL = stAsk;
+                 }
+              }
+           }
         }
 
       // --- Step 2: Compute Flow-Weighted Renyi + Signed Vector on bar i ---
@@ -1241,6 +1287,15 @@ void RecomputeChart()
       double zStr  = (r[i].close - ema24) / MathMax(atr[i], _Point);
       double rng_i = MathMax(r[i].high - r[i].low, _Point);
       double clv_i = ((r[i].close - r[i].low) - (r[i].high - r[i].close)) / rng_i;
+
+      // Record Entropy Channel for closed bar drawing (EMA24 +/- InpEntropyChanMult * BV14, colored by H_0.5/D_0.5)
+      double chHalf = InpEntropyChanMult * volUnit_i;
+      chMid[i] = ema24;
+      chUp[i]  = ema24 + chHalf;
+      chLo[i]  = ema24 - chHalf;
+      if(hRW <= highRenyi && sD05 >= 0.12)       chState[i] = 1;   // направленная неэффективность ВВЕРХ
+      else if(hRW <= highRenyi && sD05 <= -0.12) chState[i] = -1;  // направленная неэффективность ВНИЗ
+      else                                       chState[i] = 0;   // равновесие / шум / пила
 
       if(i == n - 1)
         {
@@ -1450,10 +1505,10 @@ void RecomputeChart()
          barTier = (postFd >= InpTier2ExpectedR) ? 2 : 1;
         }
 
-      // Discrete entry arrow & signal trigger
+      // Discrete entry arrow & signal trigger (non-overlapping when InpOneArrowAtATime=true)
       bool fireArrow = ((barMode == 5 && freshPull) || (barMode == 4 && freshEarly) ||
                         (barMode == 1 && freshTrendIgn) || (barMode == 2 && rawFadeDir != 0))
-                       && barTier >= 1 && sessOK && spOK;
+                       && barTier >= 1 && sessOK && spOK && (!InpOneArrowAtATime || !visOpen);
       if(fireArrow)
         {
          gLastSigDir  = barSide;
@@ -1461,10 +1516,40 @@ void RecomputeChart()
          gLastSigMode = barMode;
          gLastSigTime = r[i].time;
 
+         if(InpOneArrowAtATime)
+           {
+            visOpen = true;
+            visSide = barSide;
+            visMode = barMode;
+            visAge  = 0;
+            if(barMode == 2)
+              {
+               double entryV = (barSide > 0) ? (r[i].close + sp_i) : r[i].close;
+               double rdV    = 1.2 * atr[i];
+               visSL = (barSide > 0) ? (entryV - rdV) : (entryV + rdV);
+               visTP = (barSide > 0) ? (entryV + 2.0 * atr[i]) : (entryV - 2.0 * atr[i]);
+              }
+            else
+              {
+               double slV = 0.0, tpV = 0.0, rdV = 0.0;
+               ComputeTrendLevels(barSide, r[i].close, sp_i, (barMode >= 4 ? volUnit_i : atr[i]), dir, stVal[i], slV, tpV, rdV);
+               visSL = slV;
+               visTP = tpV;
+              }
+           }
+
          if(InpDrawChartOverlay && i >= drawFrom)
            {
             string aName = StringFormat("%sOV_AR_%I64d", PREFIX_OBJ, (long)r[i].time);
             double pad   = 0.35 * atr[i];
+            string mTag  = (barMode == 5) ? (useVWAPRef ? "M5 Откат VWAP" : "M5 Откат EMA14")
+                         : ((barMode == 4) ? "M4 EarlyBox"
+                         : ((barMode == 2) ? "M2 Fade (возврат)" : "M1 Пробой"));
+            bool   stSync = (barSide * dir > 0);
+            string stTag  = stSync ? "ST ✓ по тренду" : "Контр-ST (ранний разворот)";
+            string tip    = StringFormat("%s %s | %s | Tier %d\nD0.5=%+.2f | H0.5=%.2f | E[R]=%+.2fR",
+                                         mTag, (barSide > 0 ? "BUY" : "SELL"), stTag, barTier,
+                                         sD05, hRW, barER);
             if(barSide > 0)
               {
                ObjectCreate(0, aName, OBJ_ARROW_BUY, 0, r[i].time, r[i].low - pad);
@@ -1474,6 +1559,7 @@ void RecomputeChart()
                ObjectSetInteger(0, aName, OBJPROP_ANCHOR, ANCHOR_TOP);
                ObjectSetInteger(0, aName, OBJPROP_BACK, true);
                ObjectSetInteger(0, aName, OBJPROP_SELECTABLE, false);
+               ObjectSetString(0, aName, OBJPROP_TOOLTIP, tip);
               }
             else
               {
@@ -1484,6 +1570,7 @@ void RecomputeChart()
                ObjectSetInteger(0, aName, OBJPROP_ANCHOR, ANCHOR_BOTTOM);
                ObjectSetInteger(0, aName, OBJPROP_BACK, true);
                ObjectSetInteger(0, aName, OBJPROP_SELECTABLE, false);
+               ObjectSetString(0, aName, OBJPROP_TOOLTIP, tip);
               }
            }
         }
@@ -1607,17 +1694,60 @@ void RecomputeChart()
 
    if(InpDrawChartOverlay)
      {
-      for(int i = MathMax(drawFrom, 1); i <= n - 2; i++)
+      if(InpDrawEntropyChannel)
         {
-         if(stDir[i] != stDir[i - 1]) continue;
-         string sName = StringFormat("%sOV_ST_%d", PREFIX_OBJ, i);
-         ObjectCreate(0, sName, OBJ_TREND, 0, r[i - 1].time, stVal[i - 1], r[i].time, stVal[i]);
-         ObjectSetInteger(0, sName, OBJPROP_RAY_RIGHT, false);
-         ObjectSetInteger(0, sName, OBJPROP_RAY_LEFT, false);
-         ObjectSetInteger(0, sName, OBJPROP_COLOR, (stDir[i] > 0) ? clrLimeGreen : clrTomato);
-         ObjectSetInteger(0, sName, OBJPROP_WIDTH, 2);
-         ObjectSetInteger(0, sName, OBJPROP_BACK, true);
-         ObjectSetInteger(0, sName, OBJPROP_SELECTABLE, false);
+         for(int i = MathMax(drawFrom, 1); i <= n - 2; i++)
+           {
+            if(chMid[i - 1] <= 0.0 || chMid[i] <= 0.0) continue;
+            color cBand = (chState[i] > 0) ? clrMediumSeaGreen : ((chState[i] < 0) ? clrIndianRed : clrSlateGray);
+            color cMid  = (chState[i] > 0) ? clrDarkGreen      : ((chState[i] < 0) ? clrMaroon    : clrDimGray);
+
+            string uName = StringFormat("%sOV_ECU_%d", PREFIX_OBJ, i);
+            ObjectCreate(0, uName, OBJ_TREND, 0, r[i - 1].time, chUp[i - 1], r[i].time, chUp[i]);
+            ObjectSetInteger(0, uName, OBJPROP_RAY_RIGHT, false);
+            ObjectSetInteger(0, uName, OBJPROP_RAY_LEFT, false);
+            ObjectSetInteger(0, uName, OBJPROP_COLOR, cBand);
+            ObjectSetInteger(0, uName, OBJPROP_WIDTH, (chState[i] != 0) ? 2 : 1);
+            ObjectSetInteger(0, uName, OBJPROP_STYLE, (chState[i] != 0) ? STYLE_SOLID : STYLE_DOT);
+            ObjectSetInteger(0, uName, OBJPROP_BACK, true);
+            ObjectSetInteger(0, uName, OBJPROP_SELECTABLE, false);
+
+            string lName = StringFormat("%sOV_ECL_%d", PREFIX_OBJ, i);
+            ObjectCreate(0, lName, OBJ_TREND, 0, r[i - 1].time, chLo[i - 1], r[i].time, chLo[i]);
+            ObjectSetInteger(0, lName, OBJPROP_RAY_RIGHT, false);
+            ObjectSetInteger(0, lName, OBJPROP_RAY_LEFT, false);
+            ObjectSetInteger(0, lName, OBJPROP_COLOR, cBand);
+            ObjectSetInteger(0, lName, OBJPROP_WIDTH, (chState[i] != 0) ? 2 : 1);
+            ObjectSetInteger(0, lName, OBJPROP_STYLE, (chState[i] != 0) ? STYLE_SOLID : STYLE_DOT);
+            ObjectSetInteger(0, lName, OBJPROP_BACK, true);
+            ObjectSetInteger(0, lName, OBJPROP_SELECTABLE, false);
+
+            string mName = StringFormat("%sOV_ECM_%d", PREFIX_OBJ, i);
+            ObjectCreate(0, mName, OBJ_TREND, 0, r[i - 1].time, chMid[i - 1], r[i].time, chMid[i]);
+            ObjectSetInteger(0, mName, OBJPROP_RAY_RIGHT, false);
+            ObjectSetInteger(0, mName, OBJPROP_RAY_LEFT, false);
+            ObjectSetInteger(0, mName, OBJPROP_COLOR, cMid);
+            ObjectSetInteger(0, mName, OBJPROP_WIDTH, 1);
+            ObjectSetInteger(0, mName, OBJPROP_STYLE, STYLE_DOT);
+            ObjectSetInteger(0, mName, OBJPROP_BACK, true);
+            ObjectSetInteger(0, mName, OBJPROP_SELECTABLE, false);
+           }
+        }
+
+      if(InpDrawSuperTrend)
+        {
+         for(int i = MathMax(drawFrom, 1); i <= n - 2; i++)
+           {
+            if(stDir[i] != stDir[i - 1]) continue;
+            string sName = StringFormat("%sOV_ST_%d", PREFIX_OBJ, i);
+            ObjectCreate(0, sName, OBJ_TREND, 0, r[i - 1].time, stVal[i - 1], r[i].time, stVal[i]);
+            ObjectSetInteger(0, sName, OBJPROP_RAY_RIGHT, false);
+            ObjectSetInteger(0, sName, OBJPROP_RAY_LEFT, false);
+            ObjectSetInteger(0, sName, OBJPROP_COLOR, (stDir[i] > 0) ? clrLimeGreen : clrTomato);
+            ObjectSetInteger(0, sName, OBJPROP_WIDTH, 2);
+            ObjectSetInteger(0, sName, OBJPROP_BACK, true);
+            ObjectSetInteger(0, sName, OBJPROP_SELECTABLE, false);
+           }
         }
 
       string slLine = PREFIX_OBJ + "OV_SL_LINE";
