@@ -1,0 +1,80 @@
+{
+  "EURUSD": {
+    "r2_har_pct": 47.16,
+    "r2_full_pct": 46.92,
+    "bss_har_pct": 3.24,
+    "bss_full_pct": 2.97,
+    "auc_har": 0.622,
+    "auc_full": 0.616,
+    "calibration": [
+      {
+        "bin": "0-25%",
+        "pred": 21.6,
+        "actual": 10.1,
+        "n": 830
+      },
+      {
+        "bin": "25-45%",
+        "pred": 34.2,
+        "actual": 31.0,
+        "n": 4704
+      },
+      {
+        "bin": "45-65%",
+        "pred": 47.9,
+        "actual": 47.2,
+        "n": 322
+      }
+    ]
+  },
+  "XAUUSD": {
+    "r2_har_pct": 73.33,
+    "r2_full_pct": 73.18,
+    "bss_har_pct": -1.71,
+    "bss_full_pct": -1.8,
+    "auc_har": 0.572,
+    "auc_full": 0.568,
+    "calibration": [
+      {
+        "bin": "0-25%",
+        "pred": 19.5,
+        "actual": 27.9,
+        "n": 3783
+      },
+      {
+        "bin": "25-45%",
+        "pred": 28.2,
+        "actual": 36.0,
+        "n": 1780
+      }
+    ]
+  },
+  "BTCUSD": {
+    "r2_har_pct": 32.44,
+    "r2_full_pct": 32.67,
+    "bss_har_pct": 6.34,
+    "bss_full_pct": 6.04,
+    "auc_har": 0.658,
+    "auc_full": 0.655,
+    "calibration": [
+      {
+        "bin": "0-25%",
+        "pred": 19.1,
+        "actual": 18.3,
+        "n": 2980
+      },
+      {
+        "bin": "25-45%",
+        "pred": 33.6,
+        "actual": 35.9,
+        "n": 4725
+      },
+      {
+        "bin": "45-65%",
+        "pred": 49.7,
+        "actual": 50.7,
+        "n": 525
+      }
+    ]
+  }
+}

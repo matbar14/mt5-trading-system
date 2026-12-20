@@ -1,0 +1,107 @@
+{
+  "EURUSD": {
+    "gamma": 0.3035,
+    "corr_dS_rv_oos": 0.008,
+    "corr_Q_rv_oos": -0.009,
+    "regimes": {
+      "Q_z > +1.0 (energy IN)": {
+        "tr_mu": -0.0886,
+        "tr_t": -0.85,
+        "oos_mu": -0.2103,
+        "oos_t": -0.78,
+        "oos_wr": 50.8
+      },
+      "Q_z < -1.0 (energy OUT)": {
+        "tr_mu": -0.0832,
+        "tr_t": -0.95,
+        "oos_mu": 0.1489,
+        "oos_t": 0.55,
+        "oos_wr": 47.1
+      },
+      "dS_z > +1.0 (heating)": {
+        "tr_mu": 0.0725,
+        "tr_t": 0.66,
+        "oos_mu": 0.1074,
+        "oos_t": 0.73,
+        "oos_wr": 54.8
+      },
+      "dS_z < -1.0 (cooling)": {
+        "tr_mu": 0.0779,
+        "tr_t": 0.91,
+        "oos_mu": -0.2718,
+        "oos_t": -1.12,
+        "oos_wr": 45.7
+      }
+    }
+  },
+  "XAUUSD": {
+    "gamma": 0.1038,
+    "corr_dS_rv_oos": 0.019,
+    "corr_Q_rv_oos": 0.005,
+    "regimes": {
+      "Q_z > +1.0 (energy IN)": {
+        "tr_mu": 0.0628,
+        "tr_t": 0.54,
+        "oos_mu": 0.4652,
+        "oos_t": 1.8,
+        "oos_wr": 54.6
+      },
+      "Q_z < -1.0 (energy OUT)": {
+        "tr_mu": 0.0178,
+        "tr_t": 0.17,
+        "oos_mu": -0.4698,
+        "oos_t": -2.32,
+        "oos_wr": 52.7
+      },
+      "dS_z > +1.0 (heating)": {
+        "tr_mu": -0.1045,
+        "tr_t": -0.99,
+        "oos_mu": 0.1071,
+        "oos_t": 0.69,
+        "oos_wr": 54.1
+      },
+      "dS_z < -1.0 (cooling)": {
+        "tr_mu": -0.0126,
+        "tr_t": -0.13,
+        "oos_mu": -0.3378,
+        "oos_t": -1.1,
+        "oos_wr": 52.4
+      }
+    }
+  },
+  "BTCUSD": {
+    "gamma": 0.2938,
+    "corr_dS_rv_oos": 0.088,
+    "corr_Q_rv_oos": 0.103,
+    "regimes": {
+      "Q_z > +1.0 (energy IN)": {
+        "tr_mu": 0.0553,
+        "tr_t": 0.31,
+        "oos_mu": -0.6125,
+        "oos_t": -1.41,
+        "oos_wr": 54.4
+      },
+      "Q_z < -1.0 (energy OUT)": {
+        "tr_mu": 0.0607,
+        "tr_t": 0.34,
+        "oos_mu": -0.0671,
+        "oos_t": -0.23,
+        "oos_wr": 46.8
+      },
+      "dS_z > +1.0 (heating)": {
+        "tr_mu": 0.2184,
+        "tr_t": 0.86,
+        "oos_mu": -0.3074,
+        "oos_t": -1.57,
+        "oos_wr": 53.1
+      },
+      "dS_z < -1.0 (cooling)": {
+        "tr_mu": -0.0506,
+        "tr_t": -0.33,
+        "oos_mu": 0.1552,
+        "oos_t": 1.02,
+        "oos_wr": 47.4
+      }
+    }
+  }
+}

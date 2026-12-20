@@ -1,0 +1,347 @@
+{
+  "lead_lag": {
+    "XAU/XAG": {
+      "XAU->XAG": [
+        {
+          "lag": 1,
+          "corr_tr": -0.00638,
+          "t_tr": -1.96,
+          "corr_oos": 0.01171,
+          "t_oos": 1.75
+        },
+        {
+          "lag": 2,
+          "corr_tr": 0.00884,
+          "t_tr": 2.71,
+          "corr_oos": -0.00696,
+          "t_oos": -1.04
+        },
+        {
+          "lag": 3,
+          "corr_tr": -0.00894,
+          "t_tr": -2.75,
+          "corr_oos": -0.00346,
+          "t_oos": -0.52
+        },
+        {
+          "lag": 4,
+          "corr_tr": -0.00026,
+          "t_tr": -0.08,
+          "corr_oos": -0.00715,
+          "t_oos": -1.07
+        }
+      ],
+      "XAG->XAU": [
+        {
+          "lag": 1,
+          "corr_tr": 0.00166,
+          "t_tr": 0.51,
+          "corr_oos": 0.01603,
+          "t_oos": 2.4
+        },
+        {
+          "lag": 2,
+          "corr_tr": 0.01614,
+          "t_tr": 4.96,
+          "corr_oos": 0.00292,
+          "t_oos": 0.44
+        },
+        {
+          "lag": 3,
+          "corr_tr": -0.00206,
+          "t_tr": -0.63,
+          "corr_oos": -0.01528,
+          "t_oos": -2.29
+        },
+        {
+          "lag": 4,
+          "corr_tr": 0.00039,
+          "t_tr": 0.12,
+          "corr_oos": -0.00867,
+          "t_oos": -1.3
+        }
+      ]
+    },
+    "EUR/XAU": {
+      "EUR->XAU": [
+        {
+          "lag": 1,
+          "corr_tr": 0.00408,
+          "t_tr": 1.25,
+          "corr_oos": 0.01008,
+          "t_oos": 1.51
+        },
+        {
+          "lag": 2,
+          "corr_tr": 0.00489,
+          "t_tr": 1.5,
+          "corr_oos": -0.00643,
+          "t_oos": -0.96
+        },
+        {
+          "lag": 3,
+          "corr_tr": 0.00036,
+          "t_tr": 0.11,
+          "corr_oos": -0.00565,
+          "t_oos": -0.85
+        },
+        {
+          "lag": 4,
+          "corr_tr": -0.00408,
+          "t_tr": -1.25,
+          "corr_oos": 0.01208,
+          "t_oos": 1.81
+        }
+      ],
+      "XAU->EUR": [
+        {
+          "lag": 1,
+          "corr_tr": -0.00052,
+          "t_tr": -0.16,
+          "corr_oos": 0.00426,
+          "t_oos": 0.64
+        },
+        {
+          "lag": 2,
+          "corr_tr": 0.00189,
+          "t_tr": 0.58,
+          "corr_oos": -0.01858,
+          "t_oos": -2.78
+        },
+        {
+          "lag": 3,
+          "corr_tr": -0.00481,
+          "t_tr": -1.48,
+          "corr_oos": 0.00275,
+          "t_oos": 0.41
+        },
+        {
+          "lag": 4,
+          "corr_tr": -0.00404,
+          "t_tr": -1.24,
+          "corr_oos": -0.01091,
+          "t_oos": -1.63
+        }
+      ]
+    },
+    "EUR/GJPY": {
+      "EUR->GJPY": [
+        {
+          "lag": 1,
+          "corr_tr": -0.00668,
+          "t_tr": -2.11,
+          "corr_oos": 0.01527,
+          "t_oos": 2.34
+        },
+        {
+          "lag": 2,
+          "corr_tr": -0.00151,
+          "t_tr": -0.48,
+          "corr_oos": 0.00027,
+          "t_oos": 0.04
+        },
+        {
+          "lag": 3,
+          "corr_tr": -0.00091,
+          "t_tr": -0.29,
+          "corr_oos": -0.00363,
+          "t_oos": -0.56
+        },
+        {
+          "lag": 4,
+          "corr_tr": -0.00095,
+          "t_tr": -0.3,
+          "corr_oos": -0.00244,
+          "t_oos": -0.37
+        }
+      ],
+      "GJPY->EUR": [
+        {
+          "lag": 1,
+          "corr_tr": -0.00582,
+          "t_tr": -1.84,
+          "corr_oos": -0.00048,
+          "t_oos": -0.07
+        },
+        {
+          "lag": 2,
+          "corr_tr": -0.00293,
+          "t_tr": -0.93,
+          "corr_oos": -0.00805,
+          "t_oos": -1.23
+        },
+        {
+          "lag": 3,
+          "corr_tr": 0.00111,
+          "t_tr": 0.35,
+          "corr_oos": 0.00604,
+          "t_oos": 0.93
+        },
+        {
+          "lag": 4,
+          "corr_tr": -0.00707,
+          "t_tr": -2.23,
+          "corr_oos": -0.00932,
+          "t_oos": -1.43
+        }
+      ]
+    }
+  },
+  "sessions": {
+    "EURUSD": {
+      "hits": [
+        {
+          "hour": 4,
+          "mu_tr": -0.0393,
+          "t_tr": -2.3,
+          "mu_oos": -0.0142,
+          "t_oos": -0.36,
+          "sp_sigma": 0.084,
+          "persistent": false
+        },
+        {
+          "hour": 6,
+          "mu_tr": -0.0649,
+          "t_tr": -2.07,
+          "mu_oos": 0.1159,
+          "t_oos": 1.8,
+          "sp_sigma": 0.084,
+          "persistent": false
+        },
+        {
+          "hour": 9,
+          "mu_tr": -0.0148,
+          "t_tr": -0.41,
+          "mu_oos": -0.1589,
+          "t_oos": -2.23,
+          "sp_sigma": 0.084,
+          "persistent": false
+        },
+        {
+          "hour": 11,
+          "mu_tr": -0.1544,
+          "t_tr": -4.58,
+          "mu_oos": -0.0481,
+          "t_oos": -0.64,
+          "sp_sigma": 0.084,
+          "persistent": false
+        },
+        {
+          "hour": 15,
+          "mu_tr": -0.0666,
+          "t_tr": -1.43,
+          "mu_oos": -0.2851,
+          "t_oos": -3.22,
+          "sp_sigma": 0.084,
+          "persistent": false
+        },
+        {
+          "hour": 20,
+          "mu_tr": -0.0725,
+          "t_tr": -3.95,
+          "mu_oos": -0.0393,
+          "t_oos": -0.84,
+          "sp_sigma": 0.086,
+          "persistent": false
+        },
+        {
+          "hour": 22,
+          "mu_tr": 0.0835,
+          "t_tr": 4.08,
+          "mu_oos": 0.0986,
+          "t_oos": 1.78,
+          "sp_sigma": 0.092,
+          "persistent": false
+        },
+        {
+          "hour": 23,
+          "mu_tr": 0.0466,
+          "t_tr": 2.36,
+          "mu_oos": 0.0304,
+          "t_oos": 0.54,
+          "sp_sigma": 0.085,
+          "persistent": false
+        }
+      ]
+    },
+    "XAUUSD": {
+      "hits": [
+        {
+          "hour": 2,
+          "mu_tr": 0.0613,
+          "t_tr": 2.19,
+          "mu_oos": -0.0877,
+          "t_oos": -1.27,
+          "sp_sigma": 0.014,
+          "persistent": false
+        },
+        {
+          "hour": 6,
+          "mu_tr": 0.0529,
+          "t_tr": 1.79,
+          "mu_oos": 0.1296,
+          "t_oos": 2.01,
+          "sp_sigma": 0.014,
+          "persistent": false
+        },
+        {
+          "hour": 9,
+          "mu_tr": 0.0589,
+          "t_tr": 2.14,
+          "mu_oos": -0.1033,
+          "t_oos": -2.13,
+          "sp_sigma": 0.014,
+          "persistent": false
+        },
+        {
+          "hour": 15,
+          "mu_tr": -0.0446,
+          "t_tr": -1.0,
+          "mu_oos": -0.1772,
+          "t_oos": -2.17,
+          "sp_sigma": 0.014,
+          "persistent": false
+        },
+        {
+          "hour": 20,
+          "mu_tr": 0.0481,
+          "t_tr": 2.35,
+          "mu_oos": -0.0024,
+          "t_oos": -0.04,
+          "sp_sigma": 0.015,
+          "persistent": false
+        },
+        {
+          "hour": 21,
+          "mu_tr": 0.0567,
+          "t_tr": 2.19,
+          "mu_oos": 0.0633,
+          "t_oos": 0.67,
+          "sp_sigma": 0.011,
+          "persistent": false
+        },
+        {
+          "hour": 22,
+          "mu_tr": 0.0997,
+          "t_tr": 2.92,
+          "mu_oos": 0.0318,
+          "t_oos": 0.31,
+          "sp_sigma": 0.016,
+          "persistent": false
+        },
+        {
+          "hour": 23,
+          "mu_tr": 0.0869,
+          "t_tr": 3.89,
+          "mu_oos": 0.1389,
+          "t_oos": 1.84,
+          "sp_sigma": 0.014,
+          "persistent": false
+        }
+      ]
+    },
+    "BTCUSD": {
+      "hits": []
+    }
+  }
+}

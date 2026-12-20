@@ -8,8 +8,8 @@
 //|   Never opens trades automatically.                              |
 //+------------------------------------------------------------------+
 #property copyright "Alex"
-#property version   "2.55"
-#property description "Predictive manual advisor v2.55: Multi-Timeframe parent hierarchy (M5->M30, M15/M30->H1, H1->H4, H4->D1), Entropy Channel, arrow lock, tooltips"
+#property version   "2.58"
+#property description "Predictive manual advisor v2.58: Live ticking Binance BTC tape (open 1h Whale/Delta/Spot/Vol) + closed H1 reference"
 #property strict
 
 enum ENUM_SIGN_MODE
@@ -72,6 +72,9 @@ input bool           InpUseBipowerVol     = true;          // Bipower Variation 
 input bool           InpUseDailyVWAPPull  = true;          // Откат к VWAP дня на FX/Металлах (на 24/7 крипте — EMA14)
 input double         InpCalmFlowThr       = 0.28;          // Порог скрытого потока внутри бокса (0.55*CLV + 0.45*D10)
 input double         InpPullbackTouchATR  = 0.25;          // Допуск касания уровня (VWAP/EMA14) для отката, в ATR
+input bool           InpUseBinanceFlow    = true;          // Живой поток Binance (Whale/Delta) для BTC
+input double         InpMinBinanceWhale   = 1.20;          // Порог Whale Size (avg_trade_sz / EMA100)
+input bool           InpGateByWhale       = false;         // Блокировать входы BTC без кита (выкл.=только в HUD)
 
 input group "=== Intra-Bar Tick-Burst & Box Breakout ==="
 input bool           InpEnableTickBurst  = true;           // Тиковый пробой коробки (выкл. = только спокойные входы)
@@ -153,6 +156,64 @@ double   gHtfD05       = 0.0;   // Closed H4 Flow-Weighted Signed Renyi D_0.5
 double   gHtfH05       = 1.0;   // Closed H4 Flow-Weighted entropy H_0.5
 int      gHtfEmaDir    = 0;     // Closed H4 Close vs EMA20 (+1 / -1)
 string   gHtfLabel     = "H4";
+
+// --- Live Binance Futures+Spot BTCUSDT Order-Flow (via scripts/binance_live_btc.py) ---
+bool     gBnValid      = false;
+double   gBnWhale      = 0.0;
+double   gBnDelta6     = 0.0;
+double   gBnDelta12    = 0.0;
+double   gBnSpotDelta6 = 0.0;
+double   gBnVolRel     = 0.0;
+int      gBnHeat       = 0;
+double   gBnLiveWhale  = 0.0;
+double   gBnLiveDelta  = 0.0;
+double   gBnLiveSpot   = 0.0;
+double   gBnLiveVol    = 0.0;
+int      gBnLiveTrades = 0;
+datetime gBnUpdated    = 0;
+datetime gBnLastRead   = 0;
+
+bool IsBTCSymbol()
+  {
+   string s = _Symbol;
+   StringToUpper(s);
+   return(StringFind(s, "BTC") >= 0);
+  }
+
+void RefreshBinanceFlow()
+  {
+   gBnValid = false;
+   if(!InpUseBinanceFlow || !IsBTCSymbol()) return;
+   datetime now = TimeGMT();
+   if(now == gBnLastRead && gBnUpdated > 0 && (now - gBnUpdated) <= 300)
+     { gBnValid = true; return; }
+   gBnLastRead = now;
+   int fh = FileOpen("binance_btc_flow.txt", FILE_READ | FILE_TXT | FILE_ANSI | FILE_SHARE_READ);
+   if(fh == INVALID_HANDLE) return;
+   while(!FileIsEnding(fh))
+     {
+      string line = FileReadString(fh);
+      int eq = StringFind(line, "=");
+      if(eq <= 0) continue;
+      string k = StringSubstr(line, 0, eq);
+      string v = StringSubstr(line, eq + 1);
+      if(k == "whale_ratio")       gBnWhale      = StringToDouble(v);
+      else if(k == "delta6")       gBnDelta6     = StringToDouble(v);
+      else if(k == "delta12")      gBnDelta12    = StringToDouble(v);
+      else if(k == "spot_delta6")  gBnSpotDelta6 = StringToDouble(v);
+      else if(k == "vol_rel")      gBnVolRel     = StringToDouble(v);
+      else if(k == "thermo_heat")  gBnHeat       = (int)StringToInteger(v);
+      else if(k == "live_whale")   gBnLiveWhale  = StringToDouble(v);
+      else if(k == "live_delta")   gBnLiveDelta  = StringToDouble(v);
+      else if(k == "live_spot_delta") gBnLiveSpot = StringToDouble(v);
+      else if(k == "live_vol")     gBnLiveVol    = StringToDouble(v);
+      else if(k == "live_trades")  gBnLiveTrades = (int)StringToInteger(v);
+      else if(k == "updated_utc")  gBnUpdated    = (datetime)StringToInteger(v);
+     }
+   FileClose(fh);
+   if(gBnUpdated > 0 && MathAbs((long)(now - gBnUpdated)) <= 300)
+      gBnValid = true;
+  }
 
 // --- Causal Non-Overlapping Episode Expectancy state ---
 double   gTrEffN       = 0.0;
@@ -924,15 +985,17 @@ void RecomputeChart()
    ArrayInitialize(edeCellArr, -1);
 
    // --- Build strictly closed Multi-Timeframe parent context (zero lookahead!) ---
-   // Hierarchy: M1/M5 -> M30, M15/M30 -> H1, H1 -> H4, H4 -> D1, >= D1 -> W1
+   // Hierarchy: M1 -> M5, M2..M5 -> M30, M15/M30 -> H1, H1 -> H4, H4 -> D1, >= D1 -> W1
    ENUM_TIMEFRAMES htfTF = PERIOD_D1;
-   if(_Period <= PERIOD_M5)       htfTF = PERIOD_M30;
+   if(_Period <= PERIOD_M1)       htfTF = PERIOD_M5;
+   else if(_Period <= PERIOD_M5)  htfTF = PERIOD_M30;
    else if(_Period <= PERIOD_M30) htfTF = PERIOD_H1;
    else if(_Period < PERIOD_H4)   htfTF = PERIOD_H4;
    else if(_Period == PERIOD_H4)  htfTF = PERIOD_D1;
    else                           htfTF = PERIOD_W1;
    int htfSec = PeriodSeconds(htfTF);
-   gHtfLabel  = (htfTF == PERIOD_M30) ? "M30" :
+   gHtfLabel  = (htfTF == PERIOD_M5)  ? "M5"  :
+                (htfTF == PERIOD_M30) ? "M30" :
                 (htfTF == PERIOD_H1)  ? "H1"  :
                 (htfTF == PERIOD_H4)  ? "H4"  :
                 (htfTF == PERIOD_D1)  ? "D1"  : "W1";
@@ -2459,6 +2522,26 @@ void UpdateHUD()
       flowCol = C'253,164,175';
      }
 
+   // Override СКРЫТЫЙ ПОТОК with REAL live Binance Futures+Spot data on BTC when bridge is active!
+   RefreshBinanceFlow();
+   if(gBnValid)
+     {
+      bool wOK   = (gBnWhale >= InpMinBinanceWhale);
+      bool lvWOK = (gBnLiveWhale >= InpMinBinanceWhale);
+      string hTag = (gBnHeat > 0) ? "НАГРЕВ" : "штиль";
+      flowTxt = StringFormat("H1 Кит ×%.2f%s · Δ12 %+.3f · Spot %+.3f · %s\nЛАЙВ: Кит ×%.2f%s · Δ %+.2f · Spot %+.2f · %.0f BTC",
+                             gBnWhale, (wOK ? " ✓" : ""), gBnDelta12, gBnSpotDelta6, hTag,
+                             gBnLiveWhale, (lvWOK ? " ✓" : ""), gBnLiveDelta, gBnLiveSpot, gBnLiveVol);
+      flowCol = (wOK || lvWOK) ? C'74,222,128' : C'250,204,21';
+      if(InpGateByWhale && !wOK && canEnterNow)
+        {
+         canEnterNow = false;
+         actText     = StringFormat("ЖДАТЬ КИТА — МЕЛКИЙ ПОТОК (×%.2f < ×%.2f)", gBnWhale, InpMinBinanceWhale);
+         whyText     = "Binance: средний размер сделки ниже порога — розничную пилу пропускаем.";
+         accentCol   = C'250,204,21';
+        }
+     }
+
    // Row 4: Verified Quantile Price Cone over 12 bars (1.39 ATR 50% & 2.35 ATR 80%)
    string keyCone = StringFormat("ЦЕЛИ (%s)", FormatHorizonKeyRu(12));
    string coneTxt = "Ожидание котировок для расчёта конуса...";
@@ -2541,7 +2624,17 @@ void UpdateHUD()
    string htfLines[];   int htfN   = WrapText(htfTxt, MAXW, htfLines);
    string probLines[];  int probN  = WrapText(probTxt, MAXW, probLines);
    string driftLines[]; int driftN = WrapText(driftTxt, MAXW, driftLines);
-   string flowLines[];  int flowN  = WrapText(flowTxt, MAXW, flowLines);
+   string flowLines[];  int flowN  = 0;
+   int fnl = StringFind(flowTxt, "\n");
+   if(fnl >= 0)
+     {
+      ArrayResize(flowLines, 2);
+      flowLines[0] = StringSubstr(flowTxt, 0, fnl);
+      flowLines[1] = StringSubstr(flowTxt, fnl + 1);
+      flowN = 2;
+     }
+   else
+      flowN = WrapText(flowTxt, MAXW, flowLines);
    string coneLines[];  int coneN  = WrapText(coneTxt, MAXW, coneLines);
    string expLines[];   int expN   = WrapText(expTxt, MAXW, expLines);
 
@@ -2672,7 +2765,7 @@ void UpdateHUD()
       else if((mDir > 0 && trailRef < bid && (mSL == 0.0 || trailRef > mSL + 2.0 * _Point)) ||
               (mDir < 0 && trailRef > ask && (mSL == 0.0 || trailRef < mSL - 2.0 * _Point)))
         {
-         posHint = StringFormat("ПОДТЯНИТЕ СТОП на %s (защита прибыли)", DoubleToString(trailRef, _Digits));
+         posHint = StringFormat("ПОДТЯНИТЕ СТОП на %s (%s)", DoubleToString(trailRef, _Digits), (mPnl >= 0.0 ? "защита прибыли" : "снижение риска"));
          posCol  = C'250,204,21';
          posBg   = C'38,32,18';
         }
