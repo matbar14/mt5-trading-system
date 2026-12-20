@@ -8,8 +8,8 @@
 //|   Never opens trades automatically.                              |
 //+------------------------------------------------------------------+
 #property copyright "Alex"
-#property version   "2.40"
-#property description "Predictive manual advisor v2.4: Closed H4 D_0.5 HTF gate, layer-conflict verdict, calm Early-Box & EMA14 Pullback entries, EDE-Flow & EU sizing"
+#property version   "2.41"
+#property description "Predictive manual advisor v2.41: Soft H4 D_0.5 tiering (allows intraday trades when H4 flat), live broken-box detection, calm H1 entries & EU sizing"
 #property strict
 
 enum ENUM_SIGN_MODE
@@ -1302,8 +1302,12 @@ void RecomputeChart()
            }
         }
       bool htfReady_i = (hasHTF && h4Ptr >= InpPEWindow + 2);
-      bool htfAllowUp = (!InpUseHTFGate || !htfReady_i || htfD_i > 0.0);
-      bool htfAllowDn = (!InpUseHTFGate || !htfReady_i || htfD_i < 0.0);
+      // Soft H4 gate: allow intraday trades when H4 is flat (|D_0.5| < 0.06),
+      // block only when H4 strongly opposes, and promote aligned setups to Tier 2!
+      bool htfAllowUp = (!InpUseHTFGate || !htfReady_i || htfD_i > -0.06);
+      bool htfAllowDn = (!InpUseHTFGate || !htfReady_i || htfD_i <  0.06);
+      bool htfSyncUp  = (htfReady_i && htfD_i >=  0.04);
+      bool htfSyncDn  = (htfReady_i && htfD_i <= -0.04);
 
       // Mode 4: Early Inside-Box Flow + H4 D_0.5 alignment (PF 1.54 EUR / 1.86 XAU / 1.61 BTC on OOS 2026!)
       int rawEarlyDir = 0;
@@ -1384,12 +1388,14 @@ void RecomputeChart()
       if(rawPullDir != 0 && postPl >= 0.0)
         {
          barSide = rawPullDir; barMode = 5; barER = postPl; barWR = wrPl;
-         barTier = (postPl >= InpTier2ExpectedR) ? 2 : 1;
+         bool htfSync = (rawPullDir > 0) ? htfSyncUp : htfSyncDn;
+         barTier = (postPl >= InpTier2ExpectedR || htfSync) ? 2 : 1;
         }
       else if(rawEarlyDir != 0 && postEr3 >= 0.0)
         {
          barSide = rawEarlyDir; barMode = 4; barER = postEr3; barWR = wrEr3;
-         barTier = (postEr3 >= InpTier2ExpectedR || MathAbs(calmFlow_i) >= InpCalmFlowThr + 0.12) ? 2 : 1;
+         bool htfSync = (rawEarlyDir > 0) ? htfSyncUp : htfSyncDn;
+         barTier = (postEr3 >= InpTier2ExpectedR || htfSync || MathAbs(calmFlow_i) >= InpCalmFlowThr + 0.12) ? 2 : 1;
         }
       else if(rawTrendDir != 0 && postTr >= InpMinExpectedR)
         {
@@ -2086,9 +2092,11 @@ void UpdateHUD()
    else if(gEdeReady && MathAbs(gEdeTStat) >= 2.0)
      {
       int edeDir  = (gEdeMuATR > 0.0) ? 1 : -1;
-      int htfDir  = (gHtfReady && MathAbs(gHtfD05) >= 0.04) ? ((gHtfD05 > 0.0) ? 1 : -1) : 0;
+      int htfDir  = (gHtfReady && MathAbs(gHtfD05) >= 0.06) ? ((gHtfD05 > 0.0) ? 1 : -1) : 0;
       int flwDir  = (MathAbs(gFlowScore) >= 0.12) ? ((gFlowScore > 0.0) ? 1 : -1) : 0;
       bool hasConflict = ((htfDir != 0 && htfDir != edeDir) || (flwDir != 0 && flwDir != edeDir));
+      bool alreadyBroke = (edeDir > 0 && gBoxHigh > 0.0 && bid > gBoxHigh) ||
+                          (edeDir < 0 && gBoxLow  > 0.0 && bid < gBoxLow);
       if(hasConflict)
         {
          actText   = "КОНФЛИКТ СЛОЁВ — ЖДЁМ СОГЛАСИЯ";
@@ -2096,14 +2104,25 @@ void UpdateHUD()
                                   (edeDir > 0 ? "ВВЕРХ" : "ВНИЗ"), gHtfLabel);
          accentCol = C'250,204,21';
         }
+      else if(alreadyBroke)
+        {
+         bool   edeUp = (edeDir > 0);
+         string lvlS  = DoubleToString(edeUp ? gBoxHigh : gBoxLow, _Digits);
+         actText   = StringFormat("ПРОБИТ %s %s — БЕЗ ТИК-УДАРА", (edeUp ? "ВЕРХ" : "НИЗ"), lvlS);
+         whyText   = StringFormat("Перевес %s сохраняется — ищем откат к EMA14 или новый бокс.",
+                                  (edeUp ? "ВВЕРХ" : "ВНИЗ"));
+         accentCol = edeUp ? C'56,189,248' : C'251,146,60';
+        }
       else
         {
          bool   edeUp = (edeDir > 0);
          string prepS = edeUp ? "BUY" : "SELL";
          string trgP  = DoubleToString(edeUp ? gBoxHigh : gBoxLow, _Digits);
-         actText   = StringFormat("СОГЛАСИЕ %s — УСЛОВНЫЙ СНОС (t=%+.1f)", prepS, gEdeTStat);
-         whyText   = StringFormat("Слои и %s смотрят %s — ждём спокойный вход или удар %s %s",
-                                  gHtfLabel, (edeUp ? "вверх" : "вниз"), (edeUp ? ">" : "<"), trgP);
+         string htfNote = (htfDir == 0) ? StringFormat("%s флэт", gHtfLabel)
+                                        : StringFormat("%s согласен", gHtfLabel);
+         actText   = StringFormat("УКЛОН %s — УСЛОВНЫЙ СНОС (t=%+.1f)", prepS, gEdeTStat);
+         whyText   = StringFormat("Поток за %s (%s) — ждём вход в боксе/откат или %s %s",
+                                  (edeUp ? "рост" : "падение"), htfNote, (edeUp ? ">" : "<"), trgP);
          accentCol = edeUp ? C'56,189,248' : C'251,146,60';
         }
      }
@@ -2115,8 +2134,16 @@ void UpdateHUD()
      }
    else
      {
-      actText   = "ВХОД: ВНЕ РЫНКА — РАННИЙ ВХОД СЪЕДАЕТ СПРЕД";
-      whyText   = StringFormat("Снос внутри свечей слабый (t=%+.1f) — ждём тиковый удар.", gEdeTStat);
+      if(spRat >= 8.0)
+        {
+         actText   = "ВХОД: ВНЕ РЫНКА — РАННИЙ ВХОД СЪЕДАЕТ СПРЕД";
+         whyText   = StringFormat("Спред %.0f%% бара и слабый снос (t=%+.1f) — ждём чистый сигнал.", spRat, gEdeTStat);
+        }
+      else
+        {
+         actText   = "ВХОД: ВНЕ РЫНКА — В СВЕЧАХ СЕЙЧАС ШУМ";
+         whyText   = StringFormat("Спред дешёвый (%.0f%% бара), но перевеса нет (t=%+.1f) — ждём сигнал.", spRat, gEdeTStat);
+        }
       accentCol = C'148,163,184';
      }
 
@@ -2266,11 +2293,11 @@ void UpdateHUD()
    color  htfCol = C'148,163,184';
    if(gHtfReady)
      {
-      string dWord = (gHtfD05 > 0.04) ? "Поток ВВЕРХ" : ((gHtfD05 < -0.04) ? "Поток ВНИЗ" : "Флэт без перевеса");
+      string dWord = (gHtfD05 >= 0.06) ? "Поток ВВЕРХ" : ((gHtfD05 <= -0.06) ? "Поток ВНИЗ" : "Флэт (входы открыты)");
       string eWord = (gHtfEmaDir > 0) ? "выше EMA20" : "ниже EMA20";
-      string gateW = InpUseHTFGate ? "фильтр вкл" : "инфо";
+      string gateW = InpUseHTFGate ? "мягкий фильтр" : "инфо";
       htfTxt = StringFormat("%s (%+.2f) · %s · %s", dWord, gHtfD05, eWord, gateW);
-      htfCol = (gHtfD05 > 0.04) ? C'74,222,128' : ((gHtfD05 < -0.04) ? C'251,113,133' : C'203,213,225');
+      htfCol = (gHtfD05 >= 0.06) ? C'74,222,128' : ((gHtfD05 <= -0.06) ? C'251,113,133' : C'203,213,225');
      }
 
    // Row 5: Net Expectancy after Spread + Thermodynamic Fuel + Spread % of Bar
