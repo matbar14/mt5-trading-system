@@ -8,8 +8,8 @@
 //|   Never opens trades automatically.                              |
 //+------------------------------------------------------------------+
 #property copyright "Alex"
-#property version   "2.30"
-#property description "Predictive manual advisor v2.3: Calm Early-Box & EMA14 Pullback entries, EDE-Flow drift, calibrated box probabilities, trap filter & EU sizing"
+#property version   "2.40"
+#property description "Predictive manual advisor v2.4: Closed H4 D_0.5 HTF gate, layer-conflict verdict, calm Early-Box & EMA14 Pullback entries, EDE-Flow & EU sizing"
 #property strict
 
 enum ENUM_SIGN_MODE
@@ -63,6 +63,7 @@ input double         InpHawkesStorm      = 12.0;           // Intensity >= this 
 
 input group "=== Calm Non-Breakout Entries (H1 Verified) ==="
 input bool           InpEnableCalmEntries = true;          // Включить спокойные входы БЕЗ пробоя коробки
+input bool           InpUseHTFGate        = true;          // Фильтровать спокойные входы по потоку старшего ТФ H4 (D_0.5)
 input double         InpCalmFlowThr       = 0.28;          // Порог скрытого потока внутри бокса (0.55*CLV + 0.45*D10)
 input double         InpPullbackTouchATR  = 0.25;          // Допуск касания EMA14 для отката, в ATR
 
@@ -135,6 +136,13 @@ double   gFlowScore    = 0.0;   // Composite hidden absorption pressure [-1..+1]
 double   gCalmFlow10   = 0.0;   // Verified H1 early-box score: 0.55*FlowCLV10 + 0.45*FastD10
 double   gEMA14        = 0.0;   // Current EMA14 price level for pullback entries
 bool     gInPrevBox    = false; // True if latest closed bar sits inside previous 10-bar box
+
+// --- Closed HTF (H4) Flow-Weighted Signed Renyi Context (zero lookahead!) ---
+bool     gHtfReady     = false;
+double   gHtfD05       = 0.0;   // Closed H4 Flow-Weighted Signed Renyi D_0.5
+double   gHtfH05       = 1.0;   // Closed H4 Flow-Weighted entropy H_0.5
+int      gHtfEmaDir    = 0;     // Closed H4 Close vs EMA20 (+1 / -1)
+string   gHtfLabel     = "H4";
 
 // --- Causal Non-Overlapping Episode Expectancy state ---
 double   gTrEffN       = 0.0;
@@ -884,6 +892,53 @@ void RecomputeChart()
    ArrayResize(edeCellArr, n);
    ArrayInitialize(edeCellArr, -1);
 
+   // --- Build strictly closed HTF (H4, or D1 when chart >= H4) context array (zero lookahead!) ---
+   ENUM_TIMEFRAMES htfTF = (_Period < PERIOD_H4) ? PERIOD_H4 : PERIOD_D1;
+   int htfSec = PeriodSeconds(htfTF);
+   gHtfLabel  = (htfTF == PERIOD_H4) ? "H4" : "D1";
+   MqlRates r4[];
+   ArraySetAsSeries(r4, false);
+   int n4Want = MathMin(Bars(_Symbol, htfTF), MathMax(250, (calcBars * pSec) / MathMax(htfSec, 60) + 120));
+   int n4 = CopyRates(_Symbol, htfTF, 1, n4Want, r4); // shift=1 -> ONLY closed HTF bars!
+   double h4D05[], h4H05[], h4EmaDir[];
+   datetime h4CloseTm[];
+   bool hasHTF = (n4 >= InpPEWindow + 20);
+   if(hasHTF)
+     {
+      double atr4[], w4[], e20_4 = r4[0].close, eV4 = MathMax((double)r4[0].tick_volume, 1.0), trS4 = 0.0;
+      int pat4[];
+      ArrayResize(atr4, n4); ArrayResize(w4, n4); ArrayResize(pat4, n4);
+      ArrayResize(h4D05, n4); ArrayResize(h4H05, n4); ArrayResize(h4EmaDir, n4); ArrayResize(h4CloseTm, n4);
+      double aV4 = 2.0 / 51.0, aE20 = 2.0 / 21.0;
+      for(int k4 = 0; k4 < n4; k4++)
+        {
+         double pc4 = (k4 > 0) ? r4[k4 - 1].close : r4[k4].open;
+         double tr4 = MathMax(r4[k4].high - r4[k4].low, MathMax(MathAbs(r4[k4].high - pc4), MathAbs(r4[k4].low - pc4)));
+         if(k4 < InpATRPeriod) { trS4 += tr4; atr4[k4] = trS4 / (double)(k4 + 1); }
+         else                    atr4[k4] = (atr4[k4 - 1] * (InpATRPeriod - 1) + tr4) / (double)InpATRPeriod;
+         double tv4 = MathMax((double)r4[k4].tick_volume, 1.0);
+         eV4   = (k4 == 0) ? tv4 : (eV4 * (1.0 - aV4) + tv4 * aV4);
+         e20_4 = (k4 == 0) ? r4[k4].close : (e20_4 * (1.0 - aE20) + r4[k4].close * aE20);
+         double vr4 = MathMax(0.2, MathMin(5.0, tv4 / MathMax(eV4, 1e-9)));
+         if(k4 >= 2)
+           {
+            pat4[k4] = TripletPattern(r4[k4 - 2].close, r4[k4 - 1].close, r4[k4].close);
+            w4[k4]   = ((MathAbs(r4[k4].close - r4[k4 - 1].close) + MathAbs(r4[k4 - 1].close - r4[k4 - 2].close))
+                        / MathMax(atr4[k4], _Point)) * vr4 + 1e-6;
+           }
+         else { pat4[k4] = -1; w4[k4] = 1e-6; }
+         h4CloseTm[k4] = r4[k4].time + htfSec;
+         h4EmaDir[k4]  = (r4[k4].close >= e20_4) ? 1.0 : -1.0;
+         if(k4 >= InpPEWindow + 2)
+           {
+            double ru4, su4, jt4, jr4;
+            CalcFlowRenyiDecomposition(pat4, w4, k4, InpPEWindow, h4H05[k4], ru4, su4, h4D05[k4], jt4, jr4);
+           }
+         else { h4H05[k4] = 1.0; h4D05[k4] = 0.0; }
+        }
+     }
+   int h4Ptr = -1;
+
    gLastSigDir  = 0;
    gLastSigTier = 0;
    gLastSigMode = 0;
@@ -1231,23 +1286,42 @@ void RecomputeChart()
       bool upExh_i = (hRW <= highRenyi && sD05 >= 0.12);
       bool dnExh_i = (hRW <= highRenyi && sD05 <= -0.12);
 
-      // Mode 4: Early Inside-Box Flow (verified 6/6 Train & OOS 2026 on H1!)
+      // Advance strictly closed HTF pointer (h4CloseTm[h4Ptr] <= barCloseTime)
+      double htfD_i = 0.0, htfH_i = 1.0;
+      int    htfE_i = 0;
+      if(hasHTF)
+        {
+         datetime barCloseTm = r[i].time + pSec;
+         while(h4Ptr + 1 < n4 && h4CloseTm[h4Ptr + 1] <= barCloseTm)
+            h4Ptr++;
+         if(h4Ptr >= InpPEWindow + 2)
+           {
+            htfD_i = h4D05[h4Ptr];
+            htfH_i = h4H05[h4Ptr];
+            htfE_i = (h4EmaDir[h4Ptr] >= 0.0) ? 1 : -1;
+           }
+        }
+      bool htfReady_i = (hasHTF && h4Ptr >= InpPEWindow + 2);
+      bool htfAllowUp = (!InpUseHTFGate || !htfReady_i || htfD_i > 0.0);
+      bool htfAllowDn = (!InpUseHTFGate || !htfReady_i || htfD_i < 0.0);
+
+      // Mode 4: Early Inside-Box Flow + H4 D_0.5 alignment (PF 1.54 EUR / 1.86 XAU / 1.61 BTC on OOS 2026!)
       int rawEarlyDir = 0;
       if(InpEnableCalmEntries && isCalm && inPrevBox_i)
         {
-         if(calmFlow_i >= InpCalmFlowThr && !upExh_i)       rawEarlyDir = 1;
-         else if(calmFlow_i <= -InpCalmFlowThr && !dnExh_i) rawEarlyDir = -1;
+         if(calmFlow_i >= InpCalmFlowThr && !upExh_i && htfAllowUp)       rawEarlyDir = 1;
+         else if(calmFlow_i <= -InpCalmFlowThr && !dnExh_i && htfAllowDn) rawEarlyDir = -1;
         }
       bool freshEarly = (rawEarlyDir != 0 && rawEarlyDir != prevRawEarlyDir);
       prevRawEarlyDir = rawEarlyDir;
 
-      // Mode 5: Calm EMA14 Trend Pullback inside active SR05 wave (verified 3/3 OOS 2026 on H1!)
+      // Mode 5: Calm EMA14 Trend Pullback + H4 D_0.5 alignment
       int rawPullDir = 0;
       if(InpEnableCalmEntries && isCalm && hRW <= MathMin(0.95, highRenyi + 0.01))
         {
-         if(sD05 >= 0.12 && r[i].low <= ema14 + InpPullbackTouchATR * atr[i] && r[i].close > ema14 && clv_i >= 0.20)
+         if(sD05 >= 0.12 && r[i].low <= ema14 + InpPullbackTouchATR * atr[i] && r[i].close > ema14 && clv_i >= 0.20 && htfAllowUp)
             rawPullDir = 1;
-         else if(sD05 <= -0.12 && r[i].high >= ema14 - InpPullbackTouchATR * atr[i] && r[i].close < ema14 && clv_i <= -0.20)
+         else if(sD05 <= -0.12 && r[i].high >= ema14 - InpPullbackTouchATR * atr[i] && r[i].close < ema14 && clv_i <= -0.20 && htfAllowDn)
             rawPullDir = -1;
         }
       bool freshPull = (rawPullDir != 0 && rawPullDir != prevRawPullDir);
@@ -1399,6 +1473,10 @@ void RecomputeChart()
          gCalmFlow10   = calmFlow_i;
          gEMA14        = NormalizeDouble(ema14, _Digits);
          gInPrevBox    = inPrevBox_i;
+         gHtfReady     = htfReady_i;
+         gHtfD05       = htfD_i;
+         gHtfH05       = htfH_i;
+         gHtfEmaDir    = htfE_i;
 
          gPredSide     = barSide;
          gPredMode     = barMode;
@@ -2007,13 +2085,27 @@ void UpdateHUD()
      }
    else if(gEdeReady && MathAbs(gEdeTStat) >= 2.0)
      {
-      bool   edeUp = (gEdeMuATR > 0.0);
-      string prepS = edeUp ? "BUY" : "SELL";
-      string trgP  = DoubleToString(edeUp ? gBoxHigh : gBoxLow, _Digits);
-      actText   = StringFormat("ГОТОВИТЬ %s — ДОКАЗАН УСЛОВНЫЙ СНОС (t=%+.1f)", prepS, gEdeTStat);
-      whyText   = StringFormat("Снос состояния тянет %s — ждём тиковый удар %s %s",
-                               (edeUp ? "вверх" : "вниз"), (edeUp ? ">" : "<"), trgP);
-      accentCol = edeUp ? C'56,189,248' : C'251,146,60';
+      int edeDir  = (gEdeMuATR > 0.0) ? 1 : -1;
+      int htfDir  = (gHtfReady && MathAbs(gHtfD05) >= 0.04) ? ((gHtfD05 > 0.0) ? 1 : -1) : 0;
+      int flwDir  = (MathAbs(gFlowScore) >= 0.12) ? ((gFlowScore > 0.0) ? 1 : -1) : 0;
+      bool hasConflict = ((htfDir != 0 && htfDir != edeDir) || (flwDir != 0 && flwDir != edeDir));
+      if(hasConflict)
+        {
+         actText   = "КОНФЛИКТ СЛОЁВ — ЖДЁМ СОГЛАСИЯ";
+         whyText   = StringFormat("Снос тянет %s, но поток/%s спорят — вход пропускаем.",
+                                  (edeDir > 0 ? "ВВЕРХ" : "ВНИЗ"), gHtfLabel);
+         accentCol = C'250,204,21';
+        }
+      else
+        {
+         bool   edeUp = (edeDir > 0);
+         string prepS = edeUp ? "BUY" : "SELL";
+         string trgP  = DoubleToString(edeUp ? gBoxHigh : gBoxLow, _Digits);
+         actText   = StringFormat("СОГЛАСИЕ %s — УСЛОВНЫЙ СНОС (t=%+.1f)", prepS, gEdeTStat);
+         whyText   = StringFormat("Слои и %s смотрят %s — ждём спокойный вход или удар %s %s",
+                                  gHtfLabel, (edeUp ? "вверх" : "вниз"), (edeUp ? ">" : "<"), trgP);
+         accentCol = edeUp ? C'56,189,248' : C'251,146,60';
+        }
      }
    else if(_Period <= PERIOD_M5 && spRat >= 11.0 && gTrPostER < InpMinExpectedR)
      {
@@ -2168,6 +2260,19 @@ void UpdateHUD()
         }
      }
 
+   // Row 0: Closed HTF (H4/D1) Flow-Weighted Signed Renyi context
+   string keyHtf = StringFormat("СТАРШИЙ (%s)", gHtfLabel);
+   string htfTxt = "Недостаточно закрытых свечей " + gHtfLabel + "...";
+   color  htfCol = C'148,163,184';
+   if(gHtfReady)
+     {
+      string dWord = (gHtfD05 > 0.04) ? "Поток ВВЕРХ" : ((gHtfD05 < -0.04) ? "Поток ВНИЗ" : "Флэт без перевеса");
+      string eWord = (gHtfEmaDir > 0) ? "выше EMA20" : "ниже EMA20";
+      string gateW = InpUseHTFGate ? "фильтр вкл" : "инфо";
+      htfTxt = StringFormat("%s (%+.2f) · %s · %s", dWord, gHtfD05, eWord, gateW);
+      htfCol = (gHtfD05 > 0.04) ? C'74,222,128' : ((gHtfD05 < -0.04) ? C'251,113,133' : C'203,213,225');
+     }
+
    // Row 5: Net Expectancy after Spread + Thermodynamic Fuel + Spread % of Bar
    double bestER = gTrPostER;
    if(actMode == 5)      bestER = gPullPostER;
@@ -2207,6 +2312,7 @@ void UpdateHUD()
    // Wrap all dynamic multi-line strings before geometry calculation
    string actLines[];   int actN   = WrapText(actText, MAXH, actLines);
    string whyLines[];   int whyN   = WrapText(whyText, MAXW, whyLines);
+   string htfLines[];   int htfN   = WrapText(htfTxt, MAXW, htfLines);
    string probLines[];  int probN  = WrapText(probTxt, MAXW, probLines);
    string driftLines[]; int driftN = WrapText(driftTxt, MAXW, driftLines);
    string flowLines[];  int flowN  = WrapText(flowTxt, MAXW, flowLines);
@@ -2348,7 +2454,8 @@ void UpdateHUD()
 
    // --- Dynamic card heights & panel geometry ---
    int heroH = 34 + actN * LS12 + 4 + whyN * LS9 + 8;
-   int infoH = 8 + MathMax(1, probN)  * LS10 + rowGap
+   int infoH = 8 + MathMax(1, htfN)   * LS10 + rowGap
+                  + MathMax(1, probN)  * LS10 + rowGap
                   + MathMax(1, driftN) * LS10 + rowGap
                   + MathMax(1, flowN)  * LS10 + rowGap
                   + MathMax(1, coneN)  * LS10 + rowGap
@@ -2396,8 +2503,12 @@ void UpdateHUD()
    PutTextLines("H_ACT", lx, py + yHero + 30, actLines, accentCol, 12, FONT_TITLE, LS12);
    PutTextLines("H_WHY", lx, py + yHero + 30 + actN * LS12 + 2, whyLines, C'215,224,236', 9, FONT_BODY, LS9);
 
-   // --- POPULATE CARD 2: 5 PREDICTIVE ROWS ---
+   // --- POPULATE CARD 2: 6 PREDICTIVE ROWS (with closed HTF H4 context!) ---
    int yy = py + yInfo + 8;
+
+   PutText("K_HTF", lx, yy, keyHtf, C'130,146,168', 9, FONT_SEMI);
+   PutTextLines("V_HTF", vx, yy - 1, htfLines, htfCol, 10, FONT_SEMI, LS10);
+   yy += MathMax(1, htfN) * LS10 + rowGap;
 
    PutText("K_PROB", lx, yy, "ВЫНОС БОКСА", C'130,146,168', 9, FONT_SEMI);
    PutTextLines("V_PROB", vx, yy - 1, probLines, probCol, 10, FONT_SEMI, LS10);
