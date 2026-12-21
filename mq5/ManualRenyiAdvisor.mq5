@@ -8,7 +8,7 @@
 //|   Never opens trades automatically.                              |
 //+------------------------------------------------------------------+
 #property copyright "Alex"
-#property version   "2.58"
+#property version   "2.59"
 #property description "Predictive manual advisor v2.58: Live ticking Binance BTC tape (open 1h Whale/Delta/Spot/Vol) + closed H1 reference"
 #property strict
 
@@ -2530,8 +2530,8 @@ void UpdateHUD()
       bool lvWOK = (gBnLiveWhale >= InpMinBinanceWhale);
       string hTag = (gBnHeat > 0) ? "НАГРЕВ" : "штиль";
       flowTxt = StringFormat("H1 Кит ×%.2f%s · Δ12 %+.3f · Spot %+.3f · %s\nЛАЙВ: Кит ×%.2f%s · Δ %+.2f · Spot %+.2f · %.0f BTC",
-                             gBnWhale, (wOK ? " ✓" : ""), gBnDelta12, gBnSpotDelta6, hTag,
-                             gBnLiveWhale, (lvWOK ? " ✓" : ""), gBnLiveDelta, gBnLiveSpot, gBnLiveVol);
+                             gBnWhale, (wOK ? " [OK]" : ""), gBnDelta12, gBnSpotDelta6, hTag,
+                             gBnLiveWhale, (lvWOK ? " [OK]" : ""), gBnLiveDelta, gBnLiveSpot, gBnLiveVol);
       flowCol = (wOK || lvWOK) ? C'74,222,128' : C'250,204,21';
       if(InpGateByWhale && !wOK && canEnterNow)
         {
